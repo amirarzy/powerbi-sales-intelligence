@@ -1,0 +1,1728 @@
+expression fnCleanHistoricalCustomer =
+		(txt as nullable text) as record =>
+		let
+		    Source =
+		        if txt = null then "" else Text.From(txt),
+		
+		    // 1. Normalize Arabic characters to Persian
+		    CharactersNormalized =
+		        Text.Replace(
+		            Text.Replace(
+		                Text.Replace(Source, "ي", "ی"),
+		                "ى", "ی"
+		            ),
+		            "ك", "ک"
+		        ),
+		
+		    // 2. Normalize spaces
+		    ReplaceNBSP =
+		        Text.Replace(
+		            CharactersNormalized,
+		            Character.FromNumber(160),
+		            " "
+		        ),
+		
+		    ReplaceZWNJ =
+		        Text.Replace(
+		            ReplaceNBSP,
+		            Character.FromNumber(8204),
+		            " "
+		        ),
+		
+		    // 3. Remove invisible direction characters
+		    RemoveLRM =
+		        Text.Replace(
+		            ReplaceZWNJ,
+		            Character.FromNumber(8206),
+		            ""
+		        ),
+		
+		    RemoveRLM =
+		        Text.Replace(
+		            RemoveLRM,
+		            Character.FromNumber(8207),
+		            ""
+		        ),
+		
+		    // 4. Trim and collapse repeated spaces
+		    Trimmed =
+		        Text.Trim(RemoveRLM),
+		
+		    Parts =
+		        List.Select(
+		            Text.Split(Trimmed, " "),
+		            each _ <> ""
+		        ),
+		
+		    CleanName =
+		        Text.Combine(Parts, " "),
+		
+		    // 5. Detect historical customer type
+		    CustomerType =
+		        if Text.StartsWith(CleanName, "مشتری متفرقه ورزشی") then
+		            "مشتری متفرقه ورزشی"
+		        else if Text.StartsWith(CleanName, "مشتری متفرقه") then
+		            "مشتری متفرقه"
+		        else if Text.StartsWith(CleanName, "مشتری سایت") then
+		            "مشتری سایت"
+		        else
+		            "عادی",
+		
+		    // 6. Remove historical customer-type prefix
+		    NameWithoutType =
+		        if CustomerType = "مشتری متفرقه ورزشی" then
+		            Text.Range(
+		                CleanName,
+		                Text.Length("مشتری متفرقه ورزشی")
+		            )
+		        else if CustomerType = "مشتری متفرقه" then
+		            Text.Range(
+		                CleanName,
+		                Text.Length("مشتری متفرقه")
+		            )
+		        else if CustomerType = "مشتری سایت" then
+		            Text.Range(
+		                CleanName,
+		                Text.Length("مشتری سایت")
+		            )
+		        else
+		            CleanName,
+		
+		    // 7. Remove separators after the prefix
+		    CustomerNameNormalized =
+		        Text.TrimStart(
+		            NameWithoutType,
+		            {" ", "-", "–", "—", ":", "؛", "،"}
+		        )
+		in
+		    [
+		        CustomerType = CustomerType,
+		        CustomerNameNormalized = CustomerNameNormalized
+		    ]
+	lineageTag: d2cf504c-b3c3-4ae3-ab8b-0d8413f1983a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression fnCleanSepidarCustomer =
+		let
+		    fnCleanSepidarCustomer = (txt as nullable text) as text =>
+		    let
+		        Source =
+		            if txt = null then "" else Text.From(txt),
+		
+		        CharactersNormalized =
+		            Text.Replace(
+		                Text.Replace(
+		                    Text.Replace(
+		                        Source,
+		                        "ي",
+		                        "ی"
+		                    ),
+		                    "ى",
+		                    "ی"
+		                ),
+		                "ك",
+		                "ک"
+		            ),
+		
+		        ReplaceNBSP =
+		            Text.Replace(
+		                CharactersNormalized,
+		                Character.FromNumber(160),
+		                " "
+		            ),
+		
+		        ReplaceZWNJ =
+		            Text.Replace(
+		                ReplaceNBSP,
+		                Character.FromNumber(8204),
+		                " "
+		            ),
+		
+		        RemoveLRM =
+		            Text.Replace(
+		                ReplaceZWNJ,
+		                Character.FromNumber(8206),
+		                ""
+		            ),
+		
+		        RemoveRLM =
+		            Text.Replace(
+		                RemoveLRM,
+		                Character.FromNumber(8207),
+		                ""
+		            ),
+		
+		        Trimmed =
+		            Text.Trim(RemoveRLM),
+		
+		        Parts =
+		            List.Select(
+		                Text.Split(Trimmed, " "),
+		                each _ <> ""
+		            ),
+		
+		        CustomerNameNormalized =
+		            Text.Combine(
+		                Parts,
+		                " ")
+		    in
+		        CustomerNameNormalized
+		in
+		    fnCleanSepidarCustomer
+	lineageTag: 721a4e59-1ec4-473d-a0cd-cbbc44a6632b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression fnJalaliToGregorian =
+		(value as any) as nullable date =>
+		let
+		    // Convert input to normalized text
+		    Raw =
+		        if value = null then null
+		        else Text.Trim(Text.From(value)),
+		
+		    NoApostrophe =
+		        if Raw = null then null
+		        else Text.Replace(
+		            Text.Replace(Raw, "'", ""),
+		            "’", ""
+		        ),
+		
+		    PersianDigits = {"۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"},
+		    ArabicDigits  = {"٠","١","٢","٣","٤","٥","٦","٧","٨","٩"},
+		    EnglishDigits = {"0","1","2","3","4","5","6","7","8","9"},
+		
+		    NormalizedPersian =
+		        if NoApostrophe = null then null
+		        else List.Accumulate(
+		            {0..9},
+		            NoApostrophe,
+		            (s, i) => Text.Replace(
+		                s, PersianDigits{i}, EnglishDigits{i}
+		            )
+		        ),
+		
+		    Normalized =
+		        if NormalizedPersian = null then null
+		        else List.Accumulate(
+		            {0..9},
+		            NormalizedPersian,
+		            (s, i) => Text.Replace(
+		                s, ArabicDigits{i}, EnglishDigits{i}
+		            )
+		        ),
+		
+		    // Parse Jalali date
+		    Parts =
+		        if Normalized = null or Normalized = "" then {}
+		        else Text.Split(
+		            Text.Replace(
+		                Text.Replace(Normalized, "-", "/"),
+		                ".", "/"
+		            ),
+		            "/"
+		        ),
+		
+		    Parsed =
+		        if List.Count(Parts) <> 3 then
+		            null
+		        else
+		            try {
+		                Number.FromText(Parts{0}, "en-US"),
+		                Number.FromText(Parts{1}, "en-US"),
+		                Number.FromText(Parts{2}, "en-US")
+		            } otherwise null,
+		
+		    YearRaw = if Parsed = null then null else Parsed{0},
+		    JM = if Parsed = null then null else Parsed{1},
+		    JD = if Parsed = null then null else Parsed{2},
+		
+		    // 95 -> 1395, 02 -> 1402
+		    // Two-digit years 00..25 refer to 1400..1425
+		    // Two-digit years 26..99 refer to 1326..1399
+		    JY =
+		        if YearRaw = null then null
+		        else if Text.Length(Parts{0}) = 2 then
+		            if YearRaw <= 25 then
+		                1400 + YearRaw
+		            else
+		                1300 + YearRaw
+		        else
+		            YearRaw,
+		
+		    // Jalali calendar calculation
+		    Breaks = {
+		        -61, 9, 38, 199, 426, 686, 756,
+		        818, 1111, 1181, 1210, 1215,
+		        1985, 2060, 2097, 2192, 2262,
+		        2324, 2394, 2456, 3178
+		    },
+		
+		    JalaliYearStart = (jy as number) as date =>
+		        let
+		            PreviousBreak =
+		                List.Last(
+		                    List.Select(Breaks, each _ <= jy)
+		                ),
+		
+		            NextBreak =
+		                List.First(
+		                    List.Select(Breaks, each _ > jy)
+		                ),
+		
+		            PreviousSegments =
+		                List.Select(
+		                    {0..(List.Count(Breaks) - 2)},
+		                    each Breaks{_ + 1} <= jy
+		                ),
+		
+		            PreviousLeapDays =
+		                List.Sum(
+		                    List.Transform(
+		                        PreviousSegments,
+		                        (i) =>
+		                            let
+		                                Jump = Breaks{i + 1} - Breaks{i}
+		                            in
+		                                Number.IntegerDivide(Jump, 33) * 8
+		                                + Number.IntegerDivide(
+		                                    Number.Mod(Jump, 33), 4
+		                                )
+		                    )
+		                ),
+		
+		            Jump = NextBreak - PreviousBreak,
+		            N = jy - PreviousBreak,
+		
+		            LeapJ =
+		                -14
+		                + PreviousLeapDays
+		                + Number.IntegerDivide(N, 33) * 8
+		                + Number.IntegerDivide(
+		                    Number.Mod(N, 33) + 3, 4
+		                )
+		                + (
+		                    if Number.Mod(Jump, 33) = 4
+		                        and Jump - N = 4
+		                    then 1 else 0
+		                ),
+		
+		            GY = jy + 621,
+		
+		            LeapG =
+		                Number.IntegerDivide(GY, 4)
+		                - Number.IntegerDivide(
+		                    (Number.IntegerDivide(GY, 100) + 1) * 3,
+		                    4
+		                )
+		                - 150,
+		
+		            MarchDay = 20 + LeapJ - LeapG,
+		
+		            Result = #date(GY, 3, MarchDay)
+		        in
+		            Result,
+		
+		    // Validate and convert
+		    Result =
+		        if Raw = null or Raw = "" then
+		            null
+		        else if
+		            JY = null or JM = null or JD = null
+		            or JY <> Number.RoundDown(JY)
+		            or JM <> Number.RoundDown(JM)
+		            or JD <> Number.RoundDown(JD)
+		            or JY < 1 or JY >= 3177
+		            or JM < 1 or JM > 12
+		            or JD < 1 or JD > 31
+		        then
+		            error "Invalid Jalali date: " & Raw
+		        else
+		            let
+		                StartDate = JalaliYearStart(JY),
+		                NextStart = JalaliYearStart(JY + 1),
+		
+		                Offset =
+		                    if JM <= 6 then
+		                        (JM - 1) * 31 + JD - 1
+		                    else
+		                        186 + (JM - 7) * 30 + JD - 1,
+		
+		                GregorianDate =
+		                    Date.AddDays(StartDate, Offset),
+		
+		                ValidMonthDay =
+		                    if JM <= 6 then JD <= 31
+		                    else JD <= 30
+		            in
+		                if not ValidMonthDay
+		                    or GregorianDate >= NextStart
+		                then
+		                    error "Invalid Jalali date: " & Raw
+		                else
+		                    GregorianDate
+		in
+		    Result
+	lineageTag: 094da145-d6a9-4a2d-a16b-e7aa7c063d51
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression SalesItemH =
+		let
+		    // =========================================================
+		    // 1. Load historical sales and returns
+		    // =========================================================
+		    Source =
+		        Excel.Workbook(
+		            File.Contents(
+		                ProjectRoot & "\Source_Data\Historical_Excel\historical_sales.xlsx"
+		            ),
+		            null,
+		            true
+		        ),
+		
+		    #"total sale_Sheet" =
+		        Source{[Item="total sale", Kind="Sheet"]}[Data],
+		
+		    #"Promoted Headers" =
+		        Table.PromoteHeaders(
+		            #"total sale_Sheet",
+		            [PromoteAllScalars=true]
+		        ),
+		
+		    #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Promoted Headers",
+		            {
+		                {"کد کالا", type text},
+		                {"شماره فاکتور فروش", Int64.Type},
+		                {"تاريخ فاکتور فروش", type text},
+		                {"سال مالي فاکتور فروش", Int64.Type},
+		                {"ماه فاکتور", Int64.Type},
+		                {"نام مشتری دیتابیس", type text},
+		                {"نام کالا", type text},
+		                {"مقدار", Int64.Type},
+		                {"في قلم فاکتور فروش", Int64.Type},
+		                {"مبلغ قلم فاکتور فروش", Int64.Type},
+		                {"تخفيف مبلغي", Int64.Type},
+		                {"هزينه حمل", Int64.Type},
+		                {"ارزش افزوده", Int64.Type},
+		                {"جمع خالص موثر", Int64.Type},
+		                {"نام انبار", type text}
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 2. Convert Jalali date to Gregorian
+		    // =========================================================
+		    #"Added InvoiceDate" =
+		        Table.AddColumn(
+		            #"Changed Type",
+		            "InvoiceDate",
+		            each fnJalaliToGregorian(
+		                [تاريخ فاکتور فروش]
+		            ),
+		            type date
+		        ),
+		
+		    // =========================================================
+		    // 3. Normalize customer names
+		    // =========================================================
+		    #"Added Custom" =
+		        Table.AddColumn(
+		            #"Added InvoiceDate",
+		            "CustomerClean",
+		            each fnCleanHistoricalCustomer(
+		                [نام مشتری دیتابیس]
+		            )
+		        ),
+		
+		    #"Expanded CustomerClean" =
+		        Table.ExpandRecordColumn(
+		            #"Added Custom",
+		            "CustomerClean",
+		            {
+		                "CustomerType",
+		                "CustomerNameNormalized"
+		            },
+		            {
+		                "CustomerType",
+		                "CustomerNameNormalized"
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 4. Prepare historical customer mapping
+		    // =========================================================
+		    CustomerMapping =
+		        Table.SelectRows(
+		            Table.SelectColumns(
+		                CustomerResolved,
+		                {
+		                    "CustomerH",
+		                    "CustomerHKey",
+		                    "CanonicalCustomerID"
+		                }
+		            ),
+		            each [CustomerH] <> null
+		                and Text.Trim([CustomerH]) <> ""
+		        ),
+		
+		    // Prevent duplicate historical customer names
+		    MappingCounts =
+		        Table.Group(
+		            CustomerMapping,
+		            {"CustomerH"},
+		            {
+		                {
+		                    "Count",
+		                    each Table.RowCount(_),
+		                    Int64.Type
+		                }
+		            }
+		        ),
+		
+		    DuplicateNames =
+		        Table.SelectRows(
+		            MappingCounts,
+		            each [Count] > 1
+		        ),
+		
+		    ValidatedMapping =
+		        if Table.RowCount(DuplicateNames) > 0 then
+		            error
+		                "Duplicate historical customer names in CustomerResolved. Merge stopped to prevent duplicated sales rows."
+		        else
+		            CustomerMapping,
+		
+		    // =========================================================
+		    // 5. Match historical sales to customer mapping
+		    // =========================================================
+		    #"Merged Customers" =
+		        Table.NestedJoin(
+		            #"Expanded CustomerClean",
+		            {"CustomerNameNormalized"},
+		            ValidatedMapping,
+		            {"CustomerH"},
+		            "CustomerMapping",
+		            JoinKind.LeftOuter
+		        ),
+		
+		    // =========================================================
+		    // 6. Add original and canonical customer IDs
+		    // =========================================================
+		    #"Expanded Customer Mapping" =
+		        Table.ExpandTableColumn(
+		            #"Merged Customers",
+		            "CustomerMapping",
+		            {
+		                "CustomerHKey",
+		                "CanonicalCustomerID"
+		            },
+		            {
+		                "CustomerHKey",
+		                "CanonicalCustomerID"
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 7. Set final types
+		    // =========================================================
+		    #"Final Types" =
+		        Table.TransformColumnTypes(
+		            #"Expanded Customer Mapping",
+		            {
+		                {"CustomerHKey", Int64.Type},
+		                {"CanonicalCustomerID", Int64.Type},
+		                {"InvoiceDate", type date}
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 8. Validate row count
+		    // =========================================================
+		    FinalOutput =
+		        if Table.RowCount(#"Final Types")
+		            <> Table.RowCount(#"Expanded CustomerClean") then
+		            error "Sales row count changed after customer merge."
+		        else
+		            #"Final Types"
+		in
+		    FinalOutput
+	lineageTag: 40425c0f-66d6-4feb-8f6d-acf00c421703
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CustomerH =
+		let
+		    // =========================================================
+		    // 1. Load historical customer master
+		    // =========================================================
+		    Source = Excel.Workbook(
+		        File.Contents(ProjectRoot & "\Source_Data\Historical_Excel\historical_sales.xlsx"),
+		        null,
+		        true
+		    ),
+		
+		    customers_Sheet =
+		        Source{[Item="customers", Kind="Sheet"]}[Data],
+		
+		    #"Promoted Headers" =
+		        Table.PromoteHeaders(
+		            customers_Sheet,
+		            [PromoteAllScalars=true]
+		        ),
+		
+		    #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Promoted Headers",
+		            {
+		                {"نام مشتری دیتابیس", type text},
+		                {"دسته", type text}
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 2. Add customers that exist in historical sales
+		    //    but do not exist in the customer sheet
+		    // =========================================================
+		    SalesCustomers =
+		        Table.Distinct(
+		            Table.SelectColumns(
+		                SalesItemH,
+		                {"نام مشتری دیتابیس"}
+		            )
+		        ),
+		
+		    MissingCustomers =
+		        Table.NestedJoin(
+		            SalesCustomers,
+		            {"نام مشتری دیتابیس"},
+		            #"Changed Type",
+		            {"نام مشتری دیتابیس"},
+		            "Match",
+		            JoinKind.LeftAnti
+		        ),
+		
+		    MissingCustomersWithoutMatch =
+		        Table.RemoveColumns(
+		            MissingCustomers,
+		            {"Match"}
+		        ),
+		
+		    MissingCustomersReady =
+		        Table.AddColumn(
+		            MissingCustomersWithoutMatch,
+		            "دسته",
+		            each null,
+		            type text
+		        ),
+		
+		    FinalCustomerH =
+		        Table.Combine(
+		            {
+		                #"Changed Type",
+		                MissingCustomersReady
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 3. Normalize historical customer names
+		    // =========================================================
+		    #"Added Customer Clean" =
+		        Table.AddColumn(
+		            FinalCustomerH,
+		            "CustomerClean",
+		            each fnCleanHistoricalCustomer([نام مشتری دیتابیس])
+		        ),
+		
+		    #"Expanded Customer Clean" =
+		        Table.ExpandRecordColumn(
+		            #"Added Customer Clean",
+		            "CustomerClean",
+		            {"CustomerType", "CustomerNameNormalized"},
+		            {"CustomerType", "CustomerNameNormalized"}
+		        ),
+		
+		    // =========================================================
+		    // 4. Normalize and standardize customer categories
+		    //    Category output always uses Persian characters
+		    // =========================================================
+		    #"Added Clean Category" =
+		        Table.AddColumn(
+		            #"Expanded Customer Clean",
+		            "دسته_اصلاح‌شده",
+		            each
+		                let
+		                    CategorySource =
+		                        if [دسته] = null
+		                        then null
+		                        else Text.Trim(Text.From([دسته])),
+		
+		                    PersianChars =
+		                        if CategorySource = null then
+		                            null
+		                        else
+		                            Text.Replace(
+		                                Text.Replace(
+		                                    Text.Replace(
+		                                        CategorySource,
+		                                        "ك",
+		                                        "ک"
+		                                    ),
+		                                    "ي",
+		                                    "ی"
+		                                ),
+		                                "ى",
+		                                "ی"
+		                            ),
+		
+		                    StandardCategory =
+		                        if PersianChars = null or PersianChars = "" then
+		                            null
+		
+		                        else if PersianChars = "دانشگاه" then
+		                            "مرکز آموزشی"
+		
+		                        else if PersianChars = "مرکز درمانی" then
+		                            "درمانگاه"
+		
+		                        else if PersianChars = "مصرف کننده فیزیوتراپی" then
+		                            "مصرف کننده"
+		
+		                        else if PersianChars = "مصرف کننده ورزشی" then
+		                            "مصرف کننده"
+		
+		                        else if PersianChars = "مصرف کننده پزشکی" then
+		                            "مصرف کننده"
+		
+		                        else if PersianChars = "نمایشگاه و کنگره" then
+		                            "نمایشگاه"
+		
+		                        else if PersianChars = "مهدکودک" then
+		                            "مهد کودک"
+		
+		                        else
+		                            PersianChars
+		                in
+		                    StandardCategory,
+		            type text
+		        ),
+		
+		    // =========================================================
+		    // 5. Remove completely blank customer names
+		    // =========================================================
+		    #"Removed Blank Customers" =
+		        Table.SelectRows(
+		            #"Added Clean Category",
+		            each
+		                [CustomerNameNormalized] <> null
+		                and Text.Trim([CustomerNameNormalized]) <> ""
+		        ),
+		
+		    // =========================================================
+		    // 6. One-time manual decisions for remaining category conflicts
+		    // =========================================================
+		    ManualCategoryMap = [], // Private customer-specific overrides omitted from public source.
+		
+		    // =========================================================
+		    // 7. Apply manual decisions and default category rule
+		    //
+		    // Priority:
+		    // 1. Manual decision
+		    // 2. Existing cleaned category
+		    // 3. Blank category + non-normal customer -> Consumer
+		    // =========================================================
+		    #"Added Final Category" =
+		        Table.AddColumn(
+		            #"Removed Blank Customers",
+		            "FinalCategory",
+		            each
+		                let
+		                    ManualCategory =
+		                        Record.FieldOrDefault(
+		                            ManualCategoryMap,
+		                            [CustomerNameNormalized],
+		                            null
+		                        )
+		                in
+		                    if ManualCategory <> null then
+		                        ManualCategory
+		
+		                    else if [دسته_اصلاح‌شده] <> null
+		                        and Text.Trim([دسته_اصلاح‌شده]) <> "" then
+		                        [دسته_اصلاح‌شده]
+		
+		                    else if [CustomerType] <> "عادي" then
+		                        "مصرف کننده"
+		
+		                    else
+		                        null,
+		            type text
+		        ),
+		
+		    // =========================================================
+		    // 8. Remove temporary/raw category columns
+		    // =========================================================
+		    #"Removed Old Categories" =
+		        Table.RemoveColumns(
+		            #"Added Final Category",
+		            {
+		                "دسته",
+		                "دسته_اصلاح‌شده"
+		            }
+		        ),
+		
+		    #"Renamed Final Category" =
+		        Table.RenameColumns(
+		            #"Removed Old Categories",
+		            {
+		                {"FinalCategory", "دسته"}
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 9. Remove duplicate historical customers
+		    //    At this point all known category conflicts are resolved
+		    // =========================================================
+		    #"Removed Customer Duplicates" =
+		        Table.Distinct(
+		            #"Renamed Final Category",
+		            {"CustomerNameNormalized"}
+		        ),
+		    Custom1 = #"Removed Customer Duplicates"
+		in
+		    Custom1
+	lineageTag: d854c841-698a-4a6d-b2d6-05571e561195
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CustomerJoin =
+		let
+		    // =========================================================
+		    // 1. Prepare Historical customers
+		    // =========================================================
+		    HistoricalSource =
+		        Table.TransformColumnTypes(
+		            CustomerH,
+		            {
+		                {"CustomerNameNormalized", type text},
+		                {"دسته", type text}
+		            }
+		        ),
+		
+		    HistoricalPrepared =
+		        Table.SelectColumns(
+		            HistoricalSource,
+		            {"CustomerNameNormalized", "دسته"}
+		        ),
+		
+		    HistoricalRenamed =
+		        Table.RenameColumns(
+		            HistoricalPrepared,
+		            {
+		                {"CustomerNameNormalized", "CustomerH"},
+		                {"دسته", "CatH"}
+		            }
+		        ),
+		
+		    HistoricalSorted =
+		        Table.Sort(
+		            HistoricalRenamed,
+		            {{"CustomerH", Order.Ascending}}
+		        ),
+		
+		    AddedCustomerHKey =
+		        Table.AddIndexColumn(
+		            HistoricalSorted,
+		            "CustomerHKey",
+		            1,
+		            1,
+		            Int64.Type
+		        ),
+		
+		    HistoricalFinal =
+		        Table.ReorderColumns(
+		            AddedCustomerHKey,
+		            {"CustomerHKey", "CustomerH", "CatH"}
+		        ),
+		
+		    // =========================================================
+		    // 2. Prepare Sepidar customers
+		    // =========================================================
+		    SepidarSource =
+		        Table.TransformColumnTypes(
+		            CustomerS,
+		            {{"CustomerNameNormalized", type text}}
+		        ),
+		
+		    AddedTafzilS =
+		        Table.AddColumn(
+		            SepidarSource,
+		            "TafzilS",
+		            each
+		                let
+		                    CustomerIdValue =
+		                        Record.FieldOrDefault(_, "CustomerId", null),
+		
+		                    DLCodeValue =
+		                        Record.FieldOrDefault(_, "DLCode", null)
+		                in
+		                    if CustomerIdValue <> null then
+		                        Text.From(CustomerIdValue)
+		                    else if DLCodeValue <> null then
+		                        Text.From(DLCodeValue)
+		                    else
+		                        null,
+		            type text
+		        ),
+		
+		    AddedCatS =
+		        Table.AddColumn(
+		            AddedTafzilS,
+		            "CatS",
+		            each
+		                let
+		                    GroupCategory =
+		                        Record.FieldOrDefault(
+		                            _, "CustomerGroupingTitle", null
+		                        ),
+		
+		                    DirectCategory =
+		                        Record.FieldOrDefault(_, "دسته", null)
+		                in
+		                    if GroupCategory <> null
+		                        and Text.Trim(Text.From(GroupCategory)) <> "" then
+		                        Text.From(GroupCategory)
+		                    else if DirectCategory <> null
+		                        and Text.Trim(Text.From(DirectCategory)) <> "" then
+		                        Text.From(DirectCategory)
+		                    else
+		                        null,
+		            type text
+		        ),
+		
+		    SepidarPrepared =
+		        Table.SelectColumns(
+		            AddedCatS,
+		            {"CustomerNameNormalized", "CatS", "TafzilS"}
+		        ),
+		
+		    SepidarRenamed =
+		        Table.RenameColumns(
+		            SepidarPrepared,
+		            {{"CustomerNameNormalized", "CustomerS"}}
+		        ),
+		
+		    // =========================================================
+		    // 3. Full Outer Exact Join
+		    // =========================================================
+		    ExactJoin =
+		        Table.NestedJoin(
+		            HistoricalFinal,
+		            {"CustomerH"},
+		            SepidarRenamed,
+		            {"CustomerS"},
+		            "SepidarMatch",
+		            JoinKind.FullOuter
+		        ),
+		
+		    ExpandedSepidar =
+		        Table.ExpandTableColumn(
+		            ExactJoin,
+		            "SepidarMatch",
+		            {"CustomerS", "CatS", "TafzilS"},
+		            {"CustomerS", "CatS", "TafzilS"}
+		        ),
+		
+		    // =========================================================
+		    // 4. Match status
+		    // =========================================================
+		    AddedMatchStatus =
+		        Table.AddColumn(
+		            ExpandedSepidar,
+		            "MatchStatus",
+		            each
+		                if [CustomerHKey] <> null and [TafzilS] <> null then
+		                    "Exact"
+		                else if [CustomerHKey] <> null then
+		                    "HistoricalOnly"
+		                else if [TafzilS] <> null then
+		                    "SepidarOnly"
+		                else
+		                    "Unknown",
+		            type text
+		        ),
+		
+		    // =========================================================
+		    // 5. Combined customer identifier
+		    // =========================================================
+		    AddedUnifiedCustomerID =
+		        Table.AddColumn(
+		            AddedMatchStatus,
+		            "UnifiedCustomerID",
+		            each
+		                let
+		                    H =
+		                        if [CustomerHKey] = null then
+		                            "NULL"
+		                        else
+		                            Number.ToText(
+		                                Number.From([CustomerHKey]),
+		                                "0",
+		                                "en-US"
+		                            ),
+		
+		                    S =
+		                        if [TafzilS] = null then
+		                            "NULL"
+		                        else
+		                            Text.Trim(Text.From([TafzilS]))
+		                in
+		                    "H:" & H & "|S:" & S,
+		            type text
+		        ),
+		
+		    // =========================================================
+		    // 6. Final output
+		    // =========================================================
+		    FinalOutput =
+		        Table.ReorderColumns(
+		            AddedUnifiedCustomerID,
+		            {
+		                "UnifiedCustomerID",
+		                "CustomerHKey",
+		                "CustomerH",
+		                "CatH",
+		                "TafzilS",
+		                "CustomerS",
+		                "CatS",
+		                "MatchStatus"
+		            }
+		        ),
+		
+		    // =========================================================
+		    // 7. Incremental SQLite sync
+		    // =========================================================
+		    PythonCode =
+		        Text.Combine(
+		            {
+		                "import sys",
+		                "from pathlib import Path",
+		                "",
+		                "PROJECT_ROOT = Path(__import__('os').environ['CUSTOMER_PROJECT_ROOT']).resolve()",
+		                "PYTHON_DIR = PROJECT_ROOT / 'Python'",
+		                "DB_PATH = PROJECT_ROOT / 'SQL' / 'customer_resolution.db'",
+		                "",
+		                "if not PYTHON_DIR.is_dir():",
+		                "    raise FileNotFoundError(f'Python folder not found: {PYTHON_DIR}')",
+		                "",
+		                "if not DB_PATH.is_file():",
+		                "    raise FileNotFoundError(f'SQLite database not found: {DB_PATH}')",
+		                "",
+		                "if str(PYTHON_DIR) not in sys.path:",
+		                "    sys.path.insert(0, str(PYTHON_DIR))",
+		                "",
+		                "from source_sync import sync_dataframe",
+		                "",
+		                "summary = sync_dataframe(dataset, DB_PATH)",
+		                "print('LOCAL SQLITE SYNC:', summary)",
+		                "result = dataset.copy()"
+		            },
+		            "#(lf)"
+		        ),
+		
+		    RunPython =
+		        Python.Execute(
+		            PythonCode,
+		            [dataset = FinalOutput]
+		        ),
+		
+		    Result =
+		        RunPython{[Name = "result"]}[Value],
+		
+		    // =========================================================
+		    // 8. Final data types
+		    // =========================================================
+		    ChangedType =
+		        Table.TransformColumnTypes(
+		            Result,
+		            {
+		                {"UnifiedCustomerID", type text},
+		                {"CustomerHKey", Int64.Type},
+		                {"CustomerH", type text},
+		                {"CatH", type text},
+		                {"TafzilS", type text},
+		                {"CustomerS", type text},
+		                {"CatS", type text},
+		                {"MatchStatus", type text}
+		            }
+		        )
+		in
+		    ChangedType
+	lineageTag: 1bd74456-dc91-4093-a969-e0ae77a06e9b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CustomerS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		    GNR_vwParty = ErpDatabase{[Schema="GNR",Item="vwParty"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(GNR_vwParty,{{"DLCode", Int64.Type}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Name_En", "LastName_En", "Website", "Email", "IsActive", "DLTitle_En", "DLType", "IsVendor", "VendorGroupingRef", "IsBroker", "BrokerGroupingRef", "CommissionRate", "BrokerOpeningBalance", "IsPurchasingAgent", "IsEmployee", "IsCustomer", "SalespersonPartyRef", "VendorGroupingCode", "VendorGroupingTitle_En", "CustomerGroupingTitle_En", "BrokerGroupingCode", "BrokerGroupingTitle", "BrokerGroupingTitle_En", "IsInBlacklist", "BrokerOpeningBalanceType", "MaximumQuantityCredit", "HasQuantityCredit", "QuantityCreditCheckingType", "FullAddress_En", "BirthDate", "MarriageDate", "HasCredit", "CreditCheckingType", "CustomerRemaining", "Guid", "CreatorName_En", "ModifierName_En", "PassportNumber", "PartyFax"}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"PartyId", Int64.Type}, {"Type", Int64.Type}, {"SubType", Int64.Type}, {"EconomicCode", type text}, {"RegistrationCode", Int64.Type}, {"DLRef", Int64.Type}, {"DLCode", Int64.Type}, {"DiscountRate", Percentage.Type}, {"MaximumCredit", Int64.Type}, {"CustomerGroupingCode", Int64.Type}, {"Version", Int64.Type}, {"Creator", Int64.Type}, {"LastModifier", Int64.Type}, {"IdentificationCode", Int64.Type}, {"CustomerCategoryForTax", Int64.Type}, {"CreationDate", type datetime}, {"LastModificationDate", type datetime}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"DLCode", "CustomerId"}}),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"SubType", "DiscountRate", "MaximumCredit", "VendorGroupingTitle", "Version", "Creator", "Phone", "CustomerCategoryForTax", "CreatorName", "ModifierName", "FullAddress", "LastModificationDate", "LastModifier", "CreationDate", "CustomerGroupingTitle", "CustomerGroupingRef"}),
+		    #"Added Custom" =
+		    Table.AddColumn(
+		        #"Removed Columns1",
+		        "CustomerNameNormalized",
+		        each fnCleanSepidarCustomer([DLTitle]),
+		        type text
+		    ),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"CustomerNameNormalized", type text}}),
+		    Custom1 = #"Changed Type2"
+		in
+		    Custom1
+	lineageTag: bbbaaac1-8364-41f6-8af6-f04e0021d434
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CustomerGroupS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		    GNR_Grouping = ErpDatabase{[Schema="GNR",Item="Grouping"]}[Data],
+		    #"Filtered Rows" = Table.SelectRows(GNR_Grouping, each ([EntityType] = "SG.General.PartyManagement.Common.PartyCustomerGroup")),
+		    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Code"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"FullCode", Int64.Type}}),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type",{"CreditCheckingType", "Version", "Creator", "CreationDate", "LastModifier", "LastModificationDate", "CalculationFormulaRef", "ParentGroupRef", "MaximumQuantityCredit", "HasQuantityCredit", "QuantityCreditCheckingType", "GNR.CalculationFormula", "GNR.Grouping(GroupingID)", "GNR.Grouping(ParentGroupRef)", "GNR.Party(GroupingID)", "GNR.Party(GroupingID) 2", "INV.Item(GroupingID)", "INV.Item(GroupingID) 2", "INV.Item(GroupingID) 3", "SLS.AdditionFactor", "SLS.Discount", "SLS.DiscountQuantityItem(GroupingID)", "SLS.DiscountQuantityItem(GroupingID) 2", "SLS.PriceNoteItem", "MaximumCredit", "HasCredit", "Title_En"})
+		in
+		    #"Removed Columns1"
+	lineageTag: 007d04c6-99c5-43a9-91ab-4bc6f0609599
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression SalesS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		    SLS_vwInvoice = ErpDatabase{[Schema="SLS",Item="vwInvoice"]}[Data],
+		
+		    #"Removed Columns" =
+		        Table.RemoveColumns(
+		            SLS_vwInvoice,
+		            {"CustomerPartyName_En"}
+		        ),
+		
+		    #"Renamed Columns" =
+		        Table.RenameColumns(
+		            #"Removed Columns",
+		            {{"CustomerPartyDLCode", "CustomerId"}}
+		        ),
+		
+		    #"Removed Columns1" =
+		        Table.RemoveColumns(
+		            #"Renamed Columns",
+		            {
+		                "DiscountOnCustomer",
+		                "CustomerGroupingRef",
+		                "CustomerGroupingTitle",
+		                "CustomerGroupingTitle_En",
+		                "CustomerGroupingCode",
+		                "Agreements",
+		                "TaxPayerBillIssueDateTime",
+		                "SettlementType",
+		                "HasSendedMainBill",
+		                "HasManualBill",
+		                "PathTitle",
+		                "PathTitle_En",
+		                "Guid",
+		                "Description",
+		                "AgreementRef",
+		                "TotalReceivedAmount",
+		                "AreaTitle",
+		                "AreaTitle_En",
+		                "CustomerRealName_En",
+		                "BillRemainder",
+		                "VendorRemainder",
+		                "CustomerRemainder",
+		                "ModifierName",
+		                "ModifierName_En",
+		                "BaseOnInventoryDelivery",
+		                "CustomerIsInBlacklist",
+		                "CreatorName",
+		                "CreatorName_En",
+		                "CustomerPhone",
+		                "CustomerFax",
+		                "CustomerEMail",
+		                "CustomerCity",
+		                "CustomerCity_En",
+		                "CustomerVillage",
+		                "CustomerZipCode",
+		                "CustomerBranchCode",
+		                "CustomerIdentificationCode",
+		                "CustomerEconomicCode",
+		                "CustomerPassportNumber",
+		                "CustomerState",
+		                "CustomerState_En",
+		                "VoucherDate",
+		                "LastModifier",
+		                "LastModificationDate",
+		                "FiscalYearRef",
+		                "Rate",
+		                "Creator",
+		                "AdditionFactorInBaseCurrency",
+		                "DutyInBaseCurrency",
+		                "NetPriceInBaseCurrency",
+		                "AdditionFactor_VatIneffective",
+		                "AdditionFactorInBaseCurrency_VatIneffective",
+		                "AdditionFactor",
+		                "Duty",
+		                "AdditionFactor_VatEffective",
+		                "AdditionFactorInBaseCurrency_VatEffective",
+		                "TaxInBaseCurrency",
+		                "AdditionInBaseCurrency",
+		                "DiscountInBaseCurrency",
+		                "PriceInBaseCurrency",
+		                "SLTitle",
+		                "SLTitle_En",
+		                "State",
+		                "ShouldControlCustomerCredit",
+		                "CurrencyPrecisionCount",
+		                "SLRef",
+		                "SLCode",
+		                "DeliveryLocationRef",
+		                "DeliveryLocationTitle",
+		                "DeliveryLocationTitle_En",
+		                "CurrencyRef",
+		                "CurrencyTitle",
+		                "CurrencyTitle_En",
+		                "QuotationNumber",
+		                "OrderRef",
+		                "OrderNumber",
+		                "QuotationRef",
+		                "PartyAddress",
+		                "PartyAddress_En",
+		                "SaleTypeTitle_En",
+		                "SaleTypeTitle",
+		                "SaleTypeMarket",
+		                "PartyAddressRef",
+		                "SignatureRef",
+		                "SaleTypeNumber",
+		                "CustomerPartyName",
+		                "CustomerPartyRef"
+		            }
+		        ),
+		
+		    #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Removed Columns1",
+		            {{"InvoiceId", Int64.Type}}
+		        ),
+		
+		    #"Removed Columns2" =
+		        Table.RemoveColumns(
+		            #"Changed Type",
+		            {"CustomerPartyDLRef"}
+		        ),
+		
+		    #"Renamed Columns1" =
+		        Table.RenameColumns(
+		            #"Removed Columns2",
+		            {
+		                {"Number", "InvoiceNo"},
+		                {"SaleTypeRef", "InvoiceType"},
+		                {"Date", "InvoiceDate"}
+		            }
+		        ),
+		
+		    #"Renamed Columns2" =
+		        Table.RenameColumns(
+		            #"Renamed Columns1",
+		            {
+		                {"Price", "InvoiceSum"},
+		                {"Discount", "InvoiceDiscount"},
+		                {"Addition", "InvoiceAddition"},
+		                {"Tax", "InvoiceTax"},
+		                {"NetPrice", "InvoiceNet"}
+		            }
+		        ),
+		
+		    #"Removed Columns3" =
+		        Table.RemoveColumns(
+		            #"Renamed Columns2",
+		            {
+		                "Version",
+		                "CreationDate",
+		                "VoucherRef",
+		                "VoucherNumber",
+		                "CustomerRealName"
+		            }
+		        ),
+		
+		    #"Removed Columns4" =
+		        Table.RemoveColumns(
+		            #"Removed Columns3",
+		            {
+		                "RemainingAmount",
+		                "InvoiceSum",
+		                "InvoiceDiscount",
+		                "InvoiceAddition",
+		                "InvoiceTax",
+		                "InvoiceNet"
+		            }
+		        ),
+		
+		    #"Renamed Columns3" =
+		        Table.RenameColumns(
+		            #"Removed Columns4",
+		            {{"InvoiceNo", "InvoiceNumber"}}
+		        ),
+		
+		    #"Sorted Rows" =
+		        Table.Sort(
+		            #"Renamed Columns3",
+		            {{"CustomerId", Order.Ascending}}
+		        ),
+		
+		    #"Changed Type1" =
+		        Table.TransformColumnTypes(
+		            #"Sorted Rows",
+		            {{"CustomerId", Int64.Type}}
+		        ),
+		
+		    // ============================================
+		    // CustomerResolved mapping
+		    // ============================================
+		
+		    CustomerMappingSource =
+		        Table.SelectRows(
+		            Table.SelectColumns(
+		                CustomerResolved,
+		                {"TafzilS", "CanonicalCustomerID"}
+		            ),
+		            each [TafzilS] <> null
+		                and [CanonicalCustomerID] <> null
+		        ),
+		
+		    CustomerMappingTyped =
+		        Table.TransformColumnTypes(
+		            CustomerMappingSource,
+		            {
+		                {"TafzilS", Int64.Type},
+		                {"CanonicalCustomerID", Int64.Type}
+		            }
+		        ),
+		
+		    CustomerMappingDistinct =
+		        Table.Distinct(CustomerMappingTyped),
+		
+		    // Validate one canonical ID per TafzilS
+		    MappingCounts =
+		        Table.Group(
+		            CustomerMappingDistinct,
+		            {"TafzilS"},
+		            {
+		                {
+		                    "Count",
+		                    each Table.RowCount(_),
+		                    Int64.Type
+		                }
+		            }
+		        ),
+		
+		    ConflictingMappings =
+		        Table.SelectRows(
+		            MappingCounts,
+		            each [Count] > 1
+		        ),
+		
+		    ValidatedMapping =
+		        if Table.IsEmpty(ConflictingMappings) then
+		            CustomerMappingDistinct
+		        else
+		            error "A TafzilS is mapped to multiple CanonicalCustomerID values.",
+		
+		    // Merge SalesS.CustomerId with CustomerResolved.TafzilS
+		    #"Merged Customers" =
+		        Table.NestedJoin(
+		            #"Changed Type1",
+		            {"CustomerId"},
+		            ValidatedMapping,
+		            {"TafzilS"},
+		            "CustomerMapping",
+		            JoinKind.LeftOuter
+		        ),
+		
+		    #"Expanded Customers" =
+		        Table.ExpandTableColumn(
+		            #"Merged Customers",
+		            "CustomerMapping",
+		            {"CanonicalCustomerID"},
+		            {"CanonicalCustomerID"}
+		        ),
+		
+		    // Verify invoice count remains unchanged
+		    FinalOutput =
+		        if Table.RowCount(#"Expanded Customers")
+		            = Table.RowCount(#"Changed Type1") then
+		            #"Expanded Customers"
+		        else
+		            error "SalesS row count changed after customer mapping."
+		
+		in
+		    FinalOutput
+	lineageTag: bfb94d4a-551e-4d33-87e1-ca535cae03d8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression SalesItemS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		    SLS_vwInvoiceItem = ErpDatabase{[Schema="SLS",Item="vwInvoiceItem"]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(SLS_vwInvoiceItem,{"BankFeeForCurrencySaleInBaseCurrency", "ItemSaleGroupRef", "ItemPurchaseGroupRef", "IsAggregateDiscountInvoiceItem", "TaxPayerCurrencyPurchaseRate", "ConsumerFee", "Bsrn", "SecondaryUnitTitle", "SecondaryUnitTitle_En", "PRoductPackRef", "ProductPackTitle", "ProductPackQuantity", "DiscountItemGroupRef", "BankFeeForCurrencySale", "CalculationFormulaRef", "DiscountInvoiceItemRef", "PriceInfoPriceDiscount", "PriceInfoPercentDiscount", "DiscountInBaseCurrency", "AdditionInBaseCurrency", "TaxInBaseCurrency", "DutyInBaseCurrency", "NetPriceInBaseCurrency", "ItemBarCode", "ItemIranCode", "UnitTitle", "UnitTitle_En", "TaxExempt", "PriceInBaseCurrency", "Duty", "NetPrice", "Rate", "AggregateAmountPercentDiscount", "AggregateAmountPriceDiscount", "AggregateAmountDiscountRate", "AdditionFactorInBaseCurrency", "AdditionFactor", "AdditionFactorInBaseCurrency_VatIneffective", "CustomerDiscountRate", "AdditionFactor_VatEffective", "AdditionFactorInBaseCurrency_VatEffective", "AdditionFactor_VatIneffective", "PriceInfoDiscountRate", "CustomerDiscount", "Price", "SecondaryQuantity", "TracingRef", "TracingTitle", "PropertyAmounts", "StockTitle_En", "StockTitle", "SerialTracking", "StockCode", "ItemSecondaryUnitRef", "ItemIsUnitRatioConstant", "ItemUnitsRatio", "ItemTracingCategoryRef", "ItemUnitRef", "Description_En", "ItemTitle_En", "Description", "ItemTitle", "ItemRef", "OrderItemRef", "QuotationItemRef"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"ItemCode", "ProductId"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: d90ee7e9-4704-4634-ad3c-adb3994daf53
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression ReturnedS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		
+		    // Returned invoice headers
+		    SLS_ReturnedInvoice =
+		        ErpDatabase{[Schema="SLS", Item="ReturnedInvoice"]}[Data],
+		
+		    #"Removed Columns" =
+		        Table.RemoveColumns(
+		            SLS_ReturnedInvoice,
+		            {
+		                "ACC.Account",
+		                "ACC.Voucher",
+		                "DST.ColdDistributionReturnedInvoice",
+		                "DST.DebtCollectionListInvoice",
+		                "DST.HotDistributionInventoryDelivery",
+		                "DST.HotDistributionSaleDocument",
+		                "FMK.FiscalYear",
+		                "GNR.BillItem",
+		                "GNR.Currency",
+		                "GNR.MarketingDisketteItem",
+		                "GNR.MarketingDisketteItem1396",
+		                "GNR.Party",
+		                "GNR.PartyAddress",
+		                "GNR.TaxPayerBill",
+		                "GNR.VatItem",
+		                "POS.SettlementItem",
+		                "RPA.PaymentHeader",
+		                "SLS.CommissionCalculationItem",
+		                "SLS.Quotation",
+		                "SLS.ReturnedInvoiceBroker",
+		                "SLS.ReturnedInvoiceCommissionBroker",
+		                "SLS.ReturnedInvoiceItem",
+		                "SLS.SaleType",
+		                "Description",
+		                "SignatureRef",
+		                "NetPrice",
+		                "TaxPayerBillIssueDateTime",
+		                "Guid",
+		                "PaymentHeaderRef",
+		                "VoucherRef",
+		                "FiscalYearRef",
+		                "LastModificationDate",
+		                "LastModifier",
+		                "Rate",
+		                "Version",
+		                "Creator",
+		                "AdditionFactor_VatIneffective",
+		                "AdditionFactorInBaseCurrency_VatIneffective",
+		                "NetPriceInBaseCurrency",
+		                "CreationDate",
+		                "Duty",
+		                "DutyInBaseCurrency",
+		                "AdditionFactor_VatEffective",
+		                "AdditionFactorInBaseCurrency_VatEffective",
+		                "DiscountInBaseCurrency",
+		                "Addition",
+		                "AdditionInBaseCurrency",
+		                "Tax",
+		                "TaxInBaseCurrency",
+		                "PriceInBaseCurrency",
+		                "Discount",
+		                "Price",
+		                "CurrencyRef",
+		                "SLRef",
+		                "PartyAddressRef",
+		                "CustomerRealName",
+		                "CustomerRealName_En",
+		                "QuotationRef"
+		            }
+		        ),
+		
+		    // Rename returned invoice number
+		    #"Renamed Columns" =
+		        Table.RenameColumns(
+		            #"Removed Columns",
+		            {{"Number", "ReturnedNumber"}}
+		        ),
+		
+		    // Load customer DLCode mapping from Sepidar
+		    GNR_vwParty =
+		        ErpDatabase{[Schema="GNR", Item="vwParty"]}[Data],
+		
+		    PartyMapping =
+		        Table.TransformColumnTypes(
+		            Table.SelectColumns(
+		                GNR_vwParty,
+		                {"PartyId", "DLCode"}
+		            ),
+		            {
+		                {"PartyId", Int64.Type},
+		                {"DLCode", Int64.Type}
+		            }
+		        ),
+		
+		    // Prepare internal customer reference
+		    #"Changed Customer Ref Type" =
+		        Table.TransformColumnTypes(
+		            #"Renamed Columns",
+		            {{"CustomerPartyRef", Int64.Type}}
+		        ),
+		
+		    // Join PartyId to retrieve DLCode
+		    #"Merged Customer" =
+		        Table.NestedJoin(
+		            #"Changed Customer Ref Type",
+		            {"CustomerPartyRef"},
+		            PartyMapping,
+		            {"PartyId"},
+		            "CustomerLookup",
+		            JoinKind.LeftOuter
+		        ),
+		
+		    // Expand DLCode as CustomerId
+		    #"Expanded Customer" =
+		        Table.ExpandTableColumn(
+		            #"Merged Customer",
+		            "CustomerLookup",
+		            {"DLCode"},
+		            {"CustomerId"}
+		        ),
+		
+		    // Remove internal customer reference
+		    #"Removed CustomerPartyRef" =
+		        Table.RemoveColumns(
+		            #"Expanded Customer",
+		            {"CustomerPartyRef"}
+		        ),
+		
+		    // ============================================
+		    // CustomerResolved mapping
+		    // ============================================
+		
+		    #"Changed CustomerId Type" =
+		        Table.TransformColumnTypes(
+		            #"Removed CustomerPartyRef",
+		            {{"CustomerId", Int64.Type}}
+		        ),
+		
+		    CustomerMappingSource =
+		        Table.SelectRows(
+		            Table.SelectColumns(
+		                CustomerResolved,
+		                {"TafzilS", "CanonicalCustomerID"}
+		            ),
+		            each [TafzilS] <> null
+		                and [CanonicalCustomerID] <> null
+		        ),
+		
+		    CustomerMappingTyped =
+		        Table.TransformColumnTypes(
+		            CustomerMappingSource,
+		            {
+		                {"TafzilS", Int64.Type},
+		                {"CanonicalCustomerID", Int64.Type}
+		            }
+		        ),
+		
+		    CustomerMappingDistinct =
+		        Table.Distinct(CustomerMappingTyped),
+		
+		    // Check that each TafzilS maps to one canonical customer
+		    MappingCounts =
+		        Table.Group(
+		            CustomerMappingDistinct,
+		            {"TafzilS"},
+		            {
+		                {
+		                    "Count",
+		                    each Table.RowCount(_),
+		                    Int64.Type
+		                }
+		            }
+		        ),
+		
+		    ConflictingMappings =
+		        Table.SelectRows(
+		            MappingCounts,
+		            each [Count] > 1
+		        ),
+		
+		    ValidatedMapping =
+		        if Table.IsEmpty(ConflictingMappings) then
+		            CustomerMappingDistinct
+		        else
+		            error "A TafzilS is mapped to multiple CanonicalCustomerID values.",
+		
+		    // Merge returned invoices with canonical customer mapping
+		    #"Merged Canonical Customers" =
+		        Table.NestedJoin(
+		            #"Changed CustomerId Type",
+		            {"CustomerId"},
+		            ValidatedMapping,
+		            {"TafzilS"},
+		            "CustomerMapping",
+		            JoinKind.LeftOuter
+		        ),
+		
+		    // Expand CanonicalCustomerID
+		    #"Expanded Canonical Customers" =
+		        Table.ExpandTableColumn(
+		            #"Merged Canonical Customers",
+		            "CustomerMapping",
+		            {"CanonicalCustomerID"},
+		            {"CanonicalCustomerID"}
+		        ),
+		
+		    // Validate that no returned invoice rows were duplicated
+		    FinalOutput =
+		        if Table.RowCount(#"Expanded Canonical Customers")
+		            = Table.RowCount(#"Changed CustomerId Type") then
+		            #"Expanded Canonical Customers"
+		        else
+		            error "ReturnsS row count changed after customer mapping."
+		
+		in
+		    FinalOutput
+	lineageTag: 84607585-01ed-4f5e-9f1d-d7aa425d1801
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression ReturnedItemS =
+		let
+		    Source = Sql.Databases(SqlServer),
+		    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+		    SLS_ReturnedInvoiceItem = ErpDatabase{[Schema="SLS",Item="ReturnedInvoiceItem"]}[Data],
+		    #"Removed Columns" = Table.RemoveColumns(SLS_ReturnedInvoiceItem,{"TracingRef", "SecondaryQuantity", "PriceInBaseCurrency", "DiscountInBaseCurrency", "PriceInfoDiscountRate", "CustomerDiscount", "CustomerDiscountRate", "PriceInfoPriceDiscount", "PriceInfoPercentDiscount", "AggregateAmountDiscountRate", "AggregateAmountPriceDiscount", "AggregateAmountPercentDiscount", "AdditionInBaseCurrency", "TaxInBaseCurrency", "Duty", "DutyInBaseCurrency", "AdditionFactor_VatEffective", "AdditionFactorInBaseCurrency_VatEffective", "AdditionFactor_VatIneffective", "AdditionFactorInBaseCurrency_VatIneffective", "NetPriceInBaseCurrency", "Rate", "ReturnOrderItemRef", "Description", "DST.ReturnOrderItem(ForDiscountReturnedOrderItemRef)", "DST.ReturnOrderItem(ReturnOrderItemRef)", "DST.ReturnReason", "GNR.TaxPayerBillItem", "INV.InventoryDeliveryItem", "INV.Stock", "INV.Tracing", "INV.VoucherItemTracking", "SLS.CommissionCalculationInvoice", "SLS.InvoiceItem(ForDiscountInvoiceItemRef)", "SLS.InvoiceItem(InvoiceItemRef)", "SLS.ProductPack", "SLS.ReturnedInvoiceItem(DiscountReturnedInvoiceItemRef)", "SLS.ReturnedInvoiceItem(ReturnedInvoiceItemID)", "SLS.ReturnedInvoiceItemAdditionFactor", "NetPrice", "Bsrn", "IsAggregateDiscountInvoiceItem", "ForDiscountReturnedOrderItemRef", "ForDiscountInvoiceItemRef", "DiscountReturnedInvoiceItemRef", "ProductPackRef", "ProductPackQuantity", "ReturnReasonRef", "Description_En", "Price"}),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Removed Columns",{"InvoiceItemRef", "ItemRef"}),
+		    #"Expanded INV.Item" = Table.ExpandRecordColumn(#"Removed Columns1", "INV.Item", {"Code"}, {"INV.Item.Code"}),
+		    #"Expanded SLS.ReturnedInvoice" = Table.ExpandRecordColumn(#"Expanded INV.Item", "SLS.ReturnedInvoice", {"Number"}, {"SLS.ReturnedInvoice.Number"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded SLS.ReturnedInvoice",{{"INV.Item.Code", "ProductId"}, {"SLS.ReturnedInvoice.Number", "ReturnedNumber"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 6aebc226-1e8d-47aa-8c6b-802f3edd2935
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CustomerResolved =
+		let
+		    PythonCode =
+		        Text.Combine(
+		            {
+		                "import sqlite3",
+		                "import pandas as pd",
+		                "from pathlib import Path",
+		                "",
+		                "DB_PATH = Path(__import__('os').environ['CUSTOMER_PROJECT_ROOT']).resolve() / 'SQL' / 'customer_resolution.db'",
+		                "",
+		                "if not DB_PATH.is_file():",
+		                "    raise FileNotFoundError(f'Database not found: {DB_PATH}')",
+		                "",
+		                "sql = '''",
+		                "SELECT",
+		                "    j.customer_row_id AS CustomerRowID,",
+		                "    j.CustomerH,",
+		                "    j.CustomerHKey,",
+		                "    j.TafzilS,",
+		                "    i.canonical_customer_id AS CanonicalCustomerID",
+		                "FROM customer_join AS j",
+		                "LEFT JOIN customer_identity AS i",
+		                "    ON j.customer_row_id = i.customer_row_id",
+		                "ORDER BY j.customer_row_id",
+		                "'''",
+		                "",
+		                "conn = sqlite3.connect(",
+		                "    DB_PATH.resolve().as_uri() + '?mode=ro',",
+		                "    uri=True",
+		                ")",
+		                "",
+		                "try:",
+		                "    CustomerResolved = pd.read_sql_query(sql, conn)",
+		                "finally:",
+		                "    conn.close()"
+		            },
+		            "#(lf)"
+		        ),
+		
+		    RunPython =
+		        Python.Execute(PythonCode),
+		
+		    Result =
+		        RunPython{[Name = "CustomerResolved"]}[Value],
+		
+		    Final =
+		        Table.TransformColumnTypes(
+		            Result,
+		            {
+		                {"CustomerRowID", Int64.Type},
+		                {"CustomerH", type text},
+		                {"CustomerHKey", Int64.Type},
+		                {"TafzilS", Int64.Type},
+		                {"CanonicalCustomerID", Int64.Type}
+		            }
+		        )
+		in
+		    Final
+	lineageTag: a543007d-4788-48ad-bcd1-c4bffdeaa44c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+
+expression ProjectRoot = "C:\SET_PROJECT_ROOT" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression SqlServer = "sql-server.example.invalid" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression SqlDatabase = "SET_DATABASE_NAME" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

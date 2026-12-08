@@ -1,0 +1,376 @@
+table ReturnsItemFinal
+	lineageTag: a8f3d322-6d39-4ac1-acb2-e7d17b226bd0
+
+	measure 'Return Quantity' = ```
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[Quantity]),
+			    0
+			)
+			
+			```
+		lineageTag: 854f719c-848c-4a67-9a9a-7b5be1cfdabf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Returns' =
+			
+			COALESCE(
+			    SUMX(
+			        ReturnsItemFinal,
+			        ReturnsItemFinal[Quantity] *
+			        ReturnsItemFinal[UnitPrice]
+			    ),
+			    0
+			)
+		formatString: #,0"ريال";#,0-"ريال";#,0"ريال"
+		lineageTag: 546894b6-0071-491a-b0a3-685dba26a5af
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Return Discount' =
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[DiscountAmount]),
+			    0
+			)
+		lineageTag: 7e409af9-6098-4633-968b-ace530b044f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Return VAT' = ```
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[VATAmount]),
+			    0
+			)
+			
+			```
+		lineageTag: 5ee64b59-544c-4912-9c4b-a70d0bd9eb0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnKey
+		dataType: string
+		lineageTag: c444292e-79d4-4b55-8f4b-2f1618790803
+		summarizeBy: none
+		sourceColumn: ReturnKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductId
+		dataType: string
+		lineageTag: b98465f5-acdb-4ae6-a8ec-dc9ee23fab48
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 77a7752b-1f24-42b4-abda-afc9381ffe34
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 53b20c48-19d8-4395-a61e-a81743d97d7c
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 56acf131-e40d-46d1-95da-85a84c2d5ac7
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingAmount
+		dataType: double
+		lineageTag: 11b16d64-dbed-4f0e-92a1-1ee4ca16695c
+		summarizeBy: sum
+		sourceColumn: ShippingAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmount
+		dataType: double
+		lineageTag: bec9886b-f674-44c6-aa78-50a1a042566f
+		summarizeBy: sum
+		sourceColumn: VATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ReturnsItemFinal = m
+		mode: import
+		source =
+				let
+				    // =========================================
+				    // Helper functions
+				    // =========================================
+				
+				    Positive = (value as any) as nullable number =>
+				        if value = null then
+				            null
+				        else
+				            Number.Abs(Number.From(value)),
+				
+				    SumAmounts = (values as list) as nullable number =>
+				        let
+				            NonNull = List.RemoveNulls(values)
+				        in
+				            if List.IsEmpty(NonNull) then
+				                null
+				            else
+				                List.Sum(List.Transform(NonNull, each Number.Abs(Number.From(_)))),
+				
+				    FindColumn = (
+				        tbl as table,
+				        candidates as list,
+				        fieldName as text
+				    ) as text =>
+				        let
+				            Matches = List.Select(
+				                candidates,
+				                each List.Contains(Table.ColumnNames(tbl), _)
+				            )
+				        in
+				            if List.IsEmpty(Matches) then
+				                error "Missing column: " & fieldName
+				            else
+				                Matches{0},
+				
+				    // =========================================
+				    // 1. Historical Return Items (Excel)
+				    // =========================================
+				
+				    H_Source = SalesItemH,
+				
+				    H_Filtered = Table.SelectRows(
+				        H_Source,
+				        each [شماره فاکتور فروش] <> null
+				            and [شماره فاکتور فروش] < 1000
+				    ),
+				
+				    H_Key = Table.AddColumn(
+				        H_Filtered,
+				        "ReturnKey",
+				        each
+				            "H:RETURN:"
+				            & (
+				                if [ارزش افزوده] = null then
+				                    error "Missing historical return VAT."
+				                else if [ارزش افزوده] = 0 then
+				                    "UNOFFICIAL"
+				                else
+				                    "OFFICIAL"
+				            )
+				            & ":"
+				            & Text.From([شماره فاکتور فروش], "en-US"),
+				        type text
+				    ),
+				
+				    H_Shipping = Table.AddColumn(
+				        H_Key,
+				        "ShippingAmount",
+				        each SumAmounts({
+				            Record.FieldOrDefault(_, "هزينه حمل", null),
+				            Record.FieldOrDefault(_, "اضافات", null)
+				        }),
+				        type nullable number
+				    ),
+				
+				    H_Selected = Table.SelectColumns(
+				        H_Shipping,
+				        {
+				            "ReturnKey",
+				            "کد کالا",
+				            "مقدار",
+				            "في قلم فاکتور فروش",
+				            "تخفيف مبلغي",
+				            "ShippingAmount",
+				            "ارزش افزوده"
+				        }
+				    ),
+				
+				    H_Final = Table.RenameColumns(
+				        H_Selected,
+				        {
+				            {"کد کالا", "ProductId"},
+				            {"مقدار", "Quantity"},
+				            {"في قلم فاکتور فروش", "UnitPrice"},
+				            {"تخفيف مبلغي", "DiscountAmount"},
+				            {"ارزش افزوده", "VATAmount"}
+				        }
+				    ),
+				
+				    // =========================================
+				    // 2. Sepidar Return Items
+				    // =========================================
+				
+				    S_Source = ReturnedItemS,
+				
+				    RefColumn = FindColumn(
+				        S_Source,
+				        {
+				            "ReturnedInvoiceRef",
+				            "ReturnedInvoiceId",
+				            "ReturnedInvoiceID"
+				        },
+				        "ReturnedInvoiceRef"
+				    ),
+				
+				    S_WithKey = Table.AddColumn(
+				        S_Source,
+				        "ReturnKey",
+				        each
+				            let
+				                Ref = Record.Field(_, RefColumn)
+				            in
+				                if Ref = null then
+				                    error "Missing Sepidar return reference."
+				                else
+				                    "S:RETURN:" & Text.From(Ref, "en-US"),
+				        type text
+				    ),
+				
+				    ProductCol = FindColumn(
+				        S_WithKey,
+				        {"ProductId", "ItemCode"},
+				        "ProductId"
+				    ),
+				
+				    QuantityCol = FindColumn(
+				        S_WithKey,
+				        {"Quantity", "MainQuantity"},
+				        "Quantity"
+				    ),
+				
+				    FeeCol = FindColumn(
+				        S_WithKey,
+				        {"Fee", "UnitPrice"},
+				        "UnitPrice"
+				    ),
+				
+				    DiscountCol = FindColumn(
+				        S_WithKey,
+				        {"Discount", "DiscountAmount"},
+				        "DiscountAmount"
+				    ),
+				
+				    TaxCol = FindColumn(
+				        S_WithKey,
+				        {"Tax", "VATAmount"},
+				        "VATAmount"
+				    ),
+				
+				    S_Shipping = Table.AddColumn(
+				        S_WithKey,
+				        "_ShippingTotal",
+				        each SumAmounts({
+				            Record.FieldOrDefault(_, "Addition", null),
+				            Record.FieldOrDefault(_, "Shipping", null),
+				            Record.FieldOrDefault(_, "ShippingAmount", null)
+				        }),
+				        type nullable number
+				    ),
+				
+				    S_Selected = Table.SelectColumns(
+				        S_Shipping,
+				        {
+				            "ReturnKey",
+				            ProductCol,
+				            QuantityCol,
+				            FeeCol,
+				            DiscountCol,
+				            "_ShippingTotal",
+				            TaxCol
+				        }
+				    ),
+				
+				    S_Renamed = Table.RenameColumns(
+				        S_Selected,
+				        List.Select(
+				            {
+				                {ProductCol, "ProductId"},
+				                {QuantityCol, "Quantity"},
+				                {FeeCol, "UnitPrice"},
+				                {DiscountCol, "DiscountAmount"},
+				                {"_ShippingTotal", "ShippingAmount"},
+				                {TaxCol, "VATAmount"}
+				            },
+				            each _{0} <> _{1}
+				        )
+				    ),
+				
+				    // =========================================
+				    // 3. Combine
+				    // =========================================
+				
+				    Combined = Table.Combine({
+				        H_Final,
+				        S_Renamed
+				    }),
+				
+				    // =========================================
+				    // 4. Convert all amounts to positive
+				    // =========================================
+				
+				    PositiveValues = Table.TransformColumns(
+				        Combined,
+				        {
+				            {"Quantity", each Positive(_), type nullable number},
+				            {"UnitPrice", each Positive(_), type nullable number},
+				            {"DiscountAmount", each Positive(_), type nullable number},
+				            {"ShippingAmount", each Positive(_), type nullable number},
+				            {"VATAmount", each Positive(_), type nullable number}
+				        }
+				    ),
+				
+				    // =========================================
+				    // 5. Final output
+				    // =========================================
+				
+				    FinalTypes = Table.TransformColumnTypes(
+				        PositiveValues,
+				        {
+				            {"ReturnKey", type text},
+				            {"ProductId", type text}
+				        }
+				    ),
+				
+				    FinalOutput = Table.SelectColumns(
+				        FinalTypes,
+				        {
+				            "ReturnKey",
+				            "ProductId",
+				            "Quantity",
+				            "UnitPrice",
+				            "DiscountAmount",
+				            "ShippingAmount",
+				            "VATAmount"
+				        }
+				    )
+				
+				in
+				    FinalOutput
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

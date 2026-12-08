@@ -1,0 +1,419 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "768ea64a4bf3daa3ae46",
+  "position": {
+    "x": 11.374407582938389,
+    "y": 0,
+    "z": 1000,
+    "height": 1082.8436018957345,
+    "width": 1722.085308056872,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "JalaliYearMonth"
+                }
+              },
+              "queryRef": "DimDate.JalaliYearMonth",
+              "nativeQueryRef": "JalaliYearMonth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesFinal"
+                    }
+                  },
+                  "Property": "Invoice Count"
+                }
+              },
+              "queryRef": "SalesFinal.Invoice Count",
+              "nativeQueryRef": "Invoice Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ReturnsFinal"
+                    }
+                  },
+                  "Property": "Return Count"
+                }
+              },
+              "queryRef": "ReturnsFinal.Return Count",
+              "nativeQueryRef": "Return Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesFinal"
+                    }
+                  },
+                  "Property": "Active Customers"
+                }
+              },
+              "queryRef": "SalesFinal.Active Customers",
+              "nativeQueryRef": "Active Customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ReturnsFinal"
+                    }
+                  },
+                  "Property": "Customers with Returns"
+                }
+              },
+              "queryRef": "ReturnsFinal.Returning Customers",
+              "nativeQueryRef": "Customers with Returns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Sales Quantity"
+                }
+              },
+              "queryRef": "SalesItemFinal.Sales Quantity",
+              "nativeQueryRef": "Sales Quantity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ReturnsItemFinal"
+                    }
+                  },
+                  "Property": "Return Quantity"
+                }
+              },
+              "queryRef": "ReturnsItemFinal.Return Quantity",
+              "nativeQueryRef": "Return Quantity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net Quantity"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net Quantity",
+              "nativeQueryRef": "Net Quantity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Sales Shipping"
+                }
+              },
+              "queryRef": "SalesItemFinal.Sales Shipping",
+              "nativeQueryRef": "Sales Shipping"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Gross Sales After Returns"
+                }
+              },
+              "queryRef": "SalesItemFinal.Gross Sales After Returns",
+              "nativeQueryRef": "Gross Sales After Returns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net Sales"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net Sales",
+              "nativeQueryRef": "Net Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net VAT"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net VAT",
+              "nativeQueryRef": "Net VAT"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "JalaliYearMonth"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "05c59fcc09b6cbceb85f",
+        "ordinal": 0,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesFinal"
+              }
+            },
+            "Property": "Active Customers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f1d51614a5f666186828",
+        "ordinal": 1,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ReturnsFinal"
+              }
+            },
+            "Property": "Customers with Returns"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5ba7a456eef3fcb0a6da",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Gross Sales After Returns"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "290b7f8cef2de1272f92",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesFinal"
+              }
+            },
+            "Property": "Invoice Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9593f4f9784c19ceceb4",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "IsFutureDate"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimDate",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "IsFutureDate"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "f61e2d509fba79a50bfe",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "JalaliYearMonth"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "cb1cef377fba4fd336d4",
+        "ordinal": 6,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Net Quantity"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ec77d970ce4f78db9310",
+        "ordinal": 7,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Net Sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3eee2b499e4d8a8a0a9b",
+        "ordinal": 8,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ReturnsFinal"
+              }
+            },
+            "Property": "Return Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7ab458ecda0144f95034",
+        "ordinal": 9,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ReturnsItemFinal"
+              }
+            },
+            "Property": "Return Quantity"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "73ad2c2cf96ff050132f",
+        "ordinal": 10,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Sales Quantity"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

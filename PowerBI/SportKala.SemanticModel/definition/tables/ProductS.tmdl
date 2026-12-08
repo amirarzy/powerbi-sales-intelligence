@@ -1,0 +1,166 @@
+table ProductS
+	lineageTag: b5054692-3300-4110-97ed-e10e3dc9e70d
+
+	column ItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0556f284-3ea0-480d-9b74-13e522e0ff20
+		summarizeBy: count
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductId
+		dataType: string
+		lineageTag: 5978b10b-1dd4-4726-bc5a-f29698ed56b9
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 606cac06-4661-43fb-b3e8-5f29a56a2274
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductS = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases(SqlServer),
+				    ErpDatabase = Source{[Name=SqlDatabase]}[Data],
+				    INV_Item = ErpDatabase{[Schema="INV", Item="Item"]}[Data],
+				
+				    #"Removed Columns" = Table.RemoveColumns(
+				        INV_Item,
+				        {
+				            "Type", "Title_En", "BarCode", "SecondaryUnitRef",
+				            "IsUnitRatioConstant", "UnitsRatio", "MaximumAmount",
+				            "CanHaveTracing", "TracingCategoryRef",
+				            "IsPricingBasedOnTracing", "TaxExempt",
+				            "TaxExemptPurchase", "Sellable", "DefaultStockRef",
+				            "PurchaseGroupRef", "SaleGroupRef",
+				            "CompoundBarcodeRef", "ItemCategoryRef",
+				            "Creator", "CreationDate", "LastModifier",
+				            "LastModificationDate", "Version", "TaxRate",
+				            "DutyRate", "CodingGroupRef", "SerialTracking",
+				            "Weight", "Volume", "IranCode", "ConsumerFee",
+				            "ACC.Account", "CNT.ContractEmployerMaterialsItem",
+				            "CNT.CostStatementItem", "CNT.StatusItem",
+				            "DST.HotDistributionItem", "DST.OrderItem",
+				            "DST.PriorityItemItem", "DST.ProductSaleLineItem",
+				            "DST.ReturnOrderItem", "DST.SalesLimitItem",
+				            "GNR.Grouping(CodingGroupRef)",
+				            "GNR.Grouping(PurchaseGroupRef)",
+				            "GNR.Grouping(SaleGroupRef)",
+				            "GNR.MarketingDiskettItemCategoryMapper",
+				            "GNR.TaxPayerItemMapping",
+				            "INV.CompoundBarcode", "INV.InventoryBalancingItem",
+				            "INV.InventoryDeliveryItem",
+				            "INV.InventoryPurchaseInvoiceItem",
+				            "INV.InventoryReceiptItem",
+				            "INV.InventoryWeighing", "INV.ItemCategory",
+				            "INV.ItemImage", "INV.ItemPropertyAmount",
+				            "INV.ItemStock", "INV.ItemStockSummary",
+				            "INV.PricingItemPrice", "INV.ProducedItemPrice",
+				            "INV.Stock", "INV.TracingCategory",
+				            "INV.Unit(SecondaryUnitRef)", "INV.Unit(UnitRef)",
+				            "POM.BillOfLoadingItem", "POM.ItemRequestItem",
+				            "POM.PerformaItem", "POM.PurchaseInvoiceItem",
+				            "POM.PurchaseOrderItem", "POM.PurchaseRequestItem",
+				            "POS.InvoiceItem", "POS.QuickBarItem",
+				            "POS.ReturnedInvoiceItem", "SLS.CommissionCalculationItem",
+				            "SLS.CommissionItem", "SLS.DiscountItem",
+				            "SLS.DiscountItemGroupItem", "SLS.DiscountQuantityItem",
+				            "SLS.InvoiceItem", "SLS.ItemAdditionFactor",
+				            "SLS.ItemDiscount", "SLS.PriceNoteItem",
+				            "SLS.ProductPackItem", "SLS.QuotationItem",
+				            "SLS.ReturnedInvoiceItem", "WKO.AbstractProductOperation",
+				            "WKO.AbstractProductOperationItem",
+				            "WKO.FormulaBomItem",
+				            "WKO.FormulaBomItemAlternative",
+				            "WKO.ProductFormula", "WKO.ProductOperation",
+				            "WKO.ProductOperationItem", "WKO.ProductOrder",
+				            "WKO.ProductOrderBOMItem", "IsActive",
+				            "AccountSLRef"
+				        }
+				    ),
+				
+				    #"Changed Type" = Table.TransformColumnTypes(
+				        #"Removed Columns",
+				        {{"MinimumAmount", Int64.Type}}
+				    ),
+				
+				    #"Renamed Columns" = Table.RenameColumns(
+				        #"Changed Type",
+				        {{"Code", "ProductId"}}
+				    ),
+				
+				    #"Removed Columns1" = Table.RemoveColumns(
+				        #"Renamed Columns",
+				        {"UnitRef", "SaleUnitRef", "MinimumAmount"}
+				    ),
+				
+				    // Normalize Persian / Arabic product names
+				    NormalizePersian = (value as nullable text) as nullable text =>
+				        if value = null then
+				            null
+				        else
+				            let
+				                ReplaceYeh = Text.Replace(value, "ي", "ی"),
+				                ReplaceKaf = Text.Replace(ReplaceYeh, "ك", "ک"),
+				                RemoveTatweel = Text.Replace(ReplaceKaf, "ـ", ""),
+				                ReplaceNBSP = Text.Replace(
+				                    RemoveTatweel,
+				                    Character.FromNumber(160),
+				                    " "
+				                ),
+				                ReplaceNarrowSpace = Text.Replace(
+				                    ReplaceNBSP,
+				                    Character.FromNumber(8239),
+				                    " "
+				                ),
+				                ReplaceTabs = Text.Replace(
+				                    ReplaceNarrowSpace,
+				                    "#(tab)",
+				                    " "
+				                ),
+				                ReplaceLines = Text.Replace(
+				                    Text.Replace(ReplaceTabs, "#(cr)", " "),
+				                    "#(lf)",
+				                    " "
+				                ),
+				                Trimmed = Text.Trim(ReplaceLines),
+				                Parts = List.Select(
+				                    Text.Split(Trimmed, " "),
+				                    each _ <> ""
+				                ),
+				                Cleaned = Text.Combine(Parts, " ")
+				            in
+				                Cleaned,
+				
+				    #"Normalized Product Title" = Table.TransformColumns(
+				        #"Removed Columns1",
+				        {
+				            {
+				                "Title",
+				                each NormalizePersian(_),
+				                type nullable text
+				            }
+				        }
+				    ),
+				
+				    #"ProductId As Text" = Table.TransformColumnTypes(
+				        #"Normalized Product Title",
+				        {{"ProductId", type text}}
+				    )
+				in
+				    #"ProductId As Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

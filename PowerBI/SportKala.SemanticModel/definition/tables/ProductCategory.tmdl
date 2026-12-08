@@ -1,0 +1,68 @@
+table ProductCategory
+	lineageTag: 39164e87-9036-424a-90da-3258eec5a998
+
+	column ProductCode
+		dataType: string
+		lineageTag: 0c690857-8721-48a9-a849-24ac5dd6f90d
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel2
+		dataType: string
+		lineageTag: 6a3b22fa-bc69-435a-824c-3790f0bb086c
+		summarizeBy: none
+		sourceColumn: CategoryLevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: a0b4d837-eea8-4dbe-8334-e8ff75bf6df7
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProfitabilityLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 76a5e413-1bf1-4bea-81b1-ad8c9c0e139a
+		summarizeBy: sum
+		sourceColumn: ProfitabilityLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductCategory = m
+		mode: import
+		source =
+				let
+				    Script = Text.FromBinary(
+				        File.Contents(
+				            ProjectRoot & "\Python\product_refresh_step.py"
+				        ),
+				        TextEncoding.Utf8
+				    ),
+				
+				    PythonOutput = Python.Execute(Script),
+				
+				    Result = PythonOutput{[Name="result"]}[Value],
+				
+				    Typed = Table.TransformColumnTypes(
+				        Result,
+				        {
+				            {"ProductCode", type text},
+				            {"CategoryLevel2", type text},
+				            {"Brand", type text},
+				            {"ProfitabilityLevel", Int64.Type}
+				        }
+				    )
+				
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

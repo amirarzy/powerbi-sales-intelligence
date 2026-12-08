@@ -1,0 +1,107 @@
+table ExchangeRate
+	lineageTag: 9d318b9b-474f-431f-b9ac-a26df2baca1c
+
+	measure 'Last Sales Exchange Rate' =
+			
+			VAR _SaleDate = [Last Sales Date]
+			
+			VAR _SaleMonth =
+			    LOOKUPVALUE(
+			        DimDate[JalaliYearMonth],
+			        DimDate[Date], _SaleDate
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(_SaleMonth),
+			        LOOKUPVALUE(
+			            ExchangeRate[USD_IRR],
+			            ExchangeRate[JalaliYearMonth], _SaleMonth
+			        )
+			    )
+		formatString: 0
+		lineageTag: ee4dadc3-fec7-41b2-afd0-7c0063e27fdc
+
+	column JalaliYear
+		dataType: int64
+		formatString: 0
+		lineageTag: c7152497-899d-422e-8de8-b4071a45fa65
+		summarizeBy: none
+		sourceColumn: JalaliYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b5acaa8-0886-4b1a-b79e-677c3ab9a62a
+		summarizeBy: none
+		sourceColumn: JalaliMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column USD_IRR
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e96f18e-2936-4269-90a8-28af0ed95df8
+		summarizeBy: none
+		sourceColumn: USD_IRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliYearMonth
+		dataType: string
+		lineageTag: 9eb69732-b2b9-4f2f-96ae-11dad27e9c04
+		summarizeBy: none
+		sourceColumn: JalaliYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ExchangeRate = m
+		mode: import
+		source =
+				let
+				    Source = Python.Execute("
+				import sqlite3
+				import pandas as pd
+				from pathlib import Path
+				import os
+				
+				conn = sqlite3.connect(
+				    (Path(os.environ['CUSTOMER_PROJECT_ROOT']).resolve() / 'SQL' / 'product_management.db').as_uri() + '?mode=ro',
+				    uri=True
+				)
+				
+				try:
+				    exchange_rates = pd.read_sql_query(
+				        'SELECT JalaliYear, JalaliMonth, USD_IRR FROM exchange_rates ORDER BY JalaliYear, JalaliMonth',
+				        conn
+				    )
+				finally:
+				    conn.close()
+				"),
+				    Data = Source{[Name="exchange_rates"]}[Value],
+				
+				    ChangedType = Table.TransformColumnTypes(
+				        Data,
+				        {
+				            {"JalaliYear", Int64.Type},
+				            {"JalaliMonth", Int64.Type},
+				            {"USD_IRR", Int64.Type}
+				        }
+				    ),
+				
+				AddedMonthKey = Table.AddColumn(
+				    ChangedType,
+				    "JalaliYearMonth",
+				    each Text.From([JalaliYear]) & "/" &
+				        Text.PadStart(Text.From([JalaliMonth]), 2, "0"),
+				    type text
+				)
+				in
+				    AddedMonthKey
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

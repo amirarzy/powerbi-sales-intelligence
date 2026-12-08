@@ -1,0 +1,37 @@
+table CustomerGroupRoot
+	lineageTag: 73c55f62-4030-489e-9114-0ad149371258
+
+	column 'دسته سطح دو'
+		dataType: string
+		lineageTag: d94ae4a8-308a-4ee9-ad3a-11103afbc25f
+		summarizeBy: none
+		sourceColumn: دسته سطح دو
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'دسته سطح یک'
+		dataType: string
+		lineageTag: 4e803236-23ee-4c35-83e4-e913ecd48c58
+		summarizeBy: none
+		sourceColumn: دسته سطح یک
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerGroupRoot = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(ProjectRoot & "\Source_Data\Historical_Excel\historical_sales.xlsx"), null, true),
+				    #"Customer Group 1_Sheet" = Source{[Item="Customer Group 1",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(#"Customer Group 1_Sheet",{{"Column1", type text}, {"Column2", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Column1] <> null and [Column1] <> ""),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Filtered Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"دسته سطح یک", type text}, {"دسته سطح دو", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"دسته سطح دو", "دسته سطح یک"}, {"دسته سطح یک", "دسته سطح دو"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,32 @@
+table ProductCategoryRoot
+	lineageTag: 6191ad64-651d-4ee5-85bc-fae226da511a
+
+	column 'گروه سطح 2'
+		dataType: string
+		lineageTag: 639b534e-4f9a-4405-b9f2-2e4024d80333
+		summarizeBy: none
+		sourceColumn: گروه سطح 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'گروه سطح 1'
+		dataType: string
+		lineageTag: a6f32ae4-0211-4e79-8c8f-c5a4d8ad045d
+		summarizeBy: none
+		sourceColumn: گروه سطح 1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductCategoryRoot = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"گروه سطح 2" = text, #"گروه سطح 1" = text], {}), // Private category records omitted.
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"گروه سطح 2", type text}, {"گروه سطح 1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

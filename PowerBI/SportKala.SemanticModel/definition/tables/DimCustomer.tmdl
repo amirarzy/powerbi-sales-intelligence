@@ -1,0 +1,127 @@
+table DimCustomer
+	lineageTag: 731bde80-f62f-4892-b9a1-4810fa4f7d0f
+
+	column CanonicalCustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: d1e9a528-ab25-4bd3-bf91-5b10f1539e9b
+		summarizeBy: none
+		sourceColumn: CanonicalCustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CanonicalCustomerName
+		dataType: string
+		lineageTag: 04f0b0b6-1fa4-4820-8ec7-9abc0f4c9218
+		summarizeBy: none
+		sourceColumn: CanonicalCustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalCategory
+		dataType: string
+		lineageTag: 6446bee7-fade-4468-beaf-81807b2d1d11
+		summarizeBy: none
+		sourceColumn: FinalCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column NameStatus
+		dataType: string
+		lineageTag: c9844466-0689-40e6-96e4-02fae3c55237
+		summarizeBy: none
+		sourceColumn: NameStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryStatus
+		dataType: string
+		lineageTag: b17cfd82-78e9-4011-a1ac-4bb7255dd7db
+		summarizeBy: none
+		sourceColumn: CategoryStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    PythonCode =
+				        Text.Combine(
+				            {
+				                "import sqlite3",
+				                "import pandas as pd",
+				                "from pathlib import Path",
+				                "",
+				                "DB_PATH = Path(__import__('os').environ['CUSTOMER_PROJECT_ROOT']).resolve() / 'SQL' / 'customer_resolution.db'",
+				                "",
+				                "if not DB_PATH.is_file():",
+				                "    raise FileNotFoundError(f'Database not found: {DB_PATH}')",
+				                "",
+				                "sql = '''",
+				                "SELECT",
+				                "    canonical_customer_id AS CanonicalCustomerID,",
+				                "    canonical_name AS CanonicalCustomerName,",
+				                "    final_category AS FinalCategory,",
+				                "    name_status AS NameStatus,",
+				                "    category_status AS CategoryStatus",
+				                "FROM canonical_customer",
+				                "ORDER BY canonical_customer_id",
+				                "'''",
+				                "",
+				                "conn = sqlite3.connect(",
+				                "    DB_PATH.resolve().as_uri() + '?mode=ro',",
+				                "    uri=True",
+				                ")",
+				                "",
+				                "try:",
+				                "    DimCustomer = pd.read_sql_query(sql, conn)",
+				                "finally:",
+				                "    conn.close()"
+				            },
+				            "#(lf)"
+				        ),
+				
+				    RunPython =
+				        Python.Execute(PythonCode),
+				
+				    Result =
+				        RunPython{[Name = "DimCustomer"]}[Value],
+				
+				    Final =
+				        Table.TransformColumnTypes(
+				            Result,
+				            {
+				                {"CanonicalCustomerID", Int64.Type},
+				                {"CanonicalCustomerName", type text},
+				                {"FinalCategory", type text},
+				                {"NameStatus", type text},
+				                {"CategoryStatus", type text}
+				            }
+				        ),
+				
+				    KeyCounts =
+				        Table.Group(
+				            Final,
+				            {"CanonicalCustomerID"},
+				            {{"Count", each Table.RowCount(_), Int64.Type}}
+				        ),
+				
+				    InvalidKeys =
+				        Table.SelectRows(
+				            KeyCounts,
+				            each [CanonicalCustomerID] = null or [Count] <> 1
+				        ),
+				
+				    Output =
+				        if Table.IsEmpty(InvalidKeys) then
+				            Final
+				        else
+				            error "DimCustomer has null or duplicate canonical IDs."
+				in
+				    Output
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
