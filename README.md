@@ -1,887 +1,450 @@
 <div align="center">
 
-# 📊 Power BI Sales Intelligence
+# SPORTKALA · Sales Intelligence
 
-### End-to-End Sales Analytics & Semantic Modeling Project
+### From Fragmented ERP and Spreadsheet Data to Actionable Business Analytics
 
-**Power BI · Power Query · SQL Server · Sepidar ERP · Excel · Data Modeling · Entity Resolution**
+**An end-to-end analytics engineering and Power BI project built around a real retail and distribution business.**
+
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![DAX](https://img.shields.io/badge/DAX-5145CD?style=flat-square)
+![Power Query](https://img.shields.io/badge/Power%20Query%20%2F%20M-217346?style=flat-square)
+
+![Milestone](https://img.shields.io/badge/V1.0-Analytics%20MVP-5145CD?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Release%20preparation-D97706?style=flat-square)
+
+[Business Challenge](#business-challenge) ·
+[Architecture](#architecture) ·
+[Analytics](#analytics-suite) ·
+[Engineering](#engineering-highlights) ·
+[Roadmap](#roadmap)
 
 <br>
 
-![Power BI](https://img.shields.io/badge/Power_BI-Sales_Intelligence-F2C811?logo=powerbi&logoColor=black)
-![SQL Server](https://img.shields.io/badge/SQL_Server-Sepidar_ERP-CC2927?logo=microsoftsqlserver&logoColor=white)
-![Power Query](https://img.shields.io/badge/Power_Query-Data_Preparation-217346?logo=microsoftexcel&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-Historical_Data-217346?logo=microsoftexcel&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-orange)
-![GitHub](https://img.shields.io/badge/GitHub-Portfolio_Project-181717?logo=github&logoColor=white)
-
-<br>
-
-> A real-world Power BI portfolio project that combines historical Excel data with current Sepidar ERP data, resolves customer and product identities, and builds a clean analytical model for sales, returns, customers, products, and inventory.
-
-### 🚧 Current Phase: Customer Master Preparation
+| **10** | **14** | **56** | **5** |
+| :---: | :---: | :---: | :---: |
+| Analytical Pages | Model Tables | DAX Measures | Data Maintenance Workflows |
 
 </div>
 
 ---
 
-## 📌 Project Overview
+## Business Challenge
 
-**Power BI Sales Intelligence** is a real-world analytics project built around operational sales data from SportKala.
+SportKala operates in the sports, physiotherapy and medical-supplies market. Its historical sales records and operational ERP data were distributed across different systems, with inconsistent customer identities, product classifications and reporting conventions.
 
-The project is designed to go beyond dashboard creation. It focuses on the full analytical workflow:
+The challenge was to build a single analytical foundation that could answer practical business questions:
 
-```text
-Source Data
-   ↓
-Power Query Staging
-   ↓
-Cleaning & Standardization
-   ↓
-Entity Resolution
-   ↓
-Unified Dimensions & Facts
-   ↓
-Semantic Model
-   ↓
-DAX Measures
-   ↓
-Power BI Reports
-```
+- **Sales:** Is revenue growing in both local currency and USD, or is nominal growth masking weaker performance?
+- **Customers:** Which customers generate revenue, and which have stopped purchasing?
+- **Products:** Which products, brands and categories drive sales?
+- **Inventory:** Where is inventory concentrated, and how long could existing stock support observed sales?
 
-The project currently combines:
-
-- historical Excel data
-- current Sepidar SQL Server data
-- customer normalization
-- product classification
-- customer/category cleanup
-- duplicate resolution
-- current inventory data
-- future exact and fuzzy customer matching
-- dimensional modeling
-- DAX and KPI design
-- Power BI reporting
+The solution combines data integration, human-reviewed entity resolution, persistent master-data management, dimensional modeling and interactive business intelligence.
 
 ---
 
-# 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
-
-    A["📄 Historical Excel<br/>Data through 1402"] --> C["🧹 Power Query<br/>Cleaning & Standardization"]
-
-    B["🛢️ Sepidar SQL Server<br/>Data from 1403 onward"] --> C
-
-    C --> D["👥 Entity Resolution<br/>Customers & Products"]
-
-    D --> E["🧱 Unified Dimensions<br/>Customer · Product · Group · Date"]
-
-    D --> F["📦 Unified Facts<br/>Sales · Returns · Inventory"]
-
-    E --> G["⭐ Power BI Semantic Model"]
-    F --> G
-
-    G --> H["📐 DAX Measures & KPIs"]
-    H --> I["📊 Power BI Reports"]
+    H["Historical Excel<br/>Through Jalali 1402"] --> Q["Power Query / M<br/>Ingestion and standardization"]
+    S["Sepidar ERP · SQL Server<br/>From Jalali 1403"] --> Q
+    Q --> C["Customer identity resolution<br/>Exact + fuzzy candidates"]
+    C --> R["Python / Streamlit<br/>Human review and manual matching"]
+    R --> DB[(SQLite<br/>Persistent customer mappings)]
+    DB --> D["Canonical customer dimension"]
+    Q --> F["Unified sales and returns<br/>Headers + line items"]
+    Q --> P["Product master and current stock"]
+    P --> E["Python / Streamlit<br/>Product classification editor"]
+    E --> MD[(SQLite<br/>Product metadata and FX rates)]
+    X["Monthly FX rate editor"] --> MD
+    D --> M["Power BI semantic model<br/>14 tables · 14 relationships"]
+    F --> M
+    P --> M
+    MD --> M
+    M --> K["DAX<br/>56 analytical measures"]
+    K --> V["10 interactive report pages"]
+    classDef source fill:#EAF1FF,stroke:#6478B0,color:#172554;
+    classDef storage fill:#FFF4DF,stroke:#BD852E,color:#713F12;
+    classDef analytics fill:#EDE9FE,stroke:#7C5CCD,color:#312E81;
+    class H,S source;
+    class DB,MD storage;
+    class M,K,V analytics;
 ```
 
----
+### Data Integration Strategy
 
-# 🔄 Source Strategy
-
-The project intentionally uses a hybrid source architecture.
-
-Historical records are read from Excel, while newer operational records are read directly from Sepidar SQL Server.
-
-```text
-Historical Excel (<= 1402)
-          |
-          +------> Power Query Staging
-                          |
-Sepidar SQL (>= 1403) ----+
-                          |
-                          v
-                Unified Analytical Model
-```
-
-The final semantic model will **not** maintain separate historical and Sepidar branches.
-
-Historical and current sources are treated as staging layers that ultimately feed common dimensions and fact tables.
-
----
-
-# 📂 Project Structure
-
-```text
-PowerBI_Sales_Intelligence/
-│
-├── Documentation/
-├── Evidence/
-├── Mapping/
-├── PowerBI/
-├── Project_Docs/
-├── Python/
-├── SQL/
-│
-└── Source_Data/
-    └── Historical_Excel/
-        └── total sales-v2.xlsx
-```
-
-The historical Excel source is treated as **immutable raw data**.
-
-Cleaning, standardization, mapping, and customer-resolution logic are implemented downstream in Power Query rather than by manually changing the source workbook.
-
----
-
-# 🛢️ Sepidar SQL Server
-
-Current connection:
-
-```text
-Server: 192.168.1.6,51731
-Database: Sepidar01
-Instance: SEPIDAR
-```
-
-Key Sepidar objects identified so far:
-
-| Domain | Main Source |
+| Layer | Implementation |
 |---|---|
-| Customers | `GNR.vwParty` |
-| Customer Groups | `GNR.Grouping`, `GNR.vwGrouping` |
-| Products | `INV.Item`, `INV.ItemCategory` |
-| Sales | `SLS.Invoice`, `SLS.InvoiceItem`, `SLS.vwInvoice`, `SLS.vwInvoiceItem` |
-| Returns | `SLS.ReturnedInvoice`, `SLS.ReturnedInvoiceItem` |
-| Inventory | `INV.vwItemStockSummary` |
+| Historical Source | Excel transactions through Jalali year 1402 |
+| Operational Source | Sepidar ERP on SQL Server, from Jalali year 1403 onward |
+| Transformation | Power Query and M: typing, normalization, joins, append and business rules |
+| Master Data | Python, Streamlit and SQLite for persistent identity and classification management |
+| Analytical Model | Power BI dimensional model with unified transaction headers and line items |
+| Presentation | DAX measures, Jalali calendar filters and interactive reports |
+
+The semantic layer is shared across historical and operational data, rather than maintaining two separate reporting systems.
+
+Routine ERP access is read-only; maintenance decisions are stored locally in SQLite.
 
 ---
 
-# 🧱 Target Semantic Model
+## Analytics Suite
 
-The planned semantic model follows a dimensional structure.
+### V1.0 — Ten Analytical Pages
+
+| # | Report Page | Business Capability |
+|:--:|---|---|
+| 01 | **Executive Overview** | 15 management KPIs covering revenue, volume, orders, customers, discounts and returns |
+| 02 | **Sales Analysis** | Sales trends across Jalali reporting periods |
+| 03 | **Sales Growth** | Year-over-year growth in IRR, USD and net quantity |
+| 04 | **Sales Performance** | Average order value, selling price and sales productivity trends |
+| 05 | **Returns & Discounts** | Monthly monetary and quantity return rates, gross-sales and net discount rates |
+| 06 | **Customer Performance** | Customer revenue and purchasing performance |
+| 07 | **Customer Inactivity** | Adjustable inactivity range, customer counts, revenue and detailed customer list |
+| 08 | **Product Performance** | Product rankings and sales by brand and category |
+| 09 | **Inventory Overview** | Top products by stock and estimated value, inventory value by brand and category |
+| 10 | **Stock Coverage** | Product-level stock, historical sales velocity, estimated coverage and last sale date |
+
+The analytical content is implemented in the local Power BI project. Final visual design and publication-ready screenshots are part of release preparation.
+
+---
+
+## Engineering Highlights
+
+### 01 · Human-in-the-Loop Customer Identity Resolution
+
+Customer names and identifiers differ between historical Excel records and the operational ERP. Treating every spelling variation as a different customer would distort longitudinal sales and customer metrics.
 
 ```mermaid
 flowchart LR
-
-    A["DimCustomerGroup"] --> B["DimCustomer"]
-
-    B --> C["FactSales"]
-    B --> D["FactReturns"]
-
-    E["DimProduct"] --> C
-    E --> D
-    E --> F["FactInventory"]
-
-    G["DimDate"] --> C
-    G --> D
-    G --> F
+    A[Normalize identities] --> B[Exact matching]
+    B --> C{Resolved?}
+    C -->|Yes| G[Canonical identity]
+    C -->|No| D[Fuzzy candidates]
+    D --> E[Human review]
+    E --> F[Persist decision]
+    F --> G
+    G --> H[Unified customer dimension]
 ```
 
-Planned analytical tables:
+Key implementation features:
 
-```text
-DimDate
-DimCustomer
-DimCustomerGroup
-DimProduct
+- Persian/Arabic character and whitespace normalization with business-specific naming rules.
+- Fuzzy candidate generation at customer-identity grain, not transaction grain.
+- Reviewable candidates with approved, rejected and unresolved decisions.
+- Manual matching across existing canonical groups.
+- Editable final customer names and categories.
+- Persistent SQLite mappings connecting source identities to canonical analytical IDs, including unmatched singleton customers.
 
-FactSales
-FactReturns
-FactInventory
-```
+### 02 · Master-Data Maintenance Tools
 
-Possible later extensions:
+Five Streamlit workflows support ongoing data maintenance without routine writes to the ERP.
 
-```text
-FactInventorySnapshot
-FactPurchases
-DimSupplier
-Forecast / Reorder tables
-```
-
----
-
-# 📦 Product Model
-
-Product master data is sourced from Sepidar:
-
-```text
-INV.Item
-```
-
-Historical product classification data was previously stored in Excel.
-
-To remove the ongoing dependency on that workbook, the classification mappings were embedded into Power Query using M `#table`.
-
-Current product-related model objects include:
-
-```text
-ProductS
-ProductCategory
-ProductCategoryRoot
-Stock
-```
-
-Product classification currently includes:
-
-```text
-ProductCode
-CategoryLevel2
-Brand
-ProfitabilityLevel
-```
-
-Category hierarchy:
-
-```text
-Category Level 1
-        ↓
-Category Level 2
-```
-
-Brand and profitability remain separate classification dimensions/attributes rather than being part of the category hierarchy.
-
----
-
-# 👥 Historical Customer Pipeline
-
-Historical customer preparation is the current active development phase.
-
-The input comes from:
-
-```text
-customers sheet
-+
-SalesItemH
-```
-
-Some customers appear in historical sales transactions but not in the original customer sheet.
-
-These customers are automatically appended in Power Query.
-
-```mermaid
-flowchart TD
-
-    A["customers sheet"] --> C["CustomerH"]
-    B["SalesItemH"] --> D["Find Missing Customers"]
-    D --> C
-
-    C --> E["Normalize Customer Name"]
-    E --> F["Standardize Category"]
-    F --> G["Resolve Known Conflicts"]
-    G --> H["Remove Duplicates"]
-    H --> I["Clean Historical Customer Master"]
-```
-
----
-
-# 🧹 Customer Name Normalization
-
-Historical customer names are standardized to match Sepidar's observed Persian/Arabic character style.
-
-Current customer-name normalization includes:
-
-```text
-ی -> ي
-ى -> ي
-ک -> ك
-```
-
-Additional cleanup:
-
-```text
-NBSP -> normal space
-ZWNJ -> normal space
-LRM / RLM -> removed
-leading/trailing spaces -> removed
-multiple spaces -> collapsed
-```
-
-The following transformations are intentionally **not** applied:
-
-```text
-آ <-> ا
-ه <-> ة
-ئ <-> ي
-ؤ <-> و
-parentheses removal
-internal hyphen removal
-Latin text modification
-```
-
-These could change customer identity and are therefore excluded from the safe normalization stage.
-
----
-
-# 🏷️ Historical Customer Type
-
-Historical customer-name prefixes are separated before later matching.
-
-Recognized values:
-
-```text
-مشتري متفرقه ورزشي
-مشتري متفرقه
-مشتري سايت
-عادي
-```
-
-The normalization function produces:
-
-```text
-CustomerType
-CustomerNameNormalized
-```
-
-A trailing dash is intentionally preserved because it may distinguish two historical identities.
-
----
-
-# 🧽 Customer Category Standardization
-
-Customer categories are standardized before duplicate removal.
-
-Unlike customer-name normalization, the final **category values use Persian characters**.
-
-Character normalization:
-
-```text
-ك -> ک
-ي -> ی
-ى -> ی
-```
-
-Current business rules include:
-
-```text
-باشگاه جيم                 -> باشگاه جیم
-فروشگاه الكترونيك         -> فروشگاه الکترونیک
-كلینیك حیوانات            -> کلینیک حیوانات
-مهدكودك                    -> مهد کودک
-پزشك ورزشی                 -> پزشک ورزشی
-
-دانشگاه                    -> مرکز آموزشی
-مركز آموزشی                -> مرکز آموزشی
-
-مركز درمانی                -> درمانگاه
-مرکز درمانی                -> درمانگاه
-
-مصرف كننده فيزيوتراپي     -> مصرف کننده
-مصرف كننده ورزشی           -> مصرف کننده
-مصرف كننده پزشكی           -> مصرف کننده
-
-نمایشگاه و كنگره           -> نمایشگاه
-```
-
-Other values are normalized without changing their business meaning.
-
-Examples:
-
-```text
-شركت -> شرکت
-دیجیكالا -> دیجیکالا
-باشگاه بسكتبال -> باشگاه بسکتبال
-مصرف كننده -> مصرف کننده
-هیئت پزشكی ورزشی -> هیئت پزشکی ورزشی
-```
-
-`مصرف کننده سایت` and `مصرف کننده اینستاگرام` remain separate categories.
-
----
-
-# ♻️ Duplicate Resolution
-
-Duplicate removal is performed only after customer-name and category cleanup.
-
-Safe duplicate logic:
-
-```text
-CustomerNameNormalized
-+
-Standardized Category
-```
-
-Example:
-
-```text
-علی رضایی | فروشگاه
-علی رضایی | فروشگاه
-```
-
-becomes:
-
-```text
-علی رضایی | فروشگاه
-```
-
-But:
-
-```text
-علی رضایی | فروشگاه
-علی رضایی | مصرف کننده
-```
-
-is treated as a category conflict rather than being blindly removed.
-
----
-
-# 🧩 One-Time Historical Conflict Resolution
-
-A small set of historical customers had multiple conflicting categories.
-
-Because the number of conflicts was limited, these cases were reviewed manually and resolved inside the existing `CustomerH` Power Query.
-
-No additional permanent model table was introduced for this one-time cleanup.
-
-Current reviewed cases include:
-
-```text
-كاوش درمان راسا
-آرش محمدي
-سيروان قرباني پور
-نگين ميري
-عليرضا نظري
-فريد صفايي فرد
-ميلاد يزدان پناه
-مهدي قليچ خاني
-لوزي شاپ
-توسعه آوران تجارت آروين
-غزل ليمويي
-فروشگاه ماي كليك
-آقاي باقري
-الهام كريمي
-عرفان حسيني (تجهيزات پزشكي عرفان طب)
-```
-
-The result is a historical customer master intended to contain:
-
-```text
-One row per CustomerNameNormalized
-```
-
----
-
-# 🧠 Default Category Rule
-
-After category cleanup and explicit conflict resolution:
-
-```text
-If Category is blank
-AND
-CustomerType <> عادي
-
-Then:
-Category = مصرف کننده
-```
-
-Current category priority:
-
-```text
-1. Explicit manual conflict decision
-2. Existing cleaned category
-3. Non-normal customer with blank category -> مصرف کننده
-4. Otherwise null
-```
-
----
-
-# 🔍 Customer Entity Resolution — Next Phase
-
-The cleaned `CustomerH` table is **not yet the final customer dimension**.
-
-It will next be matched against Sepidar customers in `CustomerS`.
-
-Planned matching sequence:
-
-```mermaid
-flowchart TD
-
-    A["CustomerH<br/>Historical Unique Customers"] --> C["Exact Match"]
-    B["CustomerS<br/>Sepidar Customers"] --> C
-
-    C --> D{"Matched?"}
-
-    D -->|Yes| E["Approved Identity Match"]
-    D -->|No| F["Fuzzy Candidate Matching"]
-
-    F --> G["Human Review"]
-    G --> H["Approved Mapping"]
-
-    E --> I["Unified Customer Identity"]
-    H --> I
-
-    I --> J["DimCustomer"]
-```
-
-Important design principle:
-
-**Fuzzy matching will never run on transaction rows.**
-
-It will operate only on unique customer identities.
-
-Planned sequence:
-
-```text
-Normalize
-   ↓
-Deduplicate
-   ↓
-Exact Match
-   ↓
-Fuzzy Match only Unmatched
-   ↓
-Human Review
-   ↓
-Persist Approved Mapping
-```
-
-Approved mappings should be retained so that previously resolved identities are not repeatedly recalculated on every refresh.
-
----
-
-# 🔑 Customer Key Design
-
-Sepidar's:
-
-```text
-DLCode
-```
-
-is a business key, not the permanent analytical key for the unified customer dimension.
-
-The future model will create an internal:
-
-```text
-CustomerKey
-```
-
-This will allow one analytical customer identity to connect to:
-
-```text
-Historical Excel identity
-Sepidar identity
-Aliases
-Approved fuzzy mappings
-```
-
----
-
-# 🧾 Sales & Returns Design
-
-Target sales grain:
-
-```text
-One row per invoice line
-```
-
-Target return grain:
-
-```text
-One row per returned invoice line
-```
-
-Sales and returns will remain separate fact tables.
-
-Later DAX logic will calculate measures such as:
-
-```text
-Net Sales = Sales - Returns
-```
-
-Header and line tables are treated as staging sources and will be merged before loading the final fact structure.
-
----
-
-# 📊 Inventory
-
-Current inventory source:
-
-```text
-INV.vwItemStockSummary
-```
-
-Observed fields include:
-
-```text
-FiscalYearRef
-ItemCode
-ItemRef
-ItemStockSummaryID
-ItemTitle
-Quantity
-StockRef
-```
-
-Observed fiscal-year references:
-
-```text
-6  -> 1403
-8  -> 1404
-10 -> 1405
-```
-
-Current-stock logic should dynamically use the latest fiscal year.
-
-Example Power Query logic:
-
-```powerquery
-Table.SelectRows(
-    PreviousStep,
-    each [FiscalYearRef] = List.Max(PreviousStep[FiscalYearRef])
-)
-```
-
-Historical inventory analysis will require a later snapshot strategy.
-
----
-
-# 🧠 Power Query vs DAX Responsibilities
-
-The project intentionally separates transformation logic from analytical logic.
-
-## Power Query / M
-
-Used for:
-
-```text
-Source ingestion
-Cleaning
-Standardization
-Appending
-Merging
-Deduplication
-Entity preparation
-Mapping
-```
-
-## DAX
-
-Planned for:
-
-```text
-Measures
-KPIs
-Filter context
-Time intelligence
-Sales analysis
-Return analysis
-Inventory analysis
-Customer analysis
-Product analysis
-```
-
----
-
-# 🧪 Engineering Principles
-
-### Raw sources remain immutable
-
-Historical Excel is treated as source data and is not manually rewritten for cleansing decisions.
-
-### Transformations are reproducible
-
-Cleaning rules are implemented in Power Query.
-
-### Entity matching is performed on dimensions
-
-Customer matching is performed on unique customer identities rather than sales rows.
-
-### Exact matching comes before fuzzy matching
-
-Fuzzy matching is reserved for unresolved identities only.
-
-### Human-reviewed fuzzy matches must persist
-
-Approved mappings should become durable identity decisions.
-
-### Staging and semantic layers are separated
-
-Intermediate Power Query objects may remain with:
-
-```text
-Enable Load = Off
-```
-
-Only analytical tables should be loaded into the final semantic model.
-
----
-
-# ✅ Current Progress
-
-| Capability | Status |
-|---|:---:|
-| Project folder structure | ✅ |
-| Historical Excel connection | ✅ |
-| Sepidar SQL Server connection | ✅ |
-| Sepidar schema discovery | ✅ |
-| Product master setup | ✅ |
-| Product category hierarchy | ✅ |
-| Current inventory source | ✅ |
-| Historical customer completion from sales | ✅ |
-| Historical customer-name normalization | ✅ |
-| Historical category standardization | ✅ |
-| Historical duplicate cleanup | ✅ |
-| Known category-conflict resolution | ✅ |
-| Historical customer output validation | 🚧 |
-| Sepidar customer normalization | ⏳ |
-| Exact historical ↔ Sepidar matching | ⏳ |
-| Fuzzy customer matching | ⏳ |
-| Persistent identity mapping | ⏳ |
-| Final `DimCustomer` | ⏳ |
-| Unified `FactSales` | ⏳ |
-| `FactReturns` | ⏳ |
-| `DimDate` | ⏳ |
-| DAX KPI layer | ⏳ |
-| Final dashboard/report layer | ⏳ |
-
----
-
-# 🗺️ Roadmap
-
-## Phase 1 — Historical Preparation
-
-```text
-Historical Excel
-→ Customer cleanup
-→ Product classification
-→ Sales staging
-```
-
-**Status:** mostly complete.
-
-## Phase 2 — Sepidar Standardization
-
-```text
-CustomerS
-ProductS
-SalesS / SalesItemS
-ReturnedS / ReturnedItemS
-Stock
-```
-
-## Phase 3 — Customer Identity Resolution
-
-```text
-Exact matching
-→ Unmatched pool
-→ Fuzzy candidate generation
-→ Human approval
-→ Persistent mapping
-→ CustomerKey
-```
-
-## Phase 4 — Unified Facts
-
-```text
-FactSales
-FactReturns
-FactInventory
-```
-
-## Phase 5 — Semantic Model
-
-```text
-DimDate
-DimCustomer
-DimCustomerGroup
-DimProduct
-Relationships
-Cardinality validation
-```
-
-## Phase 6 — DAX & Reporting
-
-```text
-Sales KPIs
-Returns KPIs
-Customer KPIs
-Product KPIs
-Inventory KPIs
-Time intelligence
-Executive dashboards
-```
-
----
-
-# 🛠️ Technology Stack
-
-<div align="center">
-
-| Area | Technology |
+| Workflow | Purpose |
 |---|---|
-| 📊 BI | Microsoft Power BI |
-| 🧹 Data Preparation | Power Query / M |
-| 🛢️ Operational Database | Microsoft SQL Server |
-| 🧾 ERP | Sepidar |
-| 📄 Historical Source | Microsoft Excel |
-| 📐 Analytics | DAX |
-| 🐍 Supporting Automation | Python |
-| 🧱 Modeling | Dimensional / Star Schema |
-| 👥 Identity Resolution | Exact + Fuzzy Matching |
-| 🌳 Version Control | Git / GitHub |
+| **Fuzzy Matching** | Review candidate identities and retain matching decisions |
+| **Manual Matching** | Resolve identities that automated candidate generation misses |
+| **Customer Category Editor** | Maintain canonical customer classifications |
+| **Product Category Editor** | Maintain product category, brand and profitability classifications |
+| **Exchange Rate Editor** | Maintain monthly IRR-per-USD exchange rates |
 
-</div>
+The product editor is designed to read the already-imported `ProductS` model and persist category, brand and profitability classifications in SQLite.
+
+Monthly exchange rates are maintained separately from transaction facts.
+
+Independent refresh of merged customer mappings remains a future improvement.
+
+### 03 · Dimensional Modeling
+
+The implemented semantic model uses transaction headers and line items, shared dimensions, category hierarchies and a disconnected inactivity parameter.
+
+```mermaid
+flowchart LR
+    CGR[CustomerGroupRoot] --> CG[CustomerGroup]
+    CG --> DC[DimCustomer]
+    DC --> SH[SalesFinal]
+    DC --> RH[ReturnsFinal]
+    ER[ExchangeRate] --> DD[DimDate]
+    DD --> SH
+    DD --> RH
+    SH --> SL[SalesItemFinal]
+    RH --> RL[ReturnsItemFinal]
+    PCR[ProductCategoryRoot] --> PC[ProductCategory]
+    PC <-->|1:1| PS[ProductS]
+    PS --> SL
+    PS --> RL
+    PS --> ST[Stock]
+    ID[Inactivity Days · disconnected]
+```
+
+| Model Area | Tables |
+|---|---|
+| Sales and Returns | `SalesFinal`, `SalesItemFinal`, `ReturnsFinal`, `ReturnsItemFinal` |
+| Customer Hierarchy | `DimCustomer`, `CustomerGroup`, `CustomerGroupRoot` |
+| Product Hierarchy | `ProductS`, `ProductCategory`, `ProductCategoryRoot` |
+| Time and Currency | `DimDate`, `ExchangeRate` |
+| Inventory and Parameters | `Stock`, `Inactivity Days` |
+
+### 04 · Jalali Time Intelligence and Currency-Aware Reporting
+
+The model preserves Gregorian transaction dates while exposing Persian-calendar reporting attributes.
+
+Monthly FX conversion uses the rate corresponding to each Jalali reporting month; it does not divide annual sales by a single average annual exchange rate.
+
+```text
+Net Sales USD = Σ (Monthly Net Sales IRR / Monthly IRR per USD)
+```
+
+Key capabilities:
+
+- Centralized Jalali calendar dimension.
+- Monthly exchange-rate management.
+- Revenue reporting in both IRR and USD.
+- Comparable-period year-over-year analysis.
+- Growth analysis across revenue and quantity.
+- Currency-aware customer and product analytics.
+
+Missing or invalid rates for months with nonzero net sales suppress the result rather than silently presenting an incomplete USD total.
+
+Monthly YoY measures compare corresponding elapsed days in the prior Jalali year for IRR, USD and quantity.
+
+These calculations are implemented; independent edge-case regression testing remains open.
+
+> USD reporting provides a currency-adjusted perspective, not an inflation-adjusted measure of real purchasing power.
+
+### 05 · Inventory Intelligence
+
+V1.0 uses the latest fiscal-year stock records and an explicitly defined estimated-cost proxy.
+
+| Metric | Business Definition |
+|---|---|
+| Current Stock | Sum of latest fiscal-year stock quantities |
+| Estimated Unit Cost | 60% of the last recorded sales unit price before discount |
+| Estimated Inventory Value (IRR) | Stock quantity × estimated unit cost |
+| Estimated Inventory Value (USD) | IRR estimate converted using the FX rate of the product's last sale month |
+| Average Monthly Sales | Net quantity over the effective analysis period / effective months |
+| Stock Coverage | Current stock / average monthly net sales |
+
+The coverage period begins in the corresponding month of Jalali year 1403 and ends at the latest loaded sales date.
+
+For products first sold after that start date, the first recorded sale is used as the effective starting point.
+
+Products with no positive net sales in the period are surfaced first in the stock-coverage table.
+
+**Important distinction:** estimated inventory value is not accounting cost. Products without a valid sales-price or FX reference cannot be valued by this method.
+
+Coverage estimates do not account for historical stockout periods and should not be interpreted as guaranteed demand forecasts or definitive dead-stock classifications.
 
 ---
 
-# 💼 Skills Demonstrated
+## Selected KPI Definitions
 
-```text
-Power BI
-Power Query / M
-SQL Server
-Data Cleaning
-Data Standardization
-Data Modeling
-Dimensional Modeling
-Entity Resolution
-Fuzzy Matching Design
-Business Rule Implementation
-ERP Data Integration
-Historical / Current Data Integration
-Data Quality
-Semantic Modeling
-DAX
-Git
+| KPI | Calculation |
+|---|---|
+| Net Sales | Gross Sales − Gross Returns − Net Discount |
+| Net Discount | Sales Discount − Return Discount |
+| Net Quantity | Sales Quantity − Return Quantity |
+| Invoice Count | Distinct sales invoice keys |
+| Active Customers | Distinct nonblank canonical customer IDs with sales |
+| Average Order Value (AOV) | Net Sales / Invoice Count |
+| Average Selling Price (ASP) | Net Sales / Net Quantity |
+| Units per Invoice | Net Quantity / Invoice Count |
+| Return Amount Rate | Gross Returns / Gross Sales |
+| Return Quantity Rate | Return Quantity / Sales Quantity |
+| Sales Discount Rate | Sales Discount / Gross Sales |
+| Customer Inactivity | Days since last purchase relative to the latest loaded sales date |
+
+Illustrative DAX from the implemented metric definitions:
+
+```dax
+Net Sales =
+    [Gross Sales]
+    - [Gross Returns]
+    - [Net Discount]
+```
+
+```dax
+Net Quantity =
+    [Sales Quantity]
+    - [Return Quantity]
 ```
 
 ---
 
-# 🔮 Planned Enhancements
+## Technology Stack
 
-Future project phases will add:
+| Discipline | Technologies and Methods |
+|---|---|
+| **Data Integration** | SQL Server, Sepidar ERP, Excel, Power Query, M |
+| **Data Engineering** | Python, SQLite, source standardization, persistent mapping |
+| **Data Applications** | Streamlit, human-in-the-loop review, master-data editors |
+| **Semantic Modeling** | Dimensional modeling, relationships, filter context, header-line grain |
+| **Business Intelligence** | Power BI Desktop, DAX, interactive filtering, Jalali time intelligence |
+| **Version Control** | Git, GitHub, Power BI Project (`PBIP`), text-based report and model definitions |
 
-- exact customer matching with Sepidar
-- fuzzy candidate generation
-- persistent approved mappings
-- unified customer keys
-- unified historical/current sales
-- return integration
-- historical inventory snapshots
-- DAX KPI layer
-- executive sales dashboard
-- customer analysis
-- product analysis
-- inventory analysis
-- project evidence and validation screenshots
+---
+
+## Project Organization
+
+The local working project is organized into the following functional areas. This tree describes the project architecture, not a claim that every directory is already available in the public repository.
+
+```text
+powerbi-sales-intelligence/
+│
+├── Design/
+│   └── Report design assets and themes
+│
+├── Documentation/
+│   └── Project and technical documentation
+│
+├── Mapping/
+│   └── Mapping-related resources
+│
+├── PowerBI/
+│   ├── SportKala.pbip
+│   ├── SportKala.Report/
+│   └── SportKala.SemanticModel/
+│
+├── Python/
+│   └── Entity resolution and Streamlit utilities
+│
+├── Source_Data/
+│   └── Private source inputs
+│
+├── SQL/
+│   └── SQL resources and local SQLite data stores
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Release Status & Reproducibility
+
+### V1.0 — Analytics MVP
+
+| Workstream | Status |
+|---|---|
+| Historical and Operational Data Integration | ✅ Implemented locally |
+| Customer Resolution and Maintenance Tools | ✅ Implemented locally |
+| Semantic Model and DAX Layer | ✅ Implemented locally |
+| Ten Analytical Report Pages | ✅ Implemented locally |
+| Business Review of KPI Calculations | ✅ Accepted by project owner |
+| Independent Source Reconciliation and Regression Testing | 🔶 Not fully completed |
+| Final Report Styling and Navigation Verification | 🔶 In progress |
+| Sanitized Sample Data and Reproducible Public Package | ⏳ Pending |
+| Public Version Tag and Release | ⏳ Pending |
+
+This repository documents the project while its public implementation package is being prepared.
+
+A standalone demo is not yet available. The private implementation requires Power BI Desktop, a configured Python environment, SQLite data stores and access to the authorized source data.
+
+Setup and offline demo instructions will accompany the sanitized package.
+
+### Data Privacy
+
+No production customer records, transaction amounts, private database connection details, operational SQLite files or credentials are included in this README.
+
+Public artifacts must use sanitized or synthetic data; the historical inventory and financial estimates described above are methodological, not disclosed business results.
+
+---
+
+## Roadmap
+
+The project follows an incremental release strategy, delivering increasing analytical depth through four major versions.
+
+```mermaid
+flowchart LR
+    A["V1.0<br/>Analytics MVP"] --> B["V2.0<br/>Advanced BI"]
+    B --> C["V3.0<br/>Predictive Analytics"]
+    C --> D["V4.0<br/>Enterprise Intelligence"]
+    style A fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    style B fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    style C fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+    style D fill:#F1F5F9,stroke:#64748B,color:#334155
+```
+
+### V1.0 — Analytics MVP
+
+**Core analytical implementation completed locally**
+
+- Hybrid Excel and ERP data integration.
+- Persistent customer identity resolution.
+- Interactive master-data management tools.
+- Dimensional modeling and DAX calculations.
+- Executive, sales, customer and product analytics.
+- Currency-aware reporting.
+- Estimated inventory valuation.
+- Stock coverage analysis.
+- Final documentation and release packaging.
+
+### V2.0 — Advanced Business Intelligence
+
+**Planned**
+
+- RFM customer segmentation.
+- Customer cohort and retention analysis.
+- Customer concentration and churn analytics.
+- ABC / XYZ product classification.
+- Price–Volume–Mix decomposition.
+- Product momentum analysis.
+- Historical inventory reconstruction.
+- Cost-based profitability analysis.
+- Advanced data-quality controls.
+
+### V3.0 — Predictive & Prescriptive Analytics
+
+**Planned**
+
+- SKU-level demand forecasting.
+- Time-based model validation and backtesting.
+- Forecast accuracy and bias analysis.
+- Stockout-risk prediction.
+- Safety stock and reorder recommendations.
+- Scenario analysis and decision support.
+
+### V4.0 — Enterprise Sales Intelligence
+
+**Planned**
+
+- Automated data pipelines.
+- Refresh orchestration and monitoring.
+- Row-level security.
+- Semantic model performance optimization.
+- Supplier and purchasing analytics.
+- Operational decision-support workflows.
+- Deployment and production readiness.
+
+Future capabilities are planned, not implemented V1.0 features. Forecasting and purchasing recommendations will require appropriate historical data and validation before operational use.
+
+---
+
+## What This Project Demonstrates
+
+- Integration of historical and operational data into a shared analytical model.
+- Practical entity resolution with persistent, human-reviewed business decisions.
+- Development of supporting data-management applications alongside a BI product.
+- Translation of business requirements into explicit KPI definitions and filter logic.
+- Currency-aware and Persian-calendar analytics with transparent assumptions.
+- A maintainable, version-controlled approach to delivering analytics incrementally.
 
 ---
 
 <div align="center">
 
-## 👤 Author
+### Amir Arzisoltan
 
-### Amir Arzy
+**Data Analytics · Data Engineering · Business Intelligence**
 
-**Data Analyst / Data Engineer**
+[![GitHub](https://img.shields.io/badge/GitHub-amirarzy-181717?style=for-the-badge&logo=github)](https://github.com/amirarzy)
 
-Power BI · SQL · Python · Data Modeling · Analytics Engineering
-
-<br>
-
-**Power BI Sales Intelligence — Real-World End-to-End Analytics Project**
+*Built around a real business problem. Designed to evolve from reporting to decision support.*
 
 </div>
