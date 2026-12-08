@@ -1,0 +1,367 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2e8db6be567b7085e03a",
+  "position": {
+    "x": 324,
+    "y": 132,
+    "z": 10001,
+    "height": 924,
+    "width": 1572,
+    "tabOrder": 10001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProductS"
+                    }
+                  },
+                  "Property": "Title"
+                }
+              },
+              "queryRef": "ProductS.Title",
+              "nativeQueryRef": "Title"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock"
+                    }
+                  },
+                  "Property": "Stock Quantity"
+                }
+              },
+              "queryRef": "Stock.Stock Quantity",
+              "nativeQueryRef": "Stock Quantity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net Quantity Analysis Period"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net Quantity Analysis Period",
+              "nativeQueryRef": "Net Quantity Analysis Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Effective Sales Months"
+                }
+              },
+              "queryRef": "SalesItemFinal.Effective Sales Months",
+              "nativeQueryRef": "Effective Sales Months"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Average Monthly Product Sales"
+                }
+              },
+              "queryRef": "SalesItemFinal.Average Monthly Product Sales",
+              "nativeQueryRef": "Average Monthly Product Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Stock Coverage Months"
+                }
+              },
+              "queryRef": "SalesItemFinal.Stock Coverage Months",
+              "nativeQueryRef": "Stock Coverage Months"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Last Sales Date"
+                }
+              },
+              "queryRef": "SalesItemFinal.Last Sales Date",
+              "nativeQueryRef": "Last Sales Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock"
+                    }
+                  },
+                  "Property": "Estimated Inventory Value USD"
+                }
+              },
+              "queryRef": "Stock.Estimated Inventory Value USD",
+              "nativeQueryRef": "Estimated Inventory Value USD"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "SalesItemFinal"
+                  }
+                },
+                "Property": "Stock Coverage Months"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bbd5f0291e0f9586d17d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProductS"
+              }
+            },
+            "Property": "Title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c84b77fcd9b6f56611b3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Stock"
+              }
+            },
+            "Property": "Stock Quantity"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "Stock",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "s"
+                        }
+                      },
+                      "Property": "Stock Quantity"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "122335ff8c75a876d9a0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Net Quantity Analysis Period"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3dcad0aac58c4026a234",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Effective Sales Months"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ad89e56ceedba080f94e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Average Monthly Product Sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3023c192e167d4f6abe2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Stock Coverage Months"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fd4a30428e970f322aad",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SalesItemFinal"
+              }
+            },
+            "Property": "Last Sales Date"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "38f43a8288028066df2f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Stock"
+              }
+            },
+            "Property": "Estimated Inventory Value USD"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+table 'Inactivity Days'
+	lineageTag: be7d1144-d137-4afc-8ee8-45ca5f18f65c
+
+	measure 'Inactivity Days Value' = SELECTEDVALUE('Inactivity Days'[Inactivity Days], 180)
+		formatString: 0
+		lineageTag: 837b16fe-6ba2-4878-9134-a8a59e49c8a5
+
+	measure 'Inactivity Filter' =
+			
+			VAR MinDays =
+			    MIN('Inactivity Days'[Inactivity Days])
+			
+			VAR MaxDays =
+			    MAX('Inactivity Days'[Inactivity Days])
+			
+			VAR DaysInactive =
+			    [Days Since Last Purchase]
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(DaysInactive)
+			            && DaysInactive >= MinDays
+			            && DaysInactive <= MaxDays,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 2404c27a-ec34-46ae-a013-69b35f117237
+
+	column 'Inactivity Days'
+		formatString: 0
+		lineageTag: 52fba08d-2a63-4e00-91cd-50310f987e6d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Inactivity Days' = calculated
+		mode: import
+		source = GENERATESERIES(30, 730, 1)
+
+	annotation PBI_Id = 105be5cc8fd44db2bc1497bc794743f4
+

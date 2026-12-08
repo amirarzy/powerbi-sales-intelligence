@@ -1,0 +1,14 @@
+let
+    Script = Text.FromBinary(
+        File.Contents(ProjectRoot & "\Python\product_refresh_step.py"),
+        TextEncoding.Utf8
+    ),
+    PythonOutput = Python.Execute(Script),
+    Result = PythonOutput{[Name="result"]}[Value],
+    Typed = Table.TransformColumnTypes(
+        Result,
+        {{"ProductCode", type text}, {"CategoryLevel2", type text},
+         {"Brand", type text}, {"ProfitabilityLevel", Int64.Type}}
+    )
+in
+    Typed

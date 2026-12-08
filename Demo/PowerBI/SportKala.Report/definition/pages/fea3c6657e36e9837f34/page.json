@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fea3c6657e36e9837f34",
+  "displayName": "Customer Inactivity",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1f54873bb96df5f02c77",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "IsFutureDate"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimDate",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "IsFutureDate"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "a6776d3bbabd13121981",
+      "target": "45ab51c8f45337280a2a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a6776d3bbabd13121981",
+      "target": "cc28835e8d806da53f3b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fc029df47f68a44d97c",
+      "target": "a6776d3bbabd13121981",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fc029df47f68a44d97c",
+      "target": "45ab51c8f45337280a2a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fc029df47f68a44d97c",
+      "target": "cc28835e8d806da53f3b",
+      "type": "DataFilter"
+    }
+  ]
+}

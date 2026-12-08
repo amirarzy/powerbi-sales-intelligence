@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ReturnsFinal", "DimCustomer", "SalesItemFinal", "CustomerGroupRoot", "ReturnsItemFinal", "ProductCategoryRoot", "SalesFinal", "ProductS", "CustomerGroup", "ExchangeRate", "ProductCategory", "Stock", "ProjectRoot"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table CustomerGroupRoot
+ref table CustomerGroup
+ref table ProductS
+ref table Stock
+ref table ProductCategory
+ref table ProductCategoryRoot
+ref table SalesFinal
+ref table ReturnsFinal
+ref table SalesItemFinal
+ref table ReturnsItemFinal
+ref table DimCustomer
+ref table DimDate
+ref table ExchangeRate
+ref table 'Inactivity Days'
+
+ref cultureInfo en-US
+

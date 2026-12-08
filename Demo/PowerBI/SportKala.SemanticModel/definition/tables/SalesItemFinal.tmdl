@@ -1,0 +1,695 @@
+table SalesItemFinal
+	lineageTag: 669c2519-1414-4dd8-8ede-c18c6e9b264d
+
+	measure 'Sales Quantity' =
+			
+			SUM(SalesItemFinal[Quantity])
+		lineageTag: bad91752-ae60-4065-87c4-3fa6d4e9fff9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Quantity' =
+			
+			[Sales Quantity] - [Return Quantity]
+		lineageTag: ac5093f1-1f5a-4773-8b37-45491035f8a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Sales' = ```
+			
+			SUMX(
+			    SalesItemFinal,
+			    SalesItemFinal[Quantity] *
+			    SalesItemFinal[UnitPrice]
+			)
+			
+			```
+		formatString: #,0.00"ريال";#,0.00-"ريال";#,0.00"ريال"
+		lineageTag: 38dfaaea-16cb-44aa-9e19-a65fd18d4a9a
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Gross Sales After Returns' =
+			
+			[Gross Sales] - [Gross Returns]
+		formatString: #,0.00"ريال";#,0.00-"ريال";#,0.00"ريال"
+		lineageTag: 1caae267-751a-428e-be27-4f54d4628491
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Sales Discount' =
+			
+			COALESCE(
+			    SUM(SalesItemFinal[DiscountAmount]),
+			    0
+			)
+		lineageTag: f40b790e-a8cf-4a0f-95f7-f058ae1f803c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Discount' =
+			
+			[Sales Discount] - [Return Discount]
+		lineageTag: 536f6541-49a4-4fb3-b43b-9c117a2fa901
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales' =
+			
+			[Gross Sales] - [Gross Returns] - [Net Discount]
+		formatString: #,0.0"ريال";#,0.0-"ريال";#,0.0"ريال"
+		lineageTag: f30aece1-b72a-41f6-9255-ffa6ef063d29
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Sales Shipping' = ```
+			
+			COALESCE(
+			    SUM(SalesItemFinal[ShippingAmount]),
+			    0
+			)
+			
+			```
+		lineageTag: 3fedbd3d-a7c8-4226-a15d-142ab7df3d92
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales VAT' = ```
+			
+			COALESCE(
+			    SUM(SalesItemFinal[VATAmount]),
+			    0
+			)
+			
+			```
+		lineageTag: ca351a27-6632-4d48-ac13-75d4a8dbd001
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net VAT' = ```
+			
+			[Sales VAT] - [Return VAT]
+			
+			```
+		formatString: #,0"ريال";#,0-"ريال";#,0"ريال"
+		lineageTag: 3494d907-d725-48eb-8614-7b06840889c6
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Net Sales - YoY Growth %' =
+			
+			VAR CurrentYear =
+			    SELECTEDVALUE(DimDate[JalaliYear])
+			
+			VAR CurrentMonth =
+			    SELECTEDVALUE(DimDate[JalaliMonth])
+			
+			VAR LastSalesDate =
+			    CALCULATE(
+			        MAX(SalesFinal[InvoiceDate]),
+			        REMOVEFILTERS()
+			    )
+			
+			VAR CurrentPeriod =
+			    FILTER(
+			        DimDate,
+			        DimDate[Date] <= LastSalesDate
+			    )
+			
+			VAR CurrentDays =
+			    COUNTROWS(CurrentPeriod)
+			
+			VAR CurrentSales =
+			    CALCULATE(
+			        [Net Sales],
+			        CurrentPeriod
+			    )
+			
+			VAR PreviousPeriod =
+			    TOPN(
+			        CurrentDays,
+			        FILTER(
+			            ALL(DimDate),
+			            DimDate[JalaliYear] = CurrentYear - 1
+			                && DimDate[JalaliMonth] = CurrentMonth
+			        ),
+			        DimDate[Date], ASC
+			    )
+			
+			VAR PreviousSales =
+			    CALCULATE(
+			        [Net Sales],
+			        REMOVEFILTERS(DimDate),
+			        PreviousPeriod
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear)
+			            && NOT ISBLANK(CurrentMonth)
+			            && CurrentDays > 0
+			            && NOT ISBLANK(PreviousSales),
+			        DIVIDE(
+			            CurrentSales - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 80591ab1-cb9e-416f-8551-59637741752f
+
+	measure 'Net Quantity - YoY Growth %' =
+			
+			VAR CurrentYear =
+			    SELECTEDVALUE(DimDate[JalaliYear])
+			
+			VAR CurrentMonth =
+			    SELECTEDVALUE(DimDate[JalaliMonth])
+			
+			VAR LastSalesDate =
+			    CALCULATE(
+			        MAX(SalesFinal[InvoiceDate]),
+			        REMOVEFILTERS()
+			    )
+			
+			VAR CurrentPeriod =
+			    FILTER(
+			        DimDate,
+			        DimDate[Date] <= LastSalesDate
+			    )
+			
+			VAR CurrentDays =
+			    COUNTROWS(CurrentPeriod)
+			
+			VAR CurrentQuantity =
+			    CALCULATE(
+			        [Net Quantity],
+			        CurrentPeriod
+			    )
+			
+			VAR PreviousPeriod =
+			    TOPN(
+			        CurrentDays,
+			        FILTER(
+			            ALL(DimDate),
+			            DimDate[JalaliYear] = CurrentYear - 1
+			                && DimDate[JalaliMonth] = CurrentMonth
+			        ),
+			        DimDate[Date], ASC
+			    )
+			
+			VAR PreviousQuantity =
+			    CALCULATE(
+			        [Net Quantity],
+			        REMOVEFILTERS(DimDate),
+			        PreviousPeriod
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear)
+			            && NOT ISBLANK(CurrentMonth)
+			            && CurrentDays > 0
+			            && NOT ISBLANK(PreviousQuantity),
+			        DIVIDE(
+			            CurrentQuantity - PreviousQuantity,
+			            PreviousQuantity
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 315c09fa-ec86-4505-a5d4-e6043f15a93b
+
+	measure 'Net Sales USD' =
+			
+			VAR MonthlyData =
+			    ADDCOLUMNS(
+			        VALUES(DimDate[JalaliYearMonth]),
+			        "@Sales", CALCULATE([Net Sales]),
+			        "@Rate",
+			            LOOKUPVALUE(
+			                ExchangeRate[USD_IRR],
+			                ExchangeRate[JalaliYearMonth],
+			                DimDate[JalaliYearMonth]
+			            )
+			    )
+			
+			VAR MissingRates =
+			    COUNTROWS(
+			        FILTER(
+			            MonthlyData,
+			            [@Sales] <> 0 &&
+			            (ISBLANK([@Rate]) || [@Rate] <= 0)
+			        )
+			    )
+			
+			RETURN
+			    IF(
+			        MissingRates > 0,
+			        BLANK(),
+			        SUMX(
+			            MonthlyData,
+			            DIVIDE([@Sales], [@Rate])
+			        )
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 89d06f18-91e2-44c6-8055-a2ea9700ec25
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Sales USD YoY %' =
+			
+			VAR CurrentYear =
+			    SELECTEDVALUE(DimDate[JalaliYear])
+			
+			VAR CurrentMonth =
+			    SELECTEDVALUE(DimDate[JalaliMonth])
+			
+			VAR LastSalesDate =
+			    CALCULATE(
+			        MAX(SalesFinal[InvoiceDate]),
+			        REMOVEFILTERS()
+			    )
+			
+			VAR CurrentPeriod =
+			    FILTER(
+			        DimDate,
+			        DimDate[Date] <= LastSalesDate
+			    )
+			
+			VAR CurrentDays =
+			    COUNTROWS(CurrentPeriod)
+			
+			VAR CurrentSales =
+			    CALCULATE(
+			        [Net Sales USD],
+			        CurrentPeriod
+			    )
+			
+			VAR PreviousPeriod =
+			    TOPN(
+			        CurrentDays,
+			        FILTER(
+			            ALL(DimDate),
+			            DimDate[JalaliYear] = CurrentYear - 1
+			                && DimDate[JalaliMonth] = CurrentMonth
+			        ),
+			        DimDate[Date], ASC
+			    )
+			
+			VAR PreviousSales =
+			    CALCULATE(
+			        [Net Sales USD],
+			        REMOVEFILTERS(DimDate),
+			        PreviousPeriod
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear)
+			            && NOT ISBLANK(CurrentMonth)
+			            && CurrentDays > 0
+			            && NOT ISBLANK(PreviousSales),
+			        DIVIDE(
+			            CurrentSales - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c81f487e-a63b-4767-9015-e828ac2939ea
+
+	measure AOV =
+			
+			DIVIDE(
+			    [Net Sales],
+			    [Invoice Count]
+			)
+		formatString: #,0.00"ريال";#,0.00-"ريال";#,0.00"ريال"
+		lineageTag: 3f4b643f-3cc0-47b4-bf3a-1e4c2876ac2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'AOV USD' =
+			
+			DIVIDE(
+			    [Net Sales USD],
+			    [Invoice Count]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 17db36f1-207b-44ba-8145-4da63bb713b5
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure ASP =
+			
+			DIVIDE(
+			    [Net Sales],
+			    [Net Quantity]
+			)
+		formatString: #,0.00"ريال";#,0.00-"ريال";#,0.00"ريال"
+		lineageTag: 97dd422c-516f-41ae-a4a8-f92eb0f9a021
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'ASP USD' =
+			
+			DIVIDE(
+			    [Net Sales USD],
+			    [Net Quantity]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8199f25f-a200-4c0c-88b4-01df49d3fc41
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Units per Invoice' =
+			
+			DIVIDE(
+			    [Net Quantity],
+			    [Invoice Count]
+			)
+		formatString: #,0
+		lineageTag: 78a8dbe7-e543-4d50-a8ac-6bd3d8e146be
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Return Amount %' =
+			
+			DIVIDE(
+			    [Gross Returns],
+			    [Gross Sales]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1590d1cb-9a4e-4974-8c71-7ed988b5ded8
+
+	measure 'Return Quantity %' =
+			
+			DIVIDE(
+			    [Return Quantity],
+			    [Sales Quantity]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a8c55bc0-53c0-450a-9ae6-fd3ac6602db4
+
+	measure 'Sales Discount %' =
+			
+			DIVIDE(
+			    [Sales Discount],
+			    [Gross Sales]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 850db687-81de-4bad-b8b2-11bcaa200bba
+
+	measure 'Net Discount %' =
+			
+			DIVIDE(
+			    [Net Discount],
+			    [Gross Sales After Returns]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: be8b4fbc-a629-459e-b903-0465f02f037b
+
+	measure 'Units per Invoice' =
+			
+			DIVIDE(
+			    [Net Quantity],
+			    [Invoice Count]
+			)
+		lineageTag: f2c615b7-0d91-44b9-a2c2-c8774a02dc9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Customer USD' =
+			
+			DIVIDE(
+			    [Net Sales USD],
+			    [Active Customers]
+			)
+		lineageTag: 24529859-d89d-4c86-a1c4-a4df16d97f58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inactive Customers Revenue USD' =
+			
+			SUMX(
+			    FILTER(
+			        VALUES(DimCustomer[CanonicalCustomerID]),
+			        [Inactivity Filter] = 1
+			    ),
+			    [Net Sales USD]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 971c619f-f61c-4d3f-bee9-ed37752579de
+
+	measure 'Inactive Customers Revenue %' =
+			
+			DIVIDE(
+			    [Inactive Customers Revenue USD],
+			    [Net Sales USD]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 36e71a3d-826b-435d-8b3e-dc03992645dc
+
+	measure 'Last Sales Date' =
+			
+			CALCULATE(
+			    MAXX(
+			        SalesItemFinal,
+			        RELATED(SalesFinal[InvoiceDate])
+			    ),
+			    REMOVEFILTERS(DimDate)
+			)
+		formatString: Short Date
+		lineageTag: cec9cd9b-4ffd-4bf2-93e6-3a6bc0514d8a
+
+	measure 'Last Sales Price IRR' =
+			
+			VAR _LastSaleDate = [Last Sales Date]
+			
+			RETURN
+			    MAXX(
+			        FILTER(
+			            CALCULATETABLE(
+			                SalesItemFinal,
+			                REMOVEFILTERS(DimDate)
+			            ),
+			            RELATED(SalesFinal[InvoiceDate]) = _LastSaleDate
+			        ),
+			        SalesItemFinal[UnitPrice]
+			    )
+		lineageTag: e9419266-c090-4536-a47f-394fa48af232
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Sales Price USD' =
+			
+			DIVIDE(
+			    [Last Sales Price IRR],
+			    [Last Sales Exchange Rate]
+			)
+		lineageTag: 54c686af-ab2f-467a-b8f8-da638876493e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inventory Reference Date' =
+			
+			CALCULATE(
+			    MAX(SalesFinal[InvoiceDate]),
+			    REMOVEFILTERS()
+			)
+		formatString: General Date
+		lineageTag: 018de0e6-ad05-430d-bfc2-8f289a0577a1
+
+	measure 'Inventory Analysis Start Date' =
+			
+			VAR _ReferenceDate =
+			    [Inventory Reference Date]
+			
+			VAR _ReferenceMonth =
+			    LOOKUPVALUE(
+			        DimDate[JalaliMonth],
+			        DimDate[Date], _ReferenceDate
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        MIN(DimDate[Date]),
+			        REMOVEFILTERS(),
+			        DimDate[JalaliYear] = 1403,
+			        DimDate[JalaliMonth] = _ReferenceMonth
+			    )
+		formatString: General Date
+		lineageTag: fa416c81-3790-47ba-92b2-0c28f48f54bb
+
+	measure 'Net Quantity Analysis Period' =
+			
+			VAR _StartDate =
+			    [Inventory Analysis Start Date]
+			
+			VAR _EndDate =
+			    [Inventory Reference Date]
+			
+			RETURN
+			    CALCULATE(
+			        [Net Quantity],
+			        REMOVEFILTERS(DimDate),
+			        DATESBETWEEN(
+			            DimDate[Date],
+			            _StartDate,
+			            _EndDate
+			        )
+			    )
+		lineageTag: 50d51cc6-0e92-4d15-90d6-429416bd02b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'First Product Sales Date' =
+			
+			CALCULATE(
+			    MINX(
+			        SalesItemFinal,
+			        RELATED(SalesFinal[InvoiceDate])
+			    ),
+			    REMOVEFILTERS(DimDate)
+			)
+		formatString: General Date
+		lineageTag: 4157edd0-3086-45b7-bfd0-3a4ea5e4cfcc
+
+	measure 'Effective Sales Months' =
+			
+			VAR _StartDate =
+			    [Inventory Analysis Start Date]
+			
+			VAR _FirstSale =
+			    [First Product Sales Date]
+			
+			VAR _EndDate =
+			    [Inventory Reference Date]
+			
+			VAR _EffectiveStart =
+			    MAX(_StartDate, _FirstSale)
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(_FirstSale)
+			            && _EffectiveStart <= _EndDate,
+			        DIVIDE(
+			            DATEDIFF(
+			                _EffectiveStart,
+			                _EndDate,
+			                DAY
+			            ) + 1,
+			            30.4375
+			        )
+			    )
+		formatString: 0.0
+		lineageTag: 0dcbf697-7b37-486c-8ed1-ecc02d065d52
+
+	measure 'Average Monthly Product Sales' =
+			
+			DIVIDE(
+			    [Net Quantity Analysis Period],
+			    [Effective Sales Months]
+			)
+		lineageTag: 6751a325-eced-4da0-aa3f-8444aeb65ed0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Coverage Months' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Stock Quantity] <= 0, BLANK(),
+			    COALESCE([Average Monthly Product Sales], 0) <= 0, 999999,
+			    DIVIDE(
+			        [Stock Quantity],
+			        [Average Monthly Product Sales]
+			    )
+			)
+		lineageTag: 1f07fc58-e694-4429-81b5-8dbc9ada3c3f
+
+		formatStringDefinition =
+				IF(
+				    SELECTEDMEASURE() = 999999,
+				    """No Sales""",
+				    "#,##0.0"
+				)
+
+	column InvoiceKey
+		dataType: string
+		lineageTag: da738083-0265-4ee5-a36f-ad90be5db5b7
+		summarizeBy: none
+		sourceColumn: InvoiceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductId
+		dataType: string
+		lineageTag: 05c68660-8c33-444d-94b2-cfdaf09ec6cf
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: f2c51dcd-30b4-41d8-8e97-297ab94a788c
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: ce6088f9-dd2b-49ac-9670-f7db58b62de6
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 637b925a-a221-4408-82a7-00dd8d9426a3
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingAmount
+		dataType: double
+		lineageTag: 9515ab61-554b-46d5-bb79-02df51958808
+		summarizeBy: sum
+		sourceColumn: ShippingAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmount
+		dataType: double
+		lineageTag: 9d92803b-ae47-49b7-adb3-3ae9cbce319d
+		summarizeBy: sum
+		sourceColumn: VATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition SalesItemFinal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\SalesItemFinal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"InvoiceKey", type text}, {"ProductId", type text}, {"Quantity", type number}, {"UnitPrice", type number}, {"DiscountAmount", type number}, {"ShippingAmount", type number}, {"VATAmount", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

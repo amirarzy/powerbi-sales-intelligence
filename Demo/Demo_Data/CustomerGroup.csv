@@ -1,0 +1,16 @@
+﻿دسته,دسته سطح 2
+Pharmacy,CustomerSegment01
+Physiotherapy,CustomerSegment01
+Hospital,CustomerSegment01
+Retailer,CustomerSegment02
+Distributor,CustomerSegment02
+Clinic,CustomerSegment02
+Sports Club,CustomerSegment03
+Rehabilitation Center,CustomerSegment03
+Online Retailer,CustomerSegment03
+Gym,CustomerSegment04
+Medical Center,CustomerSegment04
+Wholesaler,CustomerSegment04
+University,CustomerSegment05
+Home Care,CustomerSegment05
+Other,CustomerSegment05

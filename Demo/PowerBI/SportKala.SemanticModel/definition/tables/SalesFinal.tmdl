@@ -1,0 +1,132 @@
+table SalesFinal
+	lineageTag: 675ffe58-e114-4e29-b67c-60300d9a574d
+
+	measure 'Invoice Count' = ```
+			
+			DISTINCTCOUNT(SalesFinal[InvoiceKey])
+			
+			```
+		formatString: 0
+		lineageTag: b90fd511-6d5b-4e49-b68f-2e0073960da3
+
+	measure 'Active Customers' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(SalesFinal[CanonicalCustomerID]),
+			    NOT ISBLANK(SalesFinal[CanonicalCustomerID])
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a1372de2-ed75-4eb6-972c-e96684700f3e
+
+	measure 'Last Purchase Date' =
+			
+			CALCULATE(
+			    MAX(SalesFinal[InvoiceDate]),
+			    REMOVEFILTERS(DimDate)
+			)
+		formatString: General Date
+		lineageTag: abc36ac1-976c-456d-bb39-2e043443b244
+
+	measure 'Days Since Last Purchase' =
+			
+			VAR LastPurchase = [Last Purchase Date]
+			
+			VAR ReferenceDate =
+			    CALCULATE(
+			        MAX(SalesFinal[InvoiceDate]),
+			        REMOVEFILTERS()
+			    )
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(LastPurchase),
+			        DATEDIFF(
+			            LastPurchase,
+			            ReferenceDate,
+			            DAY
+			        )
+			    )
+		formatString: 0
+		lineageTag: 322c7573-8c48-49c4-bda3-1d9bebb4e6b2
+
+	measure 'Inactive Customers' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(DimCustomer[CanonicalCustomerID]),
+			        CALCULATE([Inactivity Filter]) = 1
+			    )
+			)
+		formatString: 0
+		lineageTag: 1bf58faf-857a-4d1a-ad9e-3006c1370078
+
+	column InvoiceKey
+		dataType: string
+		lineageTag: d48ce123-7cd2-4f99-b228-b278bf172e2d
+		summarizeBy: none
+		sourceColumn: InvoiceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNumber
+		dataType: int64
+		lineageTag: 64be05a7-2033-4e66-8642-04325b6465f2
+		summarizeBy: sum
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2177b685-20d3-45ea-8582-78d846186ff7
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceType
+		dataType: string
+		lineageTag: 7c107fec-e0bf-46d6-a33a-6776d7f5826f
+		summarizeBy: none
+		sourceColumn: InvoiceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CanonicalCustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 47e8e814-71af-4e7b-9960-36b04ada20d7
+		summarizeBy: none
+		sourceColumn: CanonicalCustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataSource
+		dataType: string
+		lineageTag: 9cb5bb3c-dccd-4bc7-ada7-f8f388e9ae1e
+		summarizeBy: none
+		sourceColumn: DataSource
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesFinal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\SalesFinal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"InvoiceKey", type text}, {"InvoiceNumber", Int64.Type}, {"InvoiceDate", type date}, {"InvoiceType", type text}, {"CanonicalCustomerID", Int64.Type}, {"DataSource", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

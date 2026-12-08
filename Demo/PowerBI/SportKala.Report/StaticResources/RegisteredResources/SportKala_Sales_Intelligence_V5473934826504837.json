@@ -1,0 +1,99 @@
+{
+  "name": "SportKala | Executive Studio",
+  "dataColors": [
+    "#6537D4",
+    "#F49A45",
+    "#2787E8",
+    "#15A999",
+    "#A99AEF",
+    "#D65B85",
+    "#6881A1",
+    "#A6B85D",
+    "#9A6BC5",
+    "#D68B66",
+    "#305C98",
+    "#8C97AA"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17213B",
+  "tableAccent": "#6537D4",
+  "good": "#16A34A",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#17213B"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#17213B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#64748B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 26,
+      "color": "#17213B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E8F0"
+              }
+            },
+            "radius": 14
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#17213B"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 16,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

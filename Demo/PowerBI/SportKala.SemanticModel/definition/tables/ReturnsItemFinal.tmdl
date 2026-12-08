@@ -1,0 +1,132 @@
+table ReturnsItemFinal
+	lineageTag: a8f3d322-6d39-4ac1-acb2-e7d17b226bd0
+
+	measure 'Return Quantity' = ```
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[Quantity]),
+			    0
+			)
+			
+			```
+		lineageTag: 854f719c-848c-4a67-9a9a-7b5be1cfdabf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Returns' =
+			
+			COALESCE(
+			    SUMX(
+			        ReturnsItemFinal,
+			        ReturnsItemFinal[Quantity] *
+			        ReturnsItemFinal[UnitPrice]
+			    ),
+			    0
+			)
+		formatString: #,0"ريال";#,0-"ريال";#,0"ريال"
+		lineageTag: 546894b6-0071-491a-b0a3-685dba26a5af
+
+		annotation PBI_FormatHint = {"currencyCulture":"fa-IR"}
+
+	measure 'Return Discount' =
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[DiscountAmount]),
+			    0
+			)
+		lineageTag: 7e409af9-6098-4633-968b-ace530b044f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Return VAT' = ```
+			
+			COALESCE(
+			    SUM(ReturnsItemFinal[VATAmount]),
+			    0
+			)
+			
+			```
+		lineageTag: 5ee64b59-544c-4912-9c4b-a70d0bd9eb0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnKey
+		dataType: string
+		lineageTag: c444292e-79d4-4b55-8f4b-2f1618790803
+		summarizeBy: none
+		sourceColumn: ReturnKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductId
+		dataType: string
+		lineageTag: b98465f5-acdb-4ae6-a8ec-dc9ee23fab48
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 77a7752b-1f24-42b4-abda-afc9381ffe34
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 53b20c48-19d8-4395-a61e-a81743d97d7c
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 56acf131-e40d-46d1-95da-85a84c2d5ac7
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingAmount
+		dataType: double
+		lineageTag: 11b16d64-dbed-4f0e-92a1-1ee4ca16695c
+		summarizeBy: sum
+		sourceColumn: ShippingAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VATAmount
+		dataType: double
+		lineageTag: bec9886b-f674-44c6-aa78-50a1a042566f
+		summarizeBy: sum
+		sourceColumn: VATAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ReturnsItemFinal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\ReturnsItemFinal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ReturnKey", type text}, {"ProductId", type text}, {"Quantity", type number}, {"UnitPrice", type number}, {"DiscountAmount", type number}, {"ShippingAmount", type number}, {"VATAmount", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

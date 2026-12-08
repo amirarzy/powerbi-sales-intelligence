@@ -1,0 +1,42 @@
+table ProductS
+	lineageTag: b5054692-3300-4110-97ed-e10e3dc9e70d
+
+	column ItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0556f284-3ea0-480d-9b74-13e522e0ff20
+		summarizeBy: count
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductId
+		dataType: string
+		lineageTag: 5978b10b-1dd4-4726-bc5a-f29698ed56b9
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 606cac06-4661-43fb-b3e8-5f29a56a2274
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\ProductS.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ItemID", Int64.Type}, {"ProductId", type text}, {"Title", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

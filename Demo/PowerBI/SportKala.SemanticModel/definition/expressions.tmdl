@@ -1,0 +1,1 @@
+expression ProjectRoot = "C:\SET_PROJECT_ROOT" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

@@ -1,0 +1,2001 @@
+﻿CanonicalCustomerID,CanonicalCustomerName,FinalCategory,NameStatus,CategoryStatus
+1,Customer0001,Pharmacy,Auto,Auto
+2,Customer0002,Physiotherapy,Auto,Auto
+3,Customer0003,Hospital,Auto,Auto
+4,Customer0004,Retailer,Auto,Auto
+5,Customer0005,Distributor,Auto,Auto
+6,Customer0006,Clinic,Auto,Auto
+7,Customer0007,Sports Club,Auto,Auto
+8,Customer0008,Rehabilitation Center,Auto,Auto
+9,Customer0009,Online Retailer,Auto,Auto
+10,Customer0010,Gym,Auto,Auto
+11,Customer0011,Medical Center,Auto,Auto
+12,Customer0012,Wholesaler,Auto,Auto
+13,Customer0013,University,Auto,Auto
+14,Customer0014,Home Care,Auto,Auto
+15,Customer0015,Other,Auto,Auto
+16,Customer0016,Pharmacy,Auto,Auto
+17,Customer0017,Physiotherapy,Auto,Auto
+18,Customer0018,Hospital,Auto,Auto
+19,Customer0019,Retailer,Auto,Auto
+20,Customer0020,Distributor,Auto,Auto
+21,Customer0021,Clinic,Auto,Auto
+22,Customer0022,Sports Club,Auto,Auto
+23,Customer0023,Rehabilitation Center,Auto,Auto
+24,Customer0024,Online Retailer,Auto,Auto
+25,Customer0025,Gym,Auto,Auto
+26,Customer0026,Medical Center,Auto,Auto
+27,Customer0027,Wholesaler,Auto,Auto
+28,Customer0028,University,Auto,Auto
+29,Customer0029,Home Care,Auto,Auto
+30,Customer0030,Other,Auto,Auto
+31,Customer0031,Pharmacy,Auto,Auto
+32,Customer0032,Physiotherapy,Auto,Auto
+33,Customer0033,Hospital,Auto,Auto
+34,Customer0034,Retailer,Auto,Auto
+35,Customer0035,Distributor,Auto,Auto
+36,Customer0036,Clinic,Auto,Auto
+37,Customer0037,Sports Club,Auto,Auto
+38,Customer0038,Rehabilitation Center,Auto,Auto
+39,Customer0039,Online Retailer,Auto,Auto
+40,Customer0040,Gym,Auto,Auto
+41,Customer0041,Medical Center,Auto,Auto
+42,Customer0042,Wholesaler,Auto,Auto
+43,Customer0043,University,Auto,Auto
+44,Customer0044,Home Care,Auto,Auto
+45,Customer0045,Other,Auto,Auto
+46,Customer0046,Pharmacy,Auto,Auto
+47,Customer0047,Physiotherapy,Auto,Auto
+48,Customer0048,Hospital,Auto,Auto
+49,Customer0049,Retailer,Auto,Auto
+50,Customer0050,Distributor,Auto,Auto
+51,Customer0051,Clinic,Auto,Auto
+52,Customer0052,Sports Club,Auto,Auto
+53,Customer0053,Rehabilitation Center,Auto,Auto
+54,Customer0054,Online Retailer,Auto,Auto
+55,Customer0055,Gym,Auto,Auto
+56,Customer0056,Medical Center,Auto,Auto
+57,Customer0057,Wholesaler,Auto,Auto
+58,Customer0058,University,Auto,Auto
+59,Customer0059,Home Care,Auto,Auto
+60,Customer0060,Other,Auto,Auto
+61,Customer0061,Pharmacy,Auto,Auto
+62,Customer0062,Physiotherapy,Auto,Auto
+63,Customer0063,Hospital,Auto,Auto
+64,Customer0064,Retailer,Auto,Auto
+65,Customer0065,Distributor,Auto,Auto
+66,Customer0066,Clinic,Auto,Auto
+67,Customer0067,Sports Club,Auto,Auto
+68,Customer0068,Rehabilitation Center,Auto,Auto
+69,Customer0069,Online Retailer,Auto,Auto
+70,Customer0070,Gym,Auto,Auto
+71,Customer0071,Medical Center,Auto,Auto
+72,Customer0072,Wholesaler,Auto,Auto
+73,Customer0073,University,Auto,Auto
+74,Customer0074,Home Care,Auto,Auto
+75,Customer0075,Other,Auto,Auto
+76,Customer0076,Pharmacy,Auto,Auto
+77,Customer0077,Physiotherapy,Auto,Auto
+78,Customer0078,Hospital,Auto,Auto
+79,Customer0079,Retailer,Auto,Auto
+80,Customer0080,Distributor,Auto,Auto
+81,Customer0081,Clinic,Auto,Auto
+82,Customer0082,Sports Club,Auto,Auto
+83,Customer0083,Rehabilitation Center,Auto,Auto
+84,Customer0084,Online Retailer,Auto,Auto
+85,Customer0085,Gym,Auto,Auto
+86,Customer0086,Medical Center,Auto,Auto
+87,Customer0087,Wholesaler,Auto,Auto
+88,Customer0088,University,Auto,Auto
+89,Customer0089,Home Care,Auto,Auto
+90,Customer0090,Other,Auto,Auto
+91,Customer0091,Pharmacy,Auto,Auto
+92,Customer0092,Physiotherapy,Auto,Auto
+93,Customer0093,Hospital,Auto,Auto
+94,Customer0094,Retailer,Auto,Auto
+95,Customer0095,Distributor,Auto,Auto
+96,Customer0096,Clinic,Auto,Auto
+97,Customer0097,Sports Club,Auto,Auto
+98,Customer0098,Rehabilitation Center,Auto,Auto
+99,Customer0099,Online Retailer,Auto,Auto
+100,Customer0100,Gym,Auto,Auto
+101,Customer0101,Medical Center,Auto,Auto
+102,Customer0102,Wholesaler,Auto,Auto
+103,Customer0103,University,Auto,Auto
+104,Customer0104,Home Care,Auto,Auto
+105,Customer0105,Other,Auto,Auto
+106,Customer0106,Pharmacy,Auto,Auto
+107,Customer0107,Physiotherapy,Auto,Auto
+108,Customer0108,Hospital,Auto,Auto
+109,Customer0109,Retailer,Auto,Auto
+110,Customer0110,Distributor,Auto,Auto
+111,Customer0111,Clinic,Auto,Auto
+112,Customer0112,Sports Club,Auto,Auto
+113,Customer0113,Rehabilitation Center,Auto,Auto
+114,Customer0114,Online Retailer,Auto,Auto
+115,Customer0115,Gym,Auto,Auto
+116,Customer0116,Medical Center,Auto,Auto
+117,Customer0117,Wholesaler,Auto,Auto
+118,Customer0118,University,Auto,Auto
+119,Customer0119,Home Care,Auto,Auto
+120,Customer0120,Other,Auto,Auto
+121,Customer0121,Pharmacy,Auto,Auto
+122,Customer0122,Physiotherapy,Auto,Auto
+123,Customer0123,Hospital,Auto,Auto
+124,Customer0124,Retailer,Auto,Auto
+125,Customer0125,Distributor,Auto,Auto
+126,Customer0126,Clinic,Auto,Auto
+127,Customer0127,Sports Club,Auto,Auto
+128,Customer0128,Rehabilitation Center,Auto,Auto
+129,Customer0129,Online Retailer,Auto,Auto
+130,Customer0130,Gym,Auto,Auto
+131,Customer0131,Medical Center,Auto,Auto
+132,Customer0132,Wholesaler,Auto,Auto
+133,Customer0133,University,Auto,Auto
+134,Customer0134,Home Care,Auto,Auto
+135,Customer0135,Other,Auto,Auto
+136,Customer0136,Pharmacy,Auto,Auto
+137,Customer0137,Physiotherapy,Auto,Auto
+138,Customer0138,Hospital,Auto,Auto
+139,Customer0139,Retailer,Auto,Auto
+140,Customer0140,Distributor,Auto,Auto
+141,Customer0141,Clinic,Auto,Auto
+142,Customer0142,Sports Club,Auto,Auto
+143,Customer0143,Rehabilitation Center,Auto,Auto
+144,Customer0144,Online Retailer,Auto,Auto
+145,Customer0145,Gym,Auto,Auto
+146,Customer0146,Medical Center,Auto,Auto
+147,Customer0147,Wholesaler,Auto,Auto
+148,Customer0148,University,Auto,Auto
+149,Customer0149,Home Care,Auto,Auto
+150,Customer0150,Other,Auto,Auto
+151,Customer0151,Pharmacy,Auto,Auto
+152,Customer0152,Physiotherapy,Auto,Auto
+153,Customer0153,Hospital,Auto,Auto
+154,Customer0154,Retailer,Auto,Auto
+155,Customer0155,Distributor,Auto,Auto
+156,Customer0156,Clinic,Auto,Auto
+157,Customer0157,Sports Club,Auto,Auto
+158,Customer0158,Rehabilitation Center,Auto,Auto
+159,Customer0159,Online Retailer,Auto,Auto
+160,Customer0160,Gym,Auto,Auto
+161,Customer0161,Medical Center,Auto,Auto
+162,Customer0162,Wholesaler,Auto,Auto
+163,Customer0163,University,Auto,Auto
+164,Customer0164,Home Care,Auto,Auto
+165,Customer0165,Other,Auto,Auto
+166,Customer0166,Pharmacy,Auto,Auto
+167,Customer0167,Physiotherapy,Auto,Auto
+168,Customer0168,Hospital,Auto,Auto
+169,Customer0169,Retailer,Auto,Auto
+170,Customer0170,Distributor,Auto,Auto
+171,Customer0171,Clinic,Auto,Auto
+172,Customer0172,Sports Club,Auto,Auto
+173,Customer0173,Rehabilitation Center,Auto,Auto
+174,Customer0174,Online Retailer,Auto,Auto
+175,Customer0175,Gym,Auto,Auto
+176,Customer0176,Medical Center,Auto,Auto
+177,Customer0177,Wholesaler,Auto,Auto
+178,Customer0178,University,Auto,Auto
+179,Customer0179,Home Care,Auto,Auto
+180,Customer0180,Other,Auto,Auto
+181,Customer0181,Pharmacy,Auto,Auto
+182,Customer0182,Physiotherapy,Auto,Auto
+183,Customer0183,Hospital,Auto,Auto
+184,Customer0184,Retailer,Auto,Auto
+185,Customer0185,Distributor,Auto,Auto
+186,Customer0186,Clinic,Auto,Auto
+187,Customer0187,Sports Club,Auto,Auto
+188,Customer0188,Rehabilitation Center,Auto,Auto
+189,Customer0189,Online Retailer,Auto,Auto
+190,Customer0190,Gym,Auto,Auto
+191,Customer0191,Medical Center,Auto,Auto
+192,Customer0192,Wholesaler,Auto,Auto
+193,Customer0193,University,Auto,Auto
+194,Customer0194,Home Care,Auto,Auto
+195,Customer0195,Other,Auto,Auto
+196,Customer0196,Pharmacy,Auto,Auto
+197,Customer0197,Physiotherapy,Auto,Auto
+198,Customer0198,Hospital,Auto,Auto
+199,Customer0199,Retailer,Auto,Auto
+200,Customer0200,Distributor,Auto,Auto
+201,Customer0201,Clinic,Auto,Auto
+202,Customer0202,Sports Club,Auto,Auto
+203,Customer0203,Rehabilitation Center,Auto,Auto
+204,Customer0204,Online Retailer,Auto,Auto
+205,Customer0205,Gym,Auto,Auto
+206,Customer0206,Medical Center,Auto,Auto
+207,Customer0207,Wholesaler,Auto,Auto
+208,Customer0208,University,Auto,Auto
+209,Customer0209,Home Care,Auto,Auto
+210,Customer0210,Other,Auto,Auto
+211,Customer0211,Pharmacy,Auto,Auto
+212,Customer0212,Physiotherapy,Auto,Auto
+213,Customer0213,Hospital,Auto,Auto
+214,Customer0214,Retailer,Auto,Auto
+215,Customer0215,Distributor,Auto,Auto
+216,Customer0216,Clinic,Auto,Auto
+217,Customer0217,Sports Club,Auto,Auto
+218,Customer0218,Rehabilitation Center,Auto,Auto
+219,Customer0219,Online Retailer,Auto,Auto
+220,Customer0220,Gym,Auto,Auto
+221,Customer0221,Medical Center,Auto,Auto
+222,Customer0222,Wholesaler,Auto,Auto
+223,Customer0223,University,Auto,Auto
+224,Customer0224,Home Care,Auto,Auto
+225,Customer0225,Other,Auto,Auto
+226,Customer0226,Pharmacy,Auto,Auto
+227,Customer0227,Physiotherapy,Auto,Auto
+228,Customer0228,Hospital,Auto,Auto
+229,Customer0229,Retailer,Auto,Auto
+230,Customer0230,Distributor,Auto,Auto
+231,Customer0231,Clinic,Auto,Auto
+232,Customer0232,Sports Club,Auto,Auto
+233,Customer0233,Rehabilitation Center,Auto,Auto
+234,Customer0234,Online Retailer,Auto,Auto
+235,Customer0235,Gym,Auto,Auto
+236,Customer0236,Medical Center,Auto,Auto
+237,Customer0237,Wholesaler,Auto,Auto
+238,Customer0238,University,Auto,Auto
+239,Customer0239,Home Care,Auto,Auto
+240,Customer0240,Other,Auto,Auto
+241,Customer0241,Pharmacy,Auto,Auto
+242,Customer0242,Physiotherapy,Auto,Auto
+243,Customer0243,Hospital,Auto,Auto
+244,Customer0244,Retailer,Auto,Auto
+245,Customer0245,Distributor,Auto,Auto
+246,Customer0246,Clinic,Auto,Auto
+247,Customer0247,Sports Club,Auto,Auto
+248,Customer0248,Rehabilitation Center,Auto,Auto
+249,Customer0249,Online Retailer,Auto,Auto
+250,Customer0250,Gym,Auto,Auto
+251,Customer0251,Medical Center,Auto,Auto
+252,Customer0252,Wholesaler,Auto,Auto
+253,Customer0253,University,Auto,Auto
+254,Customer0254,Home Care,Auto,Auto
+255,Customer0255,Other,Auto,Auto
+256,Customer0256,Pharmacy,Auto,Auto
+257,Customer0257,Physiotherapy,Auto,Auto
+258,Customer0258,Hospital,Auto,Auto
+259,Customer0259,Retailer,Auto,Auto
+260,Customer0260,Distributor,Auto,Auto
+261,Customer0261,Clinic,Auto,Auto
+262,Customer0262,Sports Club,Auto,Auto
+263,Customer0263,Rehabilitation Center,Auto,Auto
+264,Customer0264,Online Retailer,Auto,Auto
+265,Customer0265,Gym,Auto,Auto
+266,Customer0266,Medical Center,Auto,Auto
+267,Customer0267,Wholesaler,Auto,Auto
+268,Customer0268,University,Auto,Auto
+269,Customer0269,Home Care,Auto,Auto
+270,Customer0270,Other,Auto,Auto
+271,Customer0271,Pharmacy,Auto,Auto
+272,Customer0272,Physiotherapy,Auto,Auto
+273,Customer0273,Hospital,Auto,Auto
+274,Customer0274,Retailer,Auto,Auto
+275,Customer0275,Distributor,Auto,Auto
+276,Customer0276,Clinic,Auto,Auto
+277,Customer0277,Sports Club,Auto,Auto
+278,Customer0278,Rehabilitation Center,Auto,Auto
+279,Customer0279,Online Retailer,Auto,Auto
+280,Customer0280,Gym,Auto,Auto
+281,Customer0281,Medical Center,Auto,Auto
+282,Customer0282,Wholesaler,Auto,Auto
+283,Customer0283,University,Auto,Auto
+284,Customer0284,Home Care,Auto,Auto
+285,Customer0285,Other,Auto,Auto
+286,Customer0286,Pharmacy,Auto,Auto
+287,Customer0287,Physiotherapy,Auto,Auto
+288,Customer0288,Hospital,Auto,Auto
+289,Customer0289,Retailer,Auto,Auto
+290,Customer0290,Distributor,Auto,Auto
+291,Customer0291,Clinic,Auto,Auto
+292,Customer0292,Sports Club,Auto,Auto
+293,Customer0293,Rehabilitation Center,Auto,Auto
+294,Customer0294,Online Retailer,Auto,Auto
+295,Customer0295,Gym,Auto,Auto
+296,Customer0296,Medical Center,Auto,Auto
+297,Customer0297,Wholesaler,Auto,Auto
+298,Customer0298,University,Auto,Auto
+299,Customer0299,Home Care,Auto,Auto
+300,Customer0300,Other,Auto,Auto
+301,Customer0301,Pharmacy,Auto,Auto
+302,Customer0302,Physiotherapy,Auto,Auto
+303,Customer0303,Hospital,Auto,Auto
+304,Customer0304,Retailer,Auto,Auto
+305,Customer0305,Distributor,Auto,Auto
+306,Customer0306,Clinic,Auto,Auto
+307,Customer0307,Sports Club,Auto,Auto
+308,Customer0308,Rehabilitation Center,Auto,Auto
+309,Customer0309,Online Retailer,Auto,Auto
+310,Customer0310,Gym,Auto,Auto
+311,Customer0311,Medical Center,Auto,Auto
+312,Customer0312,Wholesaler,Auto,Auto
+313,Customer0313,University,Auto,Auto
+314,Customer0314,Home Care,Auto,Auto
+315,Customer0315,Other,Auto,Auto
+316,Customer0316,Pharmacy,Auto,Auto
+317,Customer0317,Physiotherapy,Auto,Auto
+318,Customer0318,Hospital,Auto,Auto
+319,Customer0319,Retailer,Auto,Auto
+320,Customer0320,Distributor,Auto,Auto
+321,Customer0321,Clinic,Auto,Auto
+322,Customer0322,Sports Club,Auto,Auto
+323,Customer0323,Rehabilitation Center,Auto,Auto
+324,Customer0324,Online Retailer,Auto,Auto
+325,Customer0325,Gym,Auto,Auto
+326,Customer0326,Medical Center,Auto,Auto
+327,Customer0327,Wholesaler,Auto,Auto
+328,Customer0328,University,Auto,Auto
+329,Customer0329,Home Care,Auto,Auto
+330,Customer0330,Other,Auto,Auto
+331,Customer0331,Pharmacy,Auto,Auto
+332,Customer0332,Physiotherapy,Auto,Auto
+333,Customer0333,Hospital,Auto,Auto
+334,Customer0334,Retailer,Auto,Auto
+335,Customer0335,Distributor,Auto,Auto
+336,Customer0336,Clinic,Auto,Auto
+337,Customer0337,Sports Club,Auto,Auto
+338,Customer0338,Rehabilitation Center,Auto,Auto
+339,Customer0339,Online Retailer,Auto,Auto
+340,Customer0340,Gym,Auto,Auto
+341,Customer0341,Medical Center,Auto,Auto
+342,Customer0342,Wholesaler,Auto,Auto
+343,Customer0343,University,Auto,Auto
+344,Customer0344,Home Care,Auto,Auto
+345,Customer0345,Other,Auto,Auto
+346,Customer0346,Pharmacy,Auto,Auto
+347,Customer0347,Physiotherapy,Auto,Auto
+348,Customer0348,Hospital,Auto,Auto
+349,Customer0349,Retailer,Auto,Auto
+350,Customer0350,Distributor,Auto,Auto
+351,Customer0351,Clinic,Auto,Auto
+352,Customer0352,Sports Club,Auto,Auto
+353,Customer0353,Rehabilitation Center,Auto,Auto
+354,Customer0354,Online Retailer,Auto,Auto
+355,Customer0355,Gym,Auto,Auto
+356,Customer0356,Medical Center,Auto,Auto
+357,Customer0357,Wholesaler,Auto,Auto
+358,Customer0358,University,Auto,Auto
+359,Customer0359,Home Care,Auto,Auto
+360,Customer0360,Other,Auto,Auto
+361,Customer0361,Pharmacy,Auto,Auto
+362,Customer0362,Physiotherapy,Auto,Auto
+363,Customer0363,Hospital,Auto,Auto
+364,Customer0364,Retailer,Auto,Auto
+365,Customer0365,Distributor,Auto,Auto
+366,Customer0366,Clinic,Auto,Auto
+367,Customer0367,Sports Club,Auto,Auto
+368,Customer0368,Rehabilitation Center,Auto,Auto
+369,Customer0369,Online Retailer,Auto,Auto
+370,Customer0370,Gym,Auto,Auto
+371,Customer0371,Medical Center,Auto,Auto
+372,Customer0372,Wholesaler,Auto,Auto
+373,Customer0373,University,Auto,Auto
+374,Customer0374,Home Care,Auto,Auto
+375,Customer0375,Other,Auto,Auto
+376,Customer0376,Pharmacy,Auto,Auto
+377,Customer0377,Physiotherapy,Auto,Auto
+378,Customer0378,Hospital,Auto,Auto
+379,Customer0379,Retailer,Auto,Auto
+380,Customer0380,Distributor,Auto,Auto
+381,Customer0381,Clinic,Auto,Auto
+382,Customer0382,Sports Club,Auto,Auto
+383,Customer0383,Rehabilitation Center,Auto,Auto
+384,Customer0384,Online Retailer,Auto,Auto
+385,Customer0385,Gym,Auto,Auto
+386,Customer0386,Medical Center,Auto,Auto
+387,Customer0387,Wholesaler,Auto,Auto
+388,Customer0388,University,Auto,Auto
+389,Customer0389,Home Care,Auto,Auto
+390,Customer0390,Other,Auto,Auto
+391,Customer0391,Pharmacy,Auto,Auto
+392,Customer0392,Physiotherapy,Auto,Auto
+393,Customer0393,Hospital,Auto,Auto
+394,Customer0394,Retailer,Auto,Auto
+395,Customer0395,Distributor,Auto,Auto
+396,Customer0396,Clinic,Auto,Auto
+397,Customer0397,Sports Club,Auto,Auto
+398,Customer0398,Rehabilitation Center,Auto,Auto
+399,Customer0399,Online Retailer,Auto,Auto
+400,Customer0400,Gym,Auto,Auto
+401,Customer0401,Medical Center,Auto,Auto
+402,Customer0402,Wholesaler,Auto,Auto
+403,Customer0403,University,Auto,Auto
+404,Customer0404,Home Care,Auto,Auto
+405,Customer0405,Other,Auto,Auto
+406,Customer0406,Pharmacy,Auto,Auto
+407,Customer0407,Physiotherapy,Auto,Auto
+408,Customer0408,Hospital,Auto,Auto
+409,Customer0409,Retailer,Auto,Auto
+410,Customer0410,Distributor,Auto,Auto
+411,Customer0411,Clinic,Auto,Auto
+412,Customer0412,Sports Club,Auto,Auto
+413,Customer0413,Rehabilitation Center,Auto,Auto
+414,Customer0414,Online Retailer,Auto,Auto
+415,Customer0415,Gym,Auto,Auto
+416,Customer0416,Medical Center,Auto,Auto
+417,Customer0417,Wholesaler,Auto,Auto
+418,Customer0418,University,Auto,Auto
+419,Customer0419,Home Care,Auto,Auto
+420,Customer0420,Other,Auto,Auto
+421,Customer0421,Pharmacy,Auto,Auto
+422,Customer0422,Physiotherapy,Auto,Auto
+423,Customer0423,Hospital,Auto,Auto
+424,Customer0424,Retailer,Auto,Auto
+425,Customer0425,Distributor,Auto,Auto
+426,Customer0426,Clinic,Auto,Auto
+427,Customer0427,Sports Club,Auto,Auto
+428,Customer0428,Rehabilitation Center,Auto,Auto
+429,Customer0429,Online Retailer,Auto,Auto
+430,Customer0430,Gym,Auto,Auto
+431,Customer0431,Medical Center,Auto,Auto
+432,Customer0432,Wholesaler,Auto,Auto
+433,Customer0433,University,Auto,Auto
+434,Customer0434,Home Care,Auto,Auto
+435,Customer0435,Other,Auto,Auto
+436,Customer0436,Pharmacy,Auto,Auto
+437,Customer0437,Physiotherapy,Auto,Auto
+438,Customer0438,Hospital,Auto,Auto
+439,Customer0439,Retailer,Auto,Auto
+440,Customer0440,Distributor,Auto,Auto
+441,Customer0441,Clinic,Auto,Auto
+442,Customer0442,Sports Club,Auto,Auto
+443,Customer0443,Rehabilitation Center,Auto,Auto
+444,Customer0444,Online Retailer,Auto,Auto
+445,Customer0445,Gym,Auto,Auto
+446,Customer0446,Medical Center,Auto,Auto
+447,Customer0447,Wholesaler,Auto,Auto
+448,Customer0448,University,Auto,Auto
+449,Customer0449,Home Care,Auto,Auto
+450,Customer0450,Other,Auto,Auto
+451,Customer0451,Pharmacy,Auto,Auto
+452,Customer0452,Physiotherapy,Auto,Auto
+453,Customer0453,Hospital,Auto,Auto
+454,Customer0454,Retailer,Auto,Auto
+455,Customer0455,Distributor,Auto,Auto
+456,Customer0456,Clinic,Auto,Auto
+457,Customer0457,Sports Club,Auto,Auto
+458,Customer0458,Rehabilitation Center,Auto,Auto
+459,Customer0459,Online Retailer,Auto,Auto
+460,Customer0460,Gym,Auto,Auto
+461,Customer0461,Medical Center,Auto,Auto
+462,Customer0462,Wholesaler,Auto,Auto
+463,Customer0463,University,Auto,Auto
+464,Customer0464,Home Care,Auto,Auto
+465,Customer0465,Other,Auto,Auto
+466,Customer0466,Pharmacy,Auto,Auto
+467,Customer0467,Physiotherapy,Auto,Auto
+468,Customer0468,Hospital,Auto,Auto
+469,Customer0469,Retailer,Auto,Auto
+470,Customer0470,Distributor,Auto,Auto
+471,Customer0471,Clinic,Auto,Auto
+472,Customer0472,Sports Club,Auto,Auto
+473,Customer0473,Rehabilitation Center,Auto,Auto
+474,Customer0474,Online Retailer,Auto,Auto
+475,Customer0475,Gym,Auto,Auto
+476,Customer0476,Medical Center,Auto,Auto
+477,Customer0477,Wholesaler,Auto,Auto
+478,Customer0478,University,Auto,Auto
+479,Customer0479,Home Care,Auto,Auto
+480,Customer0480,Other,Auto,Auto
+481,Customer0481,Pharmacy,Auto,Auto
+482,Customer0482,Physiotherapy,Auto,Auto
+483,Customer0483,Hospital,Auto,Auto
+484,Customer0484,Retailer,Auto,Auto
+485,Customer0485,Distributor,Auto,Auto
+486,Customer0486,Clinic,Auto,Auto
+487,Customer0487,Sports Club,Auto,Auto
+488,Customer0488,Rehabilitation Center,Auto,Auto
+489,Customer0489,Online Retailer,Auto,Auto
+490,Customer0490,Gym,Auto,Auto
+491,Customer0491,Medical Center,Auto,Auto
+492,Customer0492,Wholesaler,Auto,Auto
+493,Customer0493,University,Auto,Auto
+494,Customer0494,Home Care,Auto,Auto
+495,Customer0495,Other,Auto,Auto
+496,Customer0496,Pharmacy,Auto,Auto
+497,Customer0497,Physiotherapy,Auto,Auto
+498,Customer0498,Hospital,Auto,Auto
+499,Customer0499,Retailer,Auto,Auto
+500,Customer0500,Distributor,Auto,Auto
+501,Customer0501,Clinic,Auto,Auto
+502,Customer0502,Sports Club,Auto,Auto
+503,Customer0503,Rehabilitation Center,Auto,Auto
+504,Customer0504,Online Retailer,Auto,Auto
+505,Customer0505,Gym,Auto,Auto
+506,Customer0506,Medical Center,Auto,Auto
+507,Customer0507,Wholesaler,Auto,Auto
+508,Customer0508,University,Auto,Auto
+509,Customer0509,Home Care,Auto,Auto
+510,Customer0510,Other,Auto,Auto
+511,Customer0511,Pharmacy,Auto,Auto
+512,Customer0512,Physiotherapy,Auto,Auto
+513,Customer0513,Hospital,Auto,Auto
+514,Customer0514,Retailer,Auto,Auto
+515,Customer0515,Distributor,Auto,Auto
+516,Customer0516,Clinic,Auto,Auto
+517,Customer0517,Sports Club,Auto,Auto
+518,Customer0518,Rehabilitation Center,Auto,Auto
+519,Customer0519,Online Retailer,Auto,Auto
+520,Customer0520,Gym,Auto,Auto
+521,Customer0521,Medical Center,Auto,Auto
+522,Customer0522,Wholesaler,Auto,Auto
+523,Customer0523,University,Auto,Auto
+524,Customer0524,Home Care,Auto,Auto
+525,Customer0525,Other,Auto,Auto
+526,Customer0526,Pharmacy,Auto,Auto
+527,Customer0527,Physiotherapy,Auto,Auto
+528,Customer0528,Hospital,Auto,Auto
+529,Customer0529,Retailer,Auto,Auto
+530,Customer0530,Distributor,Auto,Auto
+531,Customer0531,Clinic,Auto,Auto
+532,Customer0532,Sports Club,Auto,Auto
+533,Customer0533,Rehabilitation Center,Auto,Auto
+534,Customer0534,Online Retailer,Auto,Auto
+535,Customer0535,Gym,Auto,Auto
+536,Customer0536,Medical Center,Auto,Auto
+537,Customer0537,Wholesaler,Auto,Auto
+538,Customer0538,University,Auto,Auto
+539,Customer0539,Home Care,Auto,Auto
+540,Customer0540,Other,Auto,Auto
+541,Customer0541,Pharmacy,Auto,Auto
+542,Customer0542,Physiotherapy,Auto,Auto
+543,Customer0543,Hospital,Auto,Auto
+544,Customer0544,Retailer,Auto,Auto
+545,Customer0545,Distributor,Auto,Auto
+546,Customer0546,Clinic,Auto,Auto
+547,Customer0547,Sports Club,Auto,Auto
+548,Customer0548,Rehabilitation Center,Auto,Auto
+549,Customer0549,Online Retailer,Auto,Auto
+550,Customer0550,Gym,Auto,Auto
+551,Customer0551,Medical Center,Auto,Auto
+552,Customer0552,Wholesaler,Auto,Auto
+553,Customer0553,University,Auto,Auto
+554,Customer0554,Home Care,Auto,Auto
+555,Customer0555,Other,Auto,Auto
+556,Customer0556,Pharmacy,Auto,Auto
+557,Customer0557,Physiotherapy,Auto,Auto
+558,Customer0558,Hospital,Auto,Auto
+559,Customer0559,Retailer,Auto,Auto
+560,Customer0560,Distributor,Auto,Auto
+561,Customer0561,Clinic,Auto,Auto
+562,Customer0562,Sports Club,Auto,Auto
+563,Customer0563,Rehabilitation Center,Auto,Auto
+564,Customer0564,Online Retailer,Auto,Auto
+565,Customer0565,Gym,Auto,Auto
+566,Customer0566,Medical Center,Auto,Auto
+567,Customer0567,Wholesaler,Auto,Auto
+568,Customer0568,University,Auto,Auto
+569,Customer0569,Home Care,Auto,Auto
+570,Customer0570,Other,Auto,Auto
+571,Customer0571,Pharmacy,Auto,Auto
+572,Customer0572,Physiotherapy,Auto,Auto
+573,Customer0573,Hospital,Auto,Auto
+574,Customer0574,Retailer,Auto,Auto
+575,Customer0575,Distributor,Auto,Auto
+576,Customer0576,Clinic,Auto,Auto
+577,Customer0577,Sports Club,Auto,Auto
+578,Customer0578,Rehabilitation Center,Auto,Auto
+579,Customer0579,Online Retailer,Auto,Auto
+580,Customer0580,Gym,Auto,Auto
+581,Customer0581,Medical Center,Auto,Auto
+582,Customer0582,Wholesaler,Auto,Auto
+583,Customer0583,University,Auto,Auto
+584,Customer0584,Home Care,Auto,Auto
+585,Customer0585,Other,Auto,Auto
+586,Customer0586,Pharmacy,Auto,Auto
+587,Customer0587,Physiotherapy,Auto,Auto
+588,Customer0588,Hospital,Auto,Auto
+589,Customer0589,Retailer,Auto,Auto
+590,Customer0590,Distributor,Auto,Auto
+591,Customer0591,Clinic,Auto,Auto
+592,Customer0592,Sports Club,Auto,Auto
+593,Customer0593,Rehabilitation Center,Auto,Auto
+594,Customer0594,Online Retailer,Auto,Auto
+595,Customer0595,Gym,Auto,Auto
+596,Customer0596,Medical Center,Auto,Auto
+597,Customer0597,Wholesaler,Auto,Auto
+598,Customer0598,University,Auto,Auto
+599,Customer0599,Home Care,Auto,Auto
+600,Customer0600,Other,Auto,Auto
+601,Customer0601,Pharmacy,Auto,Auto
+602,Customer0602,Physiotherapy,Auto,Auto
+603,Customer0603,Hospital,Auto,Auto
+604,Customer0604,Retailer,Auto,Auto
+605,Customer0605,Distributor,Auto,Auto
+606,Customer0606,Clinic,Auto,Auto
+607,Customer0607,Sports Club,Auto,Auto
+608,Customer0608,Rehabilitation Center,Auto,Auto
+609,Customer0609,Online Retailer,Auto,Auto
+610,Customer0610,Gym,Auto,Auto
+611,Customer0611,Medical Center,Auto,Auto
+612,Customer0612,Wholesaler,Auto,Auto
+613,Customer0613,University,Auto,Auto
+614,Customer0614,Home Care,Auto,Auto
+615,Customer0615,Other,Auto,Auto
+616,Customer0616,Pharmacy,Auto,Auto
+617,Customer0617,Physiotherapy,Auto,Auto
+618,Customer0618,Hospital,Auto,Auto
+619,Customer0619,Retailer,Auto,Auto
+620,Customer0620,Distributor,Auto,Auto
+621,Customer0621,Clinic,Auto,Auto
+622,Customer0622,Sports Club,Auto,Auto
+623,Customer0623,Rehabilitation Center,Auto,Auto
+624,Customer0624,Online Retailer,Auto,Auto
+625,Customer0625,Gym,Auto,Auto
+626,Customer0626,Medical Center,Auto,Auto
+627,Customer0627,Wholesaler,Auto,Auto
+628,Customer0628,University,Auto,Auto
+629,Customer0629,Home Care,Auto,Auto
+630,Customer0630,Other,Auto,Auto
+631,Customer0631,Pharmacy,Auto,Auto
+632,Customer0632,Physiotherapy,Auto,Auto
+633,Customer0633,Hospital,Auto,Auto
+634,Customer0634,Retailer,Auto,Auto
+635,Customer0635,Distributor,Auto,Auto
+636,Customer0636,Clinic,Auto,Auto
+637,Customer0637,Sports Club,Auto,Auto
+638,Customer0638,Rehabilitation Center,Auto,Auto
+639,Customer0639,Online Retailer,Auto,Auto
+640,Customer0640,Gym,Auto,Auto
+641,Customer0641,Medical Center,Auto,Auto
+642,Customer0642,Wholesaler,Auto,Auto
+643,Customer0643,University,Auto,Auto
+644,Customer0644,Home Care,Auto,Auto
+645,Customer0645,Other,Auto,Auto
+646,Customer0646,Pharmacy,Auto,Auto
+647,Customer0647,Physiotherapy,Auto,Auto
+648,Customer0648,Hospital,Auto,Auto
+649,Customer0649,Retailer,Auto,Auto
+650,Customer0650,Distributor,Auto,Auto
+651,Customer0651,Clinic,Auto,Auto
+652,Customer0652,Sports Club,Auto,Auto
+653,Customer0653,Rehabilitation Center,Auto,Auto
+654,Customer0654,Online Retailer,Auto,Auto
+655,Customer0655,Gym,Auto,Auto
+656,Customer0656,Medical Center,Auto,Auto
+657,Customer0657,Wholesaler,Auto,Auto
+658,Customer0658,University,Auto,Auto
+659,Customer0659,Home Care,Auto,Auto
+660,Customer0660,Other,Auto,Auto
+661,Customer0661,Pharmacy,Auto,Auto
+662,Customer0662,Physiotherapy,Auto,Auto
+663,Customer0663,Hospital,Auto,Auto
+664,Customer0664,Retailer,Auto,Auto
+665,Customer0665,Distributor,Auto,Auto
+666,Customer0666,Clinic,Auto,Auto
+667,Customer0667,Sports Club,Auto,Auto
+668,Customer0668,Rehabilitation Center,Auto,Auto
+669,Customer0669,Online Retailer,Auto,Auto
+670,Customer0670,Gym,Auto,Auto
+671,Customer0671,Medical Center,Auto,Auto
+672,Customer0672,Wholesaler,Auto,Auto
+673,Customer0673,University,Auto,Auto
+674,Customer0674,Home Care,Auto,Auto
+675,Customer0675,Other,Auto,Auto
+676,Customer0676,Pharmacy,Auto,Auto
+677,Customer0677,Physiotherapy,Auto,Auto
+678,Customer0678,Hospital,Auto,Auto
+679,Customer0679,Retailer,Auto,Auto
+680,Customer0680,Distributor,Auto,Auto
+681,Customer0681,Clinic,Auto,Auto
+682,Customer0682,Sports Club,Auto,Auto
+683,Customer0683,Rehabilitation Center,Auto,Auto
+684,Customer0684,Online Retailer,Auto,Auto
+685,Customer0685,Gym,Auto,Auto
+686,Customer0686,Medical Center,Auto,Auto
+687,Customer0687,Wholesaler,Auto,Auto
+688,Customer0688,University,Auto,Auto
+689,Customer0689,Home Care,Auto,Auto
+690,Customer0690,Other,Auto,Auto
+691,Customer0691,Pharmacy,Auto,Auto
+692,Customer0692,Physiotherapy,Auto,Auto
+693,Customer0693,Hospital,Auto,Auto
+694,Customer0694,Retailer,Auto,Auto
+695,Customer0695,Distributor,Auto,Auto
+696,Customer0696,Clinic,Auto,Auto
+697,Customer0697,Sports Club,Auto,Auto
+698,Customer0698,Rehabilitation Center,Auto,Auto
+699,Customer0699,Online Retailer,Auto,Auto
+700,Customer0700,Gym,Auto,Auto
+701,Customer0701,Medical Center,Auto,Auto
+702,Customer0702,Wholesaler,Auto,Auto
+703,Customer0703,University,Auto,Auto
+704,Customer0704,Home Care,Auto,Auto
+705,Customer0705,Other,Auto,Auto
+706,Customer0706,Pharmacy,Auto,Auto
+707,Customer0707,Physiotherapy,Auto,Auto
+708,Customer0708,Hospital,Auto,Auto
+709,Customer0709,Retailer,Auto,Auto
+710,Customer0710,Distributor,Auto,Auto
+711,Customer0711,Clinic,Auto,Auto
+712,Customer0712,Sports Club,Auto,Auto
+713,Customer0713,Rehabilitation Center,Auto,Auto
+714,Customer0714,Online Retailer,Auto,Auto
+715,Customer0715,Gym,Auto,Auto
+716,Customer0716,Medical Center,Auto,Auto
+717,Customer0717,Wholesaler,Auto,Auto
+718,Customer0718,University,Auto,Auto
+719,Customer0719,Home Care,Auto,Auto
+720,Customer0720,Other,Auto,Auto
+721,Customer0721,Pharmacy,Auto,Auto
+722,Customer0722,Physiotherapy,Auto,Auto
+723,Customer0723,Hospital,Auto,Auto
+724,Customer0724,Retailer,Auto,Auto
+725,Customer0725,Distributor,Auto,Auto
+726,Customer0726,Clinic,Auto,Auto
+727,Customer0727,Sports Club,Auto,Auto
+728,Customer0728,Rehabilitation Center,Auto,Auto
+729,Customer0729,Online Retailer,Auto,Auto
+730,Customer0730,Gym,Auto,Auto
+731,Customer0731,Medical Center,Auto,Auto
+732,Customer0732,Wholesaler,Auto,Auto
+733,Customer0733,University,Auto,Auto
+734,Customer0734,Home Care,Auto,Auto
+735,Customer0735,Other,Auto,Auto
+736,Customer0736,Pharmacy,Auto,Auto
+737,Customer0737,Physiotherapy,Auto,Auto
+738,Customer0738,Hospital,Auto,Auto
+739,Customer0739,Retailer,Auto,Auto
+740,Customer0740,Distributor,Auto,Auto
+741,Customer0741,Clinic,Auto,Auto
+742,Customer0742,Sports Club,Auto,Auto
+743,Customer0743,Rehabilitation Center,Auto,Auto
+744,Customer0744,Online Retailer,Auto,Auto
+745,Customer0745,Gym,Auto,Auto
+746,Customer0746,Medical Center,Auto,Auto
+747,Customer0747,Wholesaler,Auto,Auto
+748,Customer0748,University,Auto,Auto
+749,Customer0749,Home Care,Auto,Auto
+750,Customer0750,Other,Auto,Auto
+751,Customer0751,Pharmacy,Auto,Auto
+752,Customer0752,Physiotherapy,Auto,Auto
+753,Customer0753,Hospital,Auto,Auto
+754,Customer0754,Retailer,Auto,Auto
+755,Customer0755,Distributor,Auto,Auto
+756,Customer0756,Clinic,Auto,Auto
+757,Customer0757,Sports Club,Auto,Auto
+758,Customer0758,Rehabilitation Center,Auto,Auto
+759,Customer0759,Online Retailer,Auto,Auto
+760,Customer0760,Gym,Auto,Auto
+761,Customer0761,Medical Center,Auto,Auto
+762,Customer0762,Wholesaler,Auto,Auto
+763,Customer0763,University,Auto,Auto
+764,Customer0764,Home Care,Auto,Auto
+765,Customer0765,Other,Auto,Auto
+766,Customer0766,Pharmacy,Auto,Auto
+767,Customer0767,Physiotherapy,Auto,Auto
+768,Customer0768,Hospital,Auto,Auto
+769,Customer0769,Retailer,Auto,Auto
+770,Customer0770,Distributor,Auto,Auto
+771,Customer0771,Clinic,Auto,Auto
+772,Customer0772,Sports Club,Auto,Auto
+773,Customer0773,Rehabilitation Center,Auto,Auto
+774,Customer0774,Online Retailer,Auto,Auto
+775,Customer0775,Gym,Auto,Auto
+776,Customer0776,Medical Center,Auto,Auto
+777,Customer0777,Wholesaler,Auto,Auto
+778,Customer0778,University,Auto,Auto
+779,Customer0779,Home Care,Auto,Auto
+780,Customer0780,Other,Auto,Auto
+781,Customer0781,Pharmacy,Auto,Auto
+782,Customer0782,Physiotherapy,Auto,Auto
+783,Customer0783,Hospital,Auto,Auto
+784,Customer0784,Retailer,Auto,Auto
+785,Customer0785,Distributor,Auto,Auto
+786,Customer0786,Clinic,Auto,Auto
+787,Customer0787,Sports Club,Auto,Auto
+788,Customer0788,Rehabilitation Center,Auto,Auto
+789,Customer0789,Online Retailer,Auto,Auto
+790,Customer0790,Gym,Auto,Auto
+791,Customer0791,Medical Center,Auto,Auto
+792,Customer0792,Wholesaler,Auto,Auto
+793,Customer0793,University,Auto,Auto
+794,Customer0794,Home Care,Auto,Auto
+795,Customer0795,Other,Auto,Auto
+796,Customer0796,Pharmacy,Auto,Auto
+797,Customer0797,Physiotherapy,Auto,Auto
+798,Customer0798,Hospital,Auto,Auto
+799,Customer0799,Retailer,Auto,Auto
+800,Customer0800,Distributor,Auto,Auto
+801,Customer0801,Clinic,Auto,Auto
+802,Customer0802,Sports Club,Auto,Auto
+803,Customer0803,Rehabilitation Center,Auto,Auto
+804,Customer0804,Online Retailer,Auto,Auto
+805,Customer0805,Gym,Auto,Auto
+806,Customer0806,Medical Center,Auto,Auto
+807,Customer0807,Wholesaler,Auto,Auto
+808,Customer0808,University,Auto,Auto
+809,Customer0809,Home Care,Auto,Auto
+810,Customer0810,Other,Auto,Auto
+811,Customer0811,Pharmacy,Auto,Auto
+812,Customer0812,Physiotherapy,Auto,Auto
+813,Customer0813,Hospital,Auto,Auto
+814,Customer0814,Retailer,Auto,Auto
+815,Customer0815,Distributor,Auto,Auto
+816,Customer0816,Clinic,Auto,Auto
+817,Customer0817,Sports Club,Auto,Auto
+818,Customer0818,Rehabilitation Center,Auto,Auto
+819,Customer0819,Online Retailer,Auto,Auto
+820,Customer0820,Gym,Auto,Auto
+821,Customer0821,Medical Center,Auto,Auto
+822,Customer0822,Wholesaler,Auto,Auto
+823,Customer0823,University,Auto,Auto
+824,Customer0824,Home Care,Auto,Auto
+825,Customer0825,Other,Auto,Auto
+826,Customer0826,Pharmacy,Auto,Auto
+827,Customer0827,Physiotherapy,Auto,Auto
+828,Customer0828,Hospital,Auto,Auto
+829,Customer0829,Retailer,Auto,Auto
+830,Customer0830,Distributor,Auto,Auto
+831,Customer0831,Clinic,Auto,Auto
+832,Customer0832,Sports Club,Auto,Auto
+833,Customer0833,Rehabilitation Center,Auto,Auto
+834,Customer0834,Online Retailer,Auto,Auto
+835,Customer0835,Gym,Auto,Auto
+836,Customer0836,Medical Center,Auto,Auto
+837,Customer0837,Wholesaler,Auto,Auto
+838,Customer0838,University,Auto,Auto
+839,Customer0839,Home Care,Auto,Auto
+840,Customer0840,Other,Auto,Auto
+841,Customer0841,Pharmacy,Auto,Auto
+842,Customer0842,Physiotherapy,Auto,Auto
+843,Customer0843,Hospital,Auto,Auto
+844,Customer0844,Retailer,Auto,Auto
+845,Customer0845,Distributor,Auto,Auto
+846,Customer0846,Clinic,Auto,Auto
+847,Customer0847,Sports Club,Auto,Auto
+848,Customer0848,Rehabilitation Center,Auto,Auto
+849,Customer0849,Online Retailer,Auto,Auto
+850,Customer0850,Gym,Auto,Auto
+851,Customer0851,Medical Center,Auto,Auto
+852,Customer0852,Wholesaler,Auto,Auto
+853,Customer0853,University,Auto,Auto
+854,Customer0854,Home Care,Auto,Auto
+855,Customer0855,Other,Auto,Auto
+856,Customer0856,Pharmacy,Auto,Auto
+857,Customer0857,Physiotherapy,Auto,Auto
+858,Customer0858,Hospital,Auto,Auto
+859,Customer0859,Retailer,Auto,Auto
+860,Customer0860,Distributor,Auto,Auto
+861,Customer0861,Clinic,Auto,Auto
+862,Customer0862,Sports Club,Auto,Auto
+863,Customer0863,Rehabilitation Center,Auto,Auto
+864,Customer0864,Online Retailer,Auto,Auto
+865,Customer0865,Gym,Auto,Auto
+866,Customer0866,Medical Center,Auto,Auto
+867,Customer0867,Wholesaler,Auto,Auto
+868,Customer0868,University,Auto,Auto
+869,Customer0869,Home Care,Auto,Auto
+870,Customer0870,Other,Auto,Auto
+871,Customer0871,Pharmacy,Auto,Auto
+872,Customer0872,Physiotherapy,Auto,Auto
+873,Customer0873,Hospital,Auto,Auto
+874,Customer0874,Retailer,Auto,Auto
+875,Customer0875,Distributor,Auto,Auto
+876,Customer0876,Clinic,Auto,Auto
+877,Customer0877,Sports Club,Auto,Auto
+878,Customer0878,Rehabilitation Center,Auto,Auto
+879,Customer0879,Online Retailer,Auto,Auto
+880,Customer0880,Gym,Auto,Auto
+881,Customer0881,Medical Center,Auto,Auto
+882,Customer0882,Wholesaler,Auto,Auto
+883,Customer0883,University,Auto,Auto
+884,Customer0884,Home Care,Auto,Auto
+885,Customer0885,Other,Auto,Auto
+886,Customer0886,Pharmacy,Auto,Auto
+887,Customer0887,Physiotherapy,Auto,Auto
+888,Customer0888,Hospital,Auto,Auto
+889,Customer0889,Retailer,Auto,Auto
+890,Customer0890,Distributor,Auto,Auto
+891,Customer0891,Clinic,Auto,Auto
+892,Customer0892,Sports Club,Auto,Auto
+893,Customer0893,Rehabilitation Center,Auto,Auto
+894,Customer0894,Online Retailer,Auto,Auto
+895,Customer0895,Gym,Auto,Auto
+896,Customer0896,Medical Center,Auto,Auto
+897,Customer0897,Wholesaler,Auto,Auto
+898,Customer0898,University,Auto,Auto
+899,Customer0899,Home Care,Auto,Auto
+900,Customer0900,Other,Auto,Auto
+901,Customer0901,Pharmacy,Auto,Auto
+902,Customer0902,Physiotherapy,Auto,Auto
+903,Customer0903,Hospital,Auto,Auto
+904,Customer0904,Retailer,Auto,Auto
+905,Customer0905,Distributor,Auto,Auto
+906,Customer0906,Clinic,Auto,Auto
+907,Customer0907,Sports Club,Auto,Auto
+908,Customer0908,Rehabilitation Center,Auto,Auto
+909,Customer0909,Online Retailer,Auto,Auto
+910,Customer0910,Gym,Auto,Auto
+911,Customer0911,Medical Center,Auto,Auto
+912,Customer0912,Wholesaler,Auto,Auto
+913,Customer0913,University,Auto,Auto
+914,Customer0914,Home Care,Auto,Auto
+915,Customer0915,Other,Auto,Auto
+916,Customer0916,Pharmacy,Auto,Auto
+917,Customer0917,Physiotherapy,Auto,Auto
+918,Customer0918,Hospital,Auto,Auto
+919,Customer0919,Retailer,Auto,Auto
+920,Customer0920,Distributor,Auto,Auto
+921,Customer0921,Clinic,Auto,Auto
+922,Customer0922,Sports Club,Auto,Auto
+923,Customer0923,Rehabilitation Center,Auto,Auto
+924,Customer0924,Online Retailer,Auto,Auto
+925,Customer0925,Gym,Auto,Auto
+926,Customer0926,Medical Center,Auto,Auto
+927,Customer0927,Wholesaler,Auto,Auto
+928,Customer0928,University,Auto,Auto
+929,Customer0929,Home Care,Auto,Auto
+930,Customer0930,Other,Auto,Auto
+931,Customer0931,Pharmacy,Auto,Auto
+932,Customer0932,Physiotherapy,Auto,Auto
+933,Customer0933,Hospital,Auto,Auto
+934,Customer0934,Retailer,Auto,Auto
+935,Customer0935,Distributor,Auto,Auto
+936,Customer0936,Clinic,Auto,Auto
+937,Customer0937,Sports Club,Auto,Auto
+938,Customer0938,Rehabilitation Center,Auto,Auto
+939,Customer0939,Online Retailer,Auto,Auto
+940,Customer0940,Gym,Auto,Auto
+941,Customer0941,Medical Center,Auto,Auto
+942,Customer0942,Wholesaler,Auto,Auto
+943,Customer0943,University,Auto,Auto
+944,Customer0944,Home Care,Auto,Auto
+945,Customer0945,Other,Auto,Auto
+946,Customer0946,Pharmacy,Auto,Auto
+947,Customer0947,Physiotherapy,Auto,Auto
+948,Customer0948,Hospital,Auto,Auto
+949,Customer0949,Retailer,Auto,Auto
+950,Customer0950,Distributor,Auto,Auto
+951,Customer0951,Clinic,Auto,Auto
+952,Customer0952,Sports Club,Auto,Auto
+953,Customer0953,Rehabilitation Center,Auto,Auto
+954,Customer0954,Online Retailer,Auto,Auto
+955,Customer0955,Gym,Auto,Auto
+956,Customer0956,Medical Center,Auto,Auto
+957,Customer0957,Wholesaler,Auto,Auto
+958,Customer0958,University,Auto,Auto
+959,Customer0959,Home Care,Auto,Auto
+960,Customer0960,Other,Auto,Auto
+961,Customer0961,Pharmacy,Auto,Auto
+962,Customer0962,Physiotherapy,Auto,Auto
+963,Customer0963,Hospital,Auto,Auto
+964,Customer0964,Retailer,Auto,Auto
+965,Customer0965,Distributor,Auto,Auto
+966,Customer0966,Clinic,Auto,Auto
+967,Customer0967,Sports Club,Auto,Auto
+968,Customer0968,Rehabilitation Center,Auto,Auto
+969,Customer0969,Online Retailer,Auto,Auto
+970,Customer0970,Gym,Auto,Auto
+971,Customer0971,Medical Center,Auto,Auto
+972,Customer0972,Wholesaler,Auto,Auto
+973,Customer0973,University,Auto,Auto
+974,Customer0974,Home Care,Auto,Auto
+975,Customer0975,Other,Auto,Auto
+976,Customer0976,Pharmacy,Auto,Auto
+977,Customer0977,Physiotherapy,Auto,Auto
+978,Customer0978,Hospital,Auto,Auto
+979,Customer0979,Retailer,Auto,Auto
+980,Customer0980,Distributor,Auto,Auto
+981,Customer0981,Clinic,Auto,Auto
+982,Customer0982,Sports Club,Auto,Auto
+983,Customer0983,Rehabilitation Center,Auto,Auto
+984,Customer0984,Online Retailer,Auto,Auto
+985,Customer0985,Gym,Auto,Auto
+986,Customer0986,Medical Center,Auto,Auto
+987,Customer0987,Wholesaler,Auto,Auto
+988,Customer0988,University,Auto,Auto
+989,Customer0989,Home Care,Auto,Auto
+990,Customer0990,Other,Auto,Auto
+991,Customer0991,Pharmacy,Auto,Auto
+992,Customer0992,Physiotherapy,Auto,Auto
+993,Customer0993,Hospital,Auto,Auto
+994,Customer0994,Retailer,Auto,Auto
+995,Customer0995,Distributor,Auto,Auto
+996,Customer0996,Clinic,Auto,Auto
+997,Customer0997,Sports Club,Auto,Auto
+998,Customer0998,Rehabilitation Center,Auto,Auto
+999,Customer0999,Online Retailer,Auto,Auto
+1000,Customer1000,Gym,Auto,Auto
+1001,Customer1001,Medical Center,Auto,Auto
+1002,Customer1002,Wholesaler,Auto,Auto
+1003,Customer1003,University,Auto,Auto
+1004,Customer1004,Home Care,Auto,Auto
+1005,Customer1005,Other,Auto,Auto
+1006,Customer1006,Pharmacy,Auto,Auto
+1007,Customer1007,Physiotherapy,Auto,Auto
+1008,Customer1008,Hospital,Auto,Auto
+1009,Customer1009,Retailer,Auto,Auto
+1010,Customer1010,Distributor,Auto,Auto
+1011,Customer1011,Clinic,Auto,Auto
+1012,Customer1012,Sports Club,Auto,Auto
+1013,Customer1013,Rehabilitation Center,Auto,Auto
+1014,Customer1014,Online Retailer,Auto,Auto
+1015,Customer1015,Gym,Auto,Auto
+1016,Customer1016,Medical Center,Auto,Auto
+1017,Customer1017,Wholesaler,Auto,Auto
+1018,Customer1018,University,Auto,Auto
+1019,Customer1019,Home Care,Auto,Auto
+1020,Customer1020,Other,Auto,Auto
+1021,Customer1021,Pharmacy,Auto,Auto
+1022,Customer1022,Physiotherapy,Auto,Auto
+1023,Customer1023,Hospital,Auto,Auto
+1024,Customer1024,Retailer,Auto,Auto
+1025,Customer1025,Distributor,Auto,Auto
+1026,Customer1026,Clinic,Auto,Auto
+1027,Customer1027,Sports Club,Auto,Auto
+1028,Customer1028,Rehabilitation Center,Auto,Auto
+1029,Customer1029,Online Retailer,Auto,Auto
+1030,Customer1030,Gym,Auto,Auto
+1031,Customer1031,Medical Center,Auto,Auto
+1032,Customer1032,Wholesaler,Auto,Auto
+1033,Customer1033,University,Auto,Auto
+1034,Customer1034,Home Care,Auto,Auto
+1035,Customer1035,Other,Auto,Auto
+1036,Customer1036,Pharmacy,Auto,Auto
+1037,Customer1037,Physiotherapy,Auto,Auto
+1038,Customer1038,Hospital,Auto,Auto
+1039,Customer1039,Retailer,Auto,Auto
+1040,Customer1040,Distributor,Auto,Auto
+1041,Customer1041,Clinic,Auto,Auto
+1042,Customer1042,Sports Club,Auto,Auto
+1043,Customer1043,Rehabilitation Center,Auto,Auto
+1044,Customer1044,Online Retailer,Auto,Auto
+1045,Customer1045,Gym,Auto,Auto
+1046,Customer1046,Medical Center,Auto,Auto
+1047,Customer1047,Wholesaler,Auto,Auto
+1048,Customer1048,University,Auto,Auto
+1049,Customer1049,Home Care,Auto,Auto
+1050,Customer1050,Other,Auto,Auto
+1051,Customer1051,Pharmacy,Auto,Auto
+1052,Customer1052,Physiotherapy,Auto,Auto
+1053,Customer1053,Hospital,Auto,Auto
+1054,Customer1054,Retailer,Auto,Auto
+1055,Customer1055,Distributor,Auto,Auto
+1056,Customer1056,Clinic,Auto,Auto
+1057,Customer1057,Sports Club,Auto,Auto
+1058,Customer1058,Rehabilitation Center,Auto,Auto
+1059,Customer1059,Online Retailer,Auto,Auto
+1060,Customer1060,Gym,Auto,Auto
+1061,Customer1061,Medical Center,Auto,Auto
+1062,Customer1062,Wholesaler,Auto,Auto
+1063,Customer1063,University,Auto,Auto
+1064,Customer1064,Home Care,Auto,Auto
+1065,Customer1065,Other,Auto,Auto
+1066,Customer1066,Pharmacy,Auto,Auto
+1067,Customer1067,Physiotherapy,Auto,Auto
+1068,Customer1068,Hospital,Auto,Auto
+1069,Customer1069,Retailer,Auto,Auto
+1070,Customer1070,Distributor,Auto,Auto
+1071,Customer1071,Clinic,Auto,Auto
+1072,Customer1072,Sports Club,Auto,Auto
+1073,Customer1073,Rehabilitation Center,Auto,Auto
+1074,Customer1074,Online Retailer,Auto,Auto
+1075,Customer1075,Gym,Auto,Auto
+1076,Customer1076,Medical Center,Auto,Auto
+1077,Customer1077,Wholesaler,Auto,Auto
+1078,Customer1078,University,Auto,Auto
+1079,Customer1079,Home Care,Auto,Auto
+1080,Customer1080,Other,Auto,Auto
+1081,Customer1081,Pharmacy,Auto,Auto
+1082,Customer1082,Physiotherapy,Auto,Auto
+1083,Customer1083,Hospital,Auto,Auto
+1084,Customer1084,Retailer,Auto,Auto
+1085,Customer1085,Distributor,Auto,Auto
+1086,Customer1086,Clinic,Auto,Auto
+1087,Customer1087,Sports Club,Auto,Auto
+1088,Customer1088,Rehabilitation Center,Auto,Auto
+1089,Customer1089,Online Retailer,Auto,Auto
+1090,Customer1090,Gym,Auto,Auto
+1091,Customer1091,Medical Center,Auto,Auto
+1092,Customer1092,Wholesaler,Auto,Auto
+1093,Customer1093,University,Auto,Auto
+1094,Customer1094,Home Care,Auto,Auto
+1095,Customer1095,Other,Auto,Auto
+1096,Customer1096,Pharmacy,Auto,Auto
+1097,Customer1097,Physiotherapy,Auto,Auto
+1098,Customer1098,Hospital,Auto,Auto
+1099,Customer1099,Retailer,Auto,Auto
+1100,Customer1100,Distributor,Auto,Auto
+1101,Customer1101,Clinic,Auto,Auto
+1102,Customer1102,Sports Club,Auto,Auto
+1103,Customer1103,Rehabilitation Center,Auto,Auto
+1104,Customer1104,Online Retailer,Auto,Auto
+1105,Customer1105,Gym,Auto,Auto
+1106,Customer1106,Medical Center,Auto,Auto
+1107,Customer1107,Wholesaler,Auto,Auto
+1108,Customer1108,University,Auto,Auto
+1109,Customer1109,Home Care,Auto,Auto
+1110,Customer1110,Other,Auto,Auto
+1111,Customer1111,Pharmacy,Auto,Auto
+1112,Customer1112,Physiotherapy,Auto,Auto
+1113,Customer1113,Hospital,Auto,Auto
+1114,Customer1114,Retailer,Auto,Auto
+1115,Customer1115,Distributor,Auto,Auto
+1116,Customer1116,Clinic,Auto,Auto
+1117,Customer1117,Sports Club,Auto,Auto
+1118,Customer1118,Rehabilitation Center,Auto,Auto
+1119,Customer1119,Online Retailer,Auto,Auto
+1120,Customer1120,Gym,Auto,Auto
+1121,Customer1121,Medical Center,Auto,Auto
+1122,Customer1122,Wholesaler,Auto,Auto
+1123,Customer1123,University,Auto,Auto
+1124,Customer1124,Home Care,Auto,Auto
+1125,Customer1125,Other,Auto,Auto
+1126,Customer1126,Pharmacy,Auto,Auto
+1127,Customer1127,Physiotherapy,Auto,Auto
+1128,Customer1128,Hospital,Auto,Auto
+1129,Customer1129,Retailer,Auto,Auto
+1130,Customer1130,Distributor,Auto,Auto
+1131,Customer1131,Clinic,Auto,Auto
+1132,Customer1132,Sports Club,Auto,Auto
+1133,Customer1133,Rehabilitation Center,Auto,Auto
+1134,Customer1134,Online Retailer,Auto,Auto
+1135,Customer1135,Gym,Auto,Auto
+1136,Customer1136,Medical Center,Auto,Auto
+1137,Customer1137,Wholesaler,Auto,Auto
+1138,Customer1138,University,Auto,Auto
+1139,Customer1139,Home Care,Auto,Auto
+1140,Customer1140,Other,Auto,Auto
+1141,Customer1141,Pharmacy,Auto,Auto
+1142,Customer1142,Physiotherapy,Auto,Auto
+1143,Customer1143,Hospital,Auto,Auto
+1144,Customer1144,Retailer,Auto,Auto
+1145,Customer1145,Distributor,Auto,Auto
+1146,Customer1146,Clinic,Auto,Auto
+1147,Customer1147,Sports Club,Auto,Auto
+1148,Customer1148,Rehabilitation Center,Auto,Auto
+1149,Customer1149,Online Retailer,Auto,Auto
+1150,Customer1150,Gym,Auto,Auto
+1151,Customer1151,Medical Center,Auto,Auto
+1152,Customer1152,Wholesaler,Auto,Auto
+1153,Customer1153,University,Auto,Auto
+1154,Customer1154,Home Care,Auto,Auto
+1155,Customer1155,Other,Auto,Auto
+1156,Customer1156,Pharmacy,Auto,Auto
+1157,Customer1157,Physiotherapy,Auto,Auto
+1158,Customer1158,Hospital,Auto,Auto
+1159,Customer1159,Retailer,Auto,Auto
+1160,Customer1160,Distributor,Auto,Auto
+1161,Customer1161,Clinic,Auto,Auto
+1162,Customer1162,Sports Club,Auto,Auto
+1163,Customer1163,Rehabilitation Center,Auto,Auto
+1164,Customer1164,Online Retailer,Auto,Auto
+1165,Customer1165,Gym,Auto,Auto
+1166,Customer1166,Medical Center,Auto,Auto
+1167,Customer1167,Wholesaler,Auto,Auto
+1168,Customer1168,University,Auto,Auto
+1169,Customer1169,Home Care,Auto,Auto
+1170,Customer1170,Other,Auto,Auto
+1171,Customer1171,Pharmacy,Auto,Auto
+1172,Customer1172,Physiotherapy,Auto,Auto
+1173,Customer1173,Hospital,Auto,Auto
+1174,Customer1174,Retailer,Auto,Auto
+1175,Customer1175,Distributor,Auto,Auto
+1176,Customer1176,Clinic,Auto,Auto
+1177,Customer1177,Sports Club,Auto,Auto
+1178,Customer1178,Rehabilitation Center,Auto,Auto
+1179,Customer1179,Online Retailer,Auto,Auto
+1180,Customer1180,Gym,Auto,Auto
+1181,Customer1181,Medical Center,Auto,Auto
+1182,Customer1182,Wholesaler,Auto,Auto
+1183,Customer1183,University,Auto,Auto
+1184,Customer1184,Home Care,Auto,Auto
+1185,Customer1185,Other,Auto,Auto
+1186,Customer1186,Pharmacy,Auto,Auto
+1187,Customer1187,Physiotherapy,Auto,Auto
+1188,Customer1188,Hospital,Auto,Auto
+1189,Customer1189,Retailer,Auto,Auto
+1190,Customer1190,Distributor,Auto,Auto
+1191,Customer1191,Clinic,Auto,Auto
+1192,Customer1192,Sports Club,Auto,Auto
+1193,Customer1193,Rehabilitation Center,Auto,Auto
+1194,Customer1194,Online Retailer,Auto,Auto
+1195,Customer1195,Gym,Auto,Auto
+1196,Customer1196,Medical Center,Auto,Auto
+1197,Customer1197,Wholesaler,Auto,Auto
+1198,Customer1198,University,Auto,Auto
+1199,Customer1199,Home Care,Auto,Auto
+1200,Customer1200,Other,Auto,Auto
+1201,Customer1201,Pharmacy,Auto,Auto
+1202,Customer1202,Physiotherapy,Auto,Auto
+1203,Customer1203,Hospital,Auto,Auto
+1204,Customer1204,Retailer,Auto,Auto
+1205,Customer1205,Distributor,Auto,Auto
+1206,Customer1206,Clinic,Auto,Auto
+1207,Customer1207,Sports Club,Auto,Auto
+1208,Customer1208,Rehabilitation Center,Auto,Auto
+1209,Customer1209,Online Retailer,Auto,Auto
+1210,Customer1210,Gym,Auto,Auto
+1211,Customer1211,Medical Center,Auto,Auto
+1212,Customer1212,Wholesaler,Auto,Auto
+1213,Customer1213,University,Auto,Auto
+1214,Customer1214,Home Care,Auto,Auto
+1215,Customer1215,Other,Auto,Auto
+1216,Customer1216,Pharmacy,Auto,Auto
+1217,Customer1217,Physiotherapy,Auto,Auto
+1218,Customer1218,Hospital,Auto,Auto
+1219,Customer1219,Retailer,Auto,Auto
+1220,Customer1220,Distributor,Auto,Auto
+1221,Customer1221,Clinic,Auto,Auto
+1222,Customer1222,Sports Club,Auto,Auto
+1223,Customer1223,Rehabilitation Center,Auto,Auto
+1224,Customer1224,Online Retailer,Auto,Auto
+1225,Customer1225,Gym,Auto,Auto
+1226,Customer1226,Medical Center,Auto,Auto
+1227,Customer1227,Wholesaler,Auto,Auto
+1228,Customer1228,University,Auto,Auto
+1229,Customer1229,Home Care,Auto,Auto
+1230,Customer1230,Other,Auto,Auto
+1231,Customer1231,Pharmacy,Auto,Auto
+1232,Customer1232,Physiotherapy,Auto,Auto
+1233,Customer1233,Hospital,Auto,Auto
+1234,Customer1234,Retailer,Auto,Auto
+1235,Customer1235,Distributor,Auto,Auto
+1236,Customer1236,Clinic,Auto,Auto
+1237,Customer1237,Sports Club,Auto,Auto
+1238,Customer1238,Rehabilitation Center,Auto,Auto
+1239,Customer1239,Online Retailer,Auto,Auto
+1240,Customer1240,Gym,Auto,Auto
+1241,Customer1241,Medical Center,Auto,Auto
+1242,Customer1242,Wholesaler,Auto,Auto
+1243,Customer1243,University,Auto,Auto
+1244,Customer1244,Home Care,Auto,Auto
+1245,Customer1245,Other,Auto,Auto
+1246,Customer1246,Pharmacy,Auto,Auto
+1247,Customer1247,Physiotherapy,Auto,Auto
+1248,Customer1248,Hospital,Auto,Auto
+1249,Customer1249,Retailer,Auto,Auto
+1250,Customer1250,Distributor,Auto,Auto
+1251,Customer1251,Clinic,Auto,Auto
+1252,Customer1252,Sports Club,Auto,Auto
+1253,Customer1253,Rehabilitation Center,Auto,Auto
+1254,Customer1254,Online Retailer,Auto,Auto
+1255,Customer1255,Gym,Auto,Auto
+1256,Customer1256,Medical Center,Auto,Auto
+1257,Customer1257,Wholesaler,Auto,Auto
+1258,Customer1258,University,Auto,Auto
+1259,Customer1259,Home Care,Auto,Auto
+1260,Customer1260,Other,Auto,Auto
+1261,Customer1261,Pharmacy,Auto,Auto
+1262,Customer1262,Physiotherapy,Auto,Auto
+1263,Customer1263,Hospital,Auto,Auto
+1264,Customer1264,Retailer,Auto,Auto
+1265,Customer1265,Distributor,Auto,Auto
+1266,Customer1266,Clinic,Auto,Auto
+1267,Customer1267,Sports Club,Auto,Auto
+1268,Customer1268,Rehabilitation Center,Auto,Auto
+1269,Customer1269,Online Retailer,Auto,Auto
+1270,Customer1270,Gym,Auto,Auto
+1271,Customer1271,Medical Center,Auto,Auto
+1272,Customer1272,Wholesaler,Auto,Auto
+1273,Customer1273,University,Auto,Auto
+1274,Customer1274,Home Care,Auto,Auto
+1275,Customer1275,Other,Auto,Auto
+1276,Customer1276,Pharmacy,Auto,Auto
+1277,Customer1277,Physiotherapy,Auto,Auto
+1278,Customer1278,Hospital,Auto,Auto
+1279,Customer1279,Retailer,Auto,Auto
+1280,Customer1280,Distributor,Auto,Auto
+1281,Customer1281,Clinic,Auto,Auto
+1282,Customer1282,Sports Club,Auto,Auto
+1283,Customer1283,Rehabilitation Center,Auto,Auto
+1284,Customer1284,Online Retailer,Auto,Auto
+1285,Customer1285,Gym,Auto,Auto
+1286,Customer1286,Medical Center,Auto,Auto
+1287,Customer1287,Wholesaler,Auto,Auto
+1288,Customer1288,University,Auto,Auto
+1289,Customer1289,Home Care,Auto,Auto
+1290,Customer1290,Other,Auto,Auto
+1291,Customer1291,Pharmacy,Auto,Auto
+1292,Customer1292,Physiotherapy,Auto,Auto
+1293,Customer1293,Hospital,Auto,Auto
+1294,Customer1294,Retailer,Auto,Auto
+1295,Customer1295,Distributor,Auto,Auto
+1296,Customer1296,Clinic,Auto,Auto
+1297,Customer1297,Sports Club,Auto,Auto
+1298,Customer1298,Rehabilitation Center,Auto,Auto
+1299,Customer1299,Online Retailer,Auto,Auto
+1300,Customer1300,Gym,Auto,Auto
+1301,Customer1301,Medical Center,Auto,Auto
+1302,Customer1302,Wholesaler,Auto,Auto
+1303,Customer1303,University,Auto,Auto
+1304,Customer1304,Home Care,Auto,Auto
+1305,Customer1305,Other,Auto,Auto
+1306,Customer1306,Pharmacy,Auto,Auto
+1307,Customer1307,Physiotherapy,Auto,Auto
+1308,Customer1308,Hospital,Auto,Auto
+1309,Customer1309,Retailer,Auto,Auto
+1310,Customer1310,Distributor,Auto,Auto
+1311,Customer1311,Clinic,Auto,Auto
+1312,Customer1312,Sports Club,Auto,Auto
+1313,Customer1313,Rehabilitation Center,Auto,Auto
+1314,Customer1314,Online Retailer,Auto,Auto
+1315,Customer1315,Gym,Auto,Auto
+1316,Customer1316,Medical Center,Auto,Auto
+1317,Customer1317,Wholesaler,Auto,Auto
+1318,Customer1318,University,Auto,Auto
+1319,Customer1319,Home Care,Auto,Auto
+1320,Customer1320,Other,Auto,Auto
+1321,Customer1321,Pharmacy,Auto,Auto
+1322,Customer1322,Physiotherapy,Auto,Auto
+1323,Customer1323,Hospital,Auto,Auto
+1324,Customer1324,Retailer,Auto,Auto
+1325,Customer1325,Distributor,Auto,Auto
+1326,Customer1326,Clinic,Auto,Auto
+1327,Customer1327,Sports Club,Auto,Auto
+1328,Customer1328,Rehabilitation Center,Auto,Auto
+1329,Customer1329,Online Retailer,Auto,Auto
+1330,Customer1330,Gym,Auto,Auto
+1331,Customer1331,Medical Center,Auto,Auto
+1332,Customer1332,Wholesaler,Auto,Auto
+1333,Customer1333,University,Auto,Auto
+1334,Customer1334,Home Care,Auto,Auto
+1335,Customer1335,Other,Auto,Auto
+1336,Customer1336,Pharmacy,Auto,Auto
+1337,Customer1337,Physiotherapy,Auto,Auto
+1338,Customer1338,Hospital,Auto,Auto
+1339,Customer1339,Retailer,Auto,Auto
+1340,Customer1340,Distributor,Auto,Auto
+1341,Customer1341,Clinic,Auto,Auto
+1342,Customer1342,Sports Club,Auto,Auto
+1343,Customer1343,Rehabilitation Center,Auto,Auto
+1344,Customer1344,Online Retailer,Auto,Auto
+1345,Customer1345,Gym,Auto,Auto
+1346,Customer1346,Medical Center,Auto,Auto
+1347,Customer1347,Wholesaler,Auto,Auto
+1348,Customer1348,University,Auto,Auto
+1349,Customer1349,Home Care,Auto,Auto
+1350,Customer1350,Other,Auto,Auto
+1351,Customer1351,Pharmacy,Auto,Auto
+1352,Customer1352,Physiotherapy,Auto,Auto
+1353,Customer1353,Hospital,Auto,Auto
+1354,Customer1354,Retailer,Auto,Auto
+1355,Customer1355,Distributor,Auto,Auto
+1356,Customer1356,Clinic,Auto,Auto
+1357,Customer1357,Sports Club,Auto,Auto
+1358,Customer1358,Rehabilitation Center,Auto,Auto
+1359,Customer1359,Online Retailer,Auto,Auto
+1360,Customer1360,Gym,Auto,Auto
+1361,Customer1361,Medical Center,Auto,Auto
+1362,Customer1362,Wholesaler,Auto,Auto
+1363,Customer1363,University,Auto,Auto
+1364,Customer1364,Home Care,Auto,Auto
+1365,Customer1365,Other,Auto,Auto
+1366,Customer1366,Pharmacy,Auto,Auto
+1367,Customer1367,Physiotherapy,Auto,Auto
+1368,Customer1368,Hospital,Auto,Auto
+1369,Customer1369,Retailer,Auto,Auto
+1370,Customer1370,Distributor,Auto,Auto
+1371,Customer1371,Clinic,Auto,Auto
+1372,Customer1372,Sports Club,Auto,Auto
+1373,Customer1373,Rehabilitation Center,Auto,Auto
+1374,Customer1374,Online Retailer,Auto,Auto
+1375,Customer1375,Gym,Auto,Auto
+1376,Customer1376,Medical Center,Auto,Auto
+1377,Customer1377,Wholesaler,Auto,Auto
+1378,Customer1378,University,Auto,Auto
+1379,Customer1379,Home Care,Auto,Auto
+1380,Customer1380,Other,Auto,Auto
+1381,Customer1381,Pharmacy,Auto,Auto
+1382,Customer1382,Physiotherapy,Auto,Auto
+1383,Customer1383,Hospital,Auto,Auto
+1384,Customer1384,Retailer,Auto,Auto
+1385,Customer1385,Distributor,Auto,Auto
+1386,Customer1386,Clinic,Auto,Auto
+1387,Customer1387,Sports Club,Auto,Auto
+1388,Customer1388,Rehabilitation Center,Auto,Auto
+1389,Customer1389,Online Retailer,Auto,Auto
+1390,Customer1390,Gym,Auto,Auto
+1391,Customer1391,Medical Center,Auto,Auto
+1392,Customer1392,Wholesaler,Auto,Auto
+1393,Customer1393,University,Auto,Auto
+1394,Customer1394,Home Care,Auto,Auto
+1395,Customer1395,Other,Auto,Auto
+1396,Customer1396,Pharmacy,Auto,Auto
+1397,Customer1397,Physiotherapy,Auto,Auto
+1398,Customer1398,Hospital,Auto,Auto
+1399,Customer1399,Retailer,Auto,Auto
+1400,Customer1400,Distributor,Auto,Auto
+1401,Customer1401,Clinic,Auto,Auto
+1402,Customer1402,Sports Club,Auto,Auto
+1403,Customer1403,Rehabilitation Center,Auto,Auto
+1404,Customer1404,Online Retailer,Auto,Auto
+1405,Customer1405,Gym,Auto,Auto
+1406,Customer1406,Medical Center,Auto,Auto
+1407,Customer1407,Wholesaler,Auto,Auto
+1408,Customer1408,University,Auto,Auto
+1409,Customer1409,Home Care,Auto,Auto
+1410,Customer1410,Other,Auto,Auto
+1411,Customer1411,Pharmacy,Auto,Auto
+1412,Customer1412,Physiotherapy,Auto,Auto
+1413,Customer1413,Hospital,Auto,Auto
+1414,Customer1414,Retailer,Auto,Auto
+1415,Customer1415,Distributor,Auto,Auto
+1416,Customer1416,Clinic,Auto,Auto
+1417,Customer1417,Sports Club,Auto,Auto
+1418,Customer1418,Rehabilitation Center,Auto,Auto
+1419,Customer1419,Online Retailer,Auto,Auto
+1420,Customer1420,Gym,Auto,Auto
+1421,Customer1421,Medical Center,Auto,Auto
+1422,Customer1422,Wholesaler,Auto,Auto
+1423,Customer1423,University,Auto,Auto
+1424,Customer1424,Home Care,Auto,Auto
+1425,Customer1425,Other,Auto,Auto
+1426,Customer1426,Pharmacy,Auto,Auto
+1427,Customer1427,Physiotherapy,Auto,Auto
+1428,Customer1428,Hospital,Auto,Auto
+1429,Customer1429,Retailer,Auto,Auto
+1430,Customer1430,Distributor,Auto,Auto
+1431,Customer1431,Clinic,Auto,Auto
+1432,Customer1432,Sports Club,Auto,Auto
+1433,Customer1433,Rehabilitation Center,Auto,Auto
+1434,Customer1434,Online Retailer,Auto,Auto
+1435,Customer1435,Gym,Auto,Auto
+1436,Customer1436,Medical Center,Auto,Auto
+1437,Customer1437,Wholesaler,Auto,Auto
+1438,Customer1438,University,Auto,Auto
+1439,Customer1439,Home Care,Auto,Auto
+1440,Customer1440,Other,Auto,Auto
+1441,Customer1441,Pharmacy,Auto,Auto
+1442,Customer1442,Physiotherapy,Auto,Auto
+1443,Customer1443,Hospital,Auto,Auto
+1444,Customer1444,Retailer,Auto,Auto
+1445,Customer1445,Distributor,Auto,Auto
+1446,Customer1446,Clinic,Auto,Auto
+1447,Customer1447,Sports Club,Auto,Auto
+1448,Customer1448,Rehabilitation Center,Auto,Auto
+1449,Customer1449,Online Retailer,Auto,Auto
+1450,Customer1450,Gym,Auto,Auto
+1451,Customer1451,Medical Center,Auto,Auto
+1452,Customer1452,Wholesaler,Auto,Auto
+1453,Customer1453,University,Auto,Auto
+1454,Customer1454,Home Care,Auto,Auto
+1455,Customer1455,Other,Auto,Auto
+1456,Customer1456,Pharmacy,Auto,Auto
+1457,Customer1457,Physiotherapy,Auto,Auto
+1458,Customer1458,Hospital,Auto,Auto
+1459,Customer1459,Retailer,Auto,Auto
+1460,Customer1460,Distributor,Auto,Auto
+1461,Customer1461,Clinic,Auto,Auto
+1462,Customer1462,Sports Club,Auto,Auto
+1463,Customer1463,Rehabilitation Center,Auto,Auto
+1464,Customer1464,Online Retailer,Auto,Auto
+1465,Customer1465,Gym,Auto,Auto
+1466,Customer1466,Medical Center,Auto,Auto
+1467,Customer1467,Wholesaler,Auto,Auto
+1468,Customer1468,University,Auto,Auto
+1469,Customer1469,Home Care,Auto,Auto
+1470,Customer1470,Other,Auto,Auto
+1471,Customer1471,Pharmacy,Auto,Auto
+1472,Customer1472,Physiotherapy,Auto,Auto
+1473,Customer1473,Hospital,Auto,Auto
+1474,Customer1474,Retailer,Auto,Auto
+1475,Customer1475,Distributor,Auto,Auto
+1476,Customer1476,Clinic,Auto,Auto
+1477,Customer1477,Sports Club,Auto,Auto
+1478,Customer1478,Rehabilitation Center,Auto,Auto
+1479,Customer1479,Online Retailer,Auto,Auto
+1480,Customer1480,Gym,Auto,Auto
+1481,Customer1481,Medical Center,Auto,Auto
+1482,Customer1482,Wholesaler,Auto,Auto
+1483,Customer1483,University,Auto,Auto
+1484,Customer1484,Home Care,Auto,Auto
+1485,Customer1485,Other,Auto,Auto
+1486,Customer1486,Pharmacy,Auto,Auto
+1487,Customer1487,Physiotherapy,Auto,Auto
+1488,Customer1488,Hospital,Auto,Auto
+1489,Customer1489,Retailer,Auto,Auto
+1490,Customer1490,Distributor,Auto,Auto
+1491,Customer1491,Clinic,Auto,Auto
+1492,Customer1492,Sports Club,Auto,Auto
+1493,Customer1493,Rehabilitation Center,Auto,Auto
+1494,Customer1494,Online Retailer,Auto,Auto
+1495,Customer1495,Gym,Auto,Auto
+1496,Customer1496,Medical Center,Auto,Auto
+1497,Customer1497,Wholesaler,Auto,Auto
+1498,Customer1498,University,Auto,Auto
+1499,Customer1499,Home Care,Auto,Auto
+1500,Customer1500,Other,Auto,Auto
+1501,Customer1501,Pharmacy,Auto,Auto
+1502,Customer1502,Physiotherapy,Auto,Auto
+1503,Customer1503,Hospital,Auto,Auto
+1504,Customer1504,Retailer,Auto,Auto
+1505,Customer1505,Distributor,Auto,Auto
+1506,Customer1506,Clinic,Auto,Auto
+1507,Customer1507,Sports Club,Auto,Auto
+1508,Customer1508,Rehabilitation Center,Auto,Auto
+1509,Customer1509,Online Retailer,Auto,Auto
+1510,Customer1510,Gym,Auto,Auto
+1511,Customer1511,Medical Center,Auto,Auto
+1512,Customer1512,Wholesaler,Auto,Auto
+1513,Customer1513,University,Auto,Auto
+1514,Customer1514,Home Care,Auto,Auto
+1515,Customer1515,Other,Auto,Auto
+1516,Customer1516,Pharmacy,Auto,Auto
+1517,Customer1517,Physiotherapy,Auto,Auto
+1518,Customer1518,Hospital,Auto,Auto
+1519,Customer1519,Retailer,Auto,Auto
+1520,Customer1520,Distributor,Auto,Auto
+1521,Customer1521,Clinic,Auto,Auto
+1522,Customer1522,Sports Club,Auto,Auto
+1523,Customer1523,Rehabilitation Center,Auto,Auto
+1524,Customer1524,Online Retailer,Auto,Auto
+1525,Customer1525,Gym,Auto,Auto
+1526,Customer1526,Medical Center,Auto,Auto
+1527,Customer1527,Wholesaler,Auto,Auto
+1528,Customer1528,University,Auto,Auto
+1529,Customer1529,Home Care,Auto,Auto
+1530,Customer1530,Other,Auto,Auto
+1531,Customer1531,Pharmacy,Auto,Auto
+1532,Customer1532,Physiotherapy,Auto,Auto
+1533,Customer1533,Hospital,Auto,Auto
+1534,Customer1534,Retailer,Auto,Auto
+1535,Customer1535,Distributor,Auto,Auto
+1536,Customer1536,Clinic,Auto,Auto
+1537,Customer1537,Sports Club,Auto,Auto
+1538,Customer1538,Rehabilitation Center,Auto,Auto
+1539,Customer1539,Online Retailer,Auto,Auto
+1540,Customer1540,Gym,Auto,Auto
+1541,Customer1541,Medical Center,Auto,Auto
+1542,Customer1542,Wholesaler,Auto,Auto
+1543,Customer1543,University,Auto,Auto
+1544,Customer1544,Home Care,Auto,Auto
+1545,Customer1545,Other,Auto,Auto
+1546,Customer1546,Pharmacy,Auto,Auto
+1547,Customer1547,Physiotherapy,Auto,Auto
+1548,Customer1548,Hospital,Auto,Auto
+1549,Customer1549,Retailer,Auto,Auto
+1550,Customer1550,Distributor,Auto,Auto
+1551,Customer1551,Clinic,Auto,Auto
+1552,Customer1552,Sports Club,Auto,Auto
+1553,Customer1553,Rehabilitation Center,Auto,Auto
+1554,Customer1554,Online Retailer,Auto,Auto
+1555,Customer1555,Gym,Auto,Auto
+1556,Customer1556,Medical Center,Auto,Auto
+1557,Customer1557,Wholesaler,Auto,Auto
+1558,Customer1558,University,Auto,Auto
+1559,Customer1559,Home Care,Auto,Auto
+1560,Customer1560,Other,Auto,Auto
+1561,Customer1561,Pharmacy,Auto,Auto
+1562,Customer1562,Physiotherapy,Auto,Auto
+1563,Customer1563,Hospital,Auto,Auto
+1564,Customer1564,Retailer,Auto,Auto
+1565,Customer1565,Distributor,Auto,Auto
+1566,Customer1566,Clinic,Auto,Auto
+1567,Customer1567,Sports Club,Auto,Auto
+1568,Customer1568,Rehabilitation Center,Auto,Auto
+1569,Customer1569,Online Retailer,Auto,Auto
+1570,Customer1570,Gym,Auto,Auto
+1571,Customer1571,Medical Center,Auto,Auto
+1572,Customer1572,Wholesaler,Auto,Auto
+1573,Customer1573,University,Auto,Auto
+1574,Customer1574,Home Care,Auto,Auto
+1575,Customer1575,Other,Auto,Auto
+1576,Customer1576,Pharmacy,Auto,Auto
+1577,Customer1577,Physiotherapy,Auto,Auto
+1578,Customer1578,Hospital,Auto,Auto
+1579,Customer1579,Retailer,Auto,Auto
+1580,Customer1580,Distributor,Auto,Auto
+1581,Customer1581,Clinic,Auto,Auto
+1582,Customer1582,Sports Club,Auto,Auto
+1583,Customer1583,Rehabilitation Center,Auto,Auto
+1584,Customer1584,Online Retailer,Auto,Auto
+1585,Customer1585,Gym,Auto,Auto
+1586,Customer1586,Medical Center,Auto,Auto
+1587,Customer1587,Wholesaler,Auto,Auto
+1588,Customer1588,University,Auto,Auto
+1589,Customer1589,Home Care,Auto,Auto
+1590,Customer1590,Other,Auto,Auto
+1591,Customer1591,Pharmacy,Auto,Auto
+1592,Customer1592,Physiotherapy,Auto,Auto
+1593,Customer1593,Hospital,Auto,Auto
+1594,Customer1594,Retailer,Auto,Auto
+1595,Customer1595,Distributor,Auto,Auto
+1596,Customer1596,Clinic,Auto,Auto
+1597,Customer1597,Sports Club,Auto,Auto
+1598,Customer1598,Rehabilitation Center,Auto,Auto
+1599,Customer1599,Online Retailer,Auto,Auto
+1600,Customer1600,Gym,Auto,Auto
+1601,Customer1601,Medical Center,Auto,Auto
+1602,Customer1602,Wholesaler,Auto,Auto
+1603,Customer1603,University,Auto,Auto
+1604,Customer1604,Home Care,Auto,Auto
+1605,Customer1605,Other,Auto,Auto
+1606,Customer1606,Pharmacy,Auto,Auto
+1607,Customer1607,Physiotherapy,Auto,Auto
+1608,Customer1608,Hospital,Auto,Auto
+1609,Customer1609,Retailer,Auto,Auto
+1610,Customer1610,Distributor,Auto,Auto
+1611,Customer1611,Clinic,Auto,Auto
+1612,Customer1612,Sports Club,Auto,Auto
+1613,Customer1613,Rehabilitation Center,Auto,Auto
+1614,Customer1614,Online Retailer,Auto,Auto
+1615,Customer1615,Gym,Auto,Auto
+1616,Customer1616,Medical Center,Auto,Auto
+1617,Customer1617,Wholesaler,Auto,Auto
+1618,Customer1618,University,Auto,Auto
+1619,Customer1619,Home Care,Auto,Auto
+1620,Customer1620,Other,Auto,Auto
+1621,Customer1621,Pharmacy,Auto,Auto
+1622,Customer1622,Physiotherapy,Auto,Auto
+1623,Customer1623,Hospital,Auto,Auto
+1624,Customer1624,Retailer,Auto,Auto
+1625,Customer1625,Distributor,Auto,Auto
+1626,Customer1626,Clinic,Auto,Auto
+1627,Customer1627,Sports Club,Auto,Auto
+1628,Customer1628,Rehabilitation Center,Auto,Auto
+1629,Customer1629,Online Retailer,Auto,Auto
+1630,Customer1630,Gym,Auto,Auto
+1631,Customer1631,Medical Center,Auto,Auto
+1632,Customer1632,Wholesaler,Auto,Auto
+1633,Customer1633,University,Auto,Auto
+1634,Customer1634,Home Care,Auto,Auto
+1635,Customer1635,Other,Auto,Auto
+1636,Customer1636,Pharmacy,Auto,Auto
+1637,Customer1637,Physiotherapy,Auto,Auto
+1638,Customer1638,Hospital,Auto,Auto
+1639,Customer1639,Retailer,Auto,Auto
+1640,Customer1640,Distributor,Auto,Auto
+1641,Customer1641,Clinic,Auto,Auto
+1642,Customer1642,Sports Club,Auto,Auto
+1643,Customer1643,Rehabilitation Center,Auto,Auto
+1644,Customer1644,Online Retailer,Auto,Auto
+1645,Customer1645,Gym,Auto,Auto
+1646,Customer1646,Medical Center,Auto,Auto
+1647,Customer1647,Wholesaler,Auto,Auto
+1648,Customer1648,University,Auto,Auto
+1649,Customer1649,Home Care,Auto,Auto
+1650,Customer1650,Other,Auto,Auto
+1651,Customer1651,Pharmacy,Auto,Auto
+1652,Customer1652,Physiotherapy,Auto,Auto
+1653,Customer1653,Hospital,Auto,Auto
+1654,Customer1654,Retailer,Auto,Auto
+1655,Customer1655,Distributor,Auto,Auto
+1656,Customer1656,Clinic,Auto,Auto
+1657,Customer1657,Sports Club,Auto,Auto
+1658,Customer1658,Rehabilitation Center,Auto,Auto
+1659,Customer1659,Online Retailer,Auto,Auto
+1660,Customer1660,Gym,Auto,Auto
+1661,Customer1661,Medical Center,Auto,Auto
+1662,Customer1662,Wholesaler,Auto,Auto
+1663,Customer1663,University,Auto,Auto
+1664,Customer1664,Home Care,Auto,Auto
+1665,Customer1665,Other,Auto,Auto
+1666,Customer1666,Pharmacy,Auto,Auto
+1667,Customer1667,Physiotherapy,Auto,Auto
+1668,Customer1668,Hospital,Auto,Auto
+1669,Customer1669,Retailer,Auto,Auto
+1670,Customer1670,Distributor,Auto,Auto
+1671,Customer1671,Clinic,Auto,Auto
+1672,Customer1672,Sports Club,Auto,Auto
+1673,Customer1673,Rehabilitation Center,Auto,Auto
+1674,Customer1674,Online Retailer,Auto,Auto
+1675,Customer1675,Gym,Auto,Auto
+1676,Customer1676,Medical Center,Auto,Auto
+1677,Customer1677,Wholesaler,Auto,Auto
+1678,Customer1678,University,Auto,Auto
+1679,Customer1679,Home Care,Auto,Auto
+1680,Customer1680,Other,Auto,Auto
+1681,Customer1681,Pharmacy,Auto,Auto
+1682,Customer1682,Physiotherapy,Auto,Auto
+1683,Customer1683,Hospital,Auto,Auto
+1684,Customer1684,Retailer,Auto,Auto
+1685,Customer1685,Distributor,Auto,Auto
+1686,Customer1686,Clinic,Auto,Auto
+1687,Customer1687,Sports Club,Auto,Auto
+1688,Customer1688,Rehabilitation Center,Auto,Auto
+1689,Customer1689,Online Retailer,Auto,Auto
+1690,Customer1690,Gym,Auto,Auto
+1691,Customer1691,Medical Center,Auto,Auto
+1692,Customer1692,Wholesaler,Auto,Auto
+1693,Customer1693,University,Auto,Auto
+1694,Customer1694,Home Care,Auto,Auto
+1695,Customer1695,Other,Auto,Auto
+1696,Customer1696,Pharmacy,Auto,Auto
+1697,Customer1697,Physiotherapy,Auto,Auto
+1698,Customer1698,Hospital,Auto,Auto
+1699,Customer1699,Retailer,Auto,Auto
+1700,Customer1700,Distributor,Auto,Auto
+1701,Customer1701,Clinic,Auto,Auto
+1702,Customer1702,Sports Club,Auto,Auto
+1703,Customer1703,Rehabilitation Center,Auto,Auto
+1704,Customer1704,Online Retailer,Auto,Auto
+1705,Customer1705,Gym,Auto,Auto
+1706,Customer1706,Medical Center,Auto,Auto
+1707,Customer1707,Wholesaler,Auto,Auto
+1708,Customer1708,University,Auto,Auto
+1709,Customer1709,Home Care,Auto,Auto
+1710,Customer1710,Other,Auto,Auto
+1711,Customer1711,Pharmacy,Auto,Auto
+1712,Customer1712,Physiotherapy,Auto,Auto
+1713,Customer1713,Hospital,Auto,Auto
+1714,Customer1714,Retailer,Auto,Auto
+1715,Customer1715,Distributor,Auto,Auto
+1716,Customer1716,Clinic,Auto,Auto
+1717,Customer1717,Sports Club,Auto,Auto
+1718,Customer1718,Rehabilitation Center,Auto,Auto
+1719,Customer1719,Online Retailer,Auto,Auto
+1720,Customer1720,Gym,Auto,Auto
+1721,Customer1721,Medical Center,Auto,Auto
+1722,Customer1722,Wholesaler,Auto,Auto
+1723,Customer1723,University,Auto,Auto
+1724,Customer1724,Home Care,Auto,Auto
+1725,Customer1725,Other,Auto,Auto
+1726,Customer1726,Pharmacy,Auto,Auto
+1727,Customer1727,Physiotherapy,Auto,Auto
+1728,Customer1728,Hospital,Auto,Auto
+1729,Customer1729,Retailer,Auto,Auto
+1730,Customer1730,Distributor,Auto,Auto
+1731,Customer1731,Clinic,Auto,Auto
+1732,Customer1732,Sports Club,Auto,Auto
+1733,Customer1733,Rehabilitation Center,Auto,Auto
+1734,Customer1734,Online Retailer,Auto,Auto
+1735,Customer1735,Gym,Auto,Auto
+1736,Customer1736,Medical Center,Auto,Auto
+1737,Customer1737,Wholesaler,Auto,Auto
+1738,Customer1738,University,Auto,Auto
+1739,Customer1739,Home Care,Auto,Auto
+1740,Customer1740,Other,Auto,Auto
+1741,Customer1741,Pharmacy,Auto,Auto
+1742,Customer1742,Physiotherapy,Auto,Auto
+1743,Customer1743,Hospital,Auto,Auto
+1744,Customer1744,Retailer,Auto,Auto
+1745,Customer1745,Distributor,Auto,Auto
+1746,Customer1746,Clinic,Auto,Auto
+1747,Customer1747,Sports Club,Auto,Auto
+1748,Customer1748,Rehabilitation Center,Auto,Auto
+1749,Customer1749,Online Retailer,Auto,Auto
+1750,Customer1750,Gym,Auto,Auto
+1751,Customer1751,Medical Center,Auto,Auto
+1752,Customer1752,Wholesaler,Auto,Auto
+1753,Customer1753,University,Auto,Auto
+1754,Customer1754,Home Care,Auto,Auto
+1755,Customer1755,Other,Auto,Auto
+1756,Customer1756,Pharmacy,Auto,Auto
+1757,Customer1757,Physiotherapy,Auto,Auto
+1758,Customer1758,Hospital,Auto,Auto
+1759,Customer1759,Retailer,Auto,Auto
+1760,Customer1760,Distributor,Auto,Auto
+1761,Customer1761,Clinic,Auto,Auto
+1762,Customer1762,Sports Club,Auto,Auto
+1763,Customer1763,Rehabilitation Center,Auto,Auto
+1764,Customer1764,Online Retailer,Auto,Auto
+1765,Customer1765,Gym,Auto,Auto
+1766,Customer1766,Medical Center,Auto,Auto
+1767,Customer1767,Wholesaler,Auto,Auto
+1768,Customer1768,University,Auto,Auto
+1769,Customer1769,Home Care,Auto,Auto
+1770,Customer1770,Other,Auto,Auto
+1771,Customer1771,Pharmacy,Auto,Auto
+1772,Customer1772,Physiotherapy,Auto,Auto
+1773,Customer1773,Hospital,Auto,Auto
+1774,Customer1774,Retailer,Auto,Auto
+1775,Customer1775,Distributor,Auto,Auto
+1776,Customer1776,Clinic,Auto,Auto
+1777,Customer1777,Sports Club,Auto,Auto
+1778,Customer1778,Rehabilitation Center,Auto,Auto
+1779,Customer1779,Online Retailer,Auto,Auto
+1780,Customer1780,Gym,Auto,Auto
+1781,Customer1781,Medical Center,Auto,Auto
+1782,Customer1782,Wholesaler,Auto,Auto
+1783,Customer1783,University,Auto,Auto
+1784,Customer1784,Home Care,Auto,Auto
+1785,Customer1785,Other,Auto,Auto
+1786,Customer1786,Pharmacy,Auto,Auto
+1787,Customer1787,Physiotherapy,Auto,Auto
+1788,Customer1788,Hospital,Auto,Auto
+1789,Customer1789,Retailer,Auto,Auto
+1790,Customer1790,Distributor,Auto,Auto
+1791,Customer1791,Clinic,Auto,Auto
+1792,Customer1792,Sports Club,Auto,Auto
+1793,Customer1793,Rehabilitation Center,Auto,Auto
+1794,Customer1794,Online Retailer,Auto,Auto
+1795,Customer1795,Gym,Auto,Auto
+1796,Customer1796,Medical Center,Auto,Auto
+1797,Customer1797,Wholesaler,Auto,Auto
+1798,Customer1798,University,Auto,Auto
+1799,Customer1799,Home Care,Auto,Auto
+1800,Customer1800,Other,Auto,Auto
+1801,Customer1801,Pharmacy,Auto,Auto
+1802,Customer1802,Physiotherapy,Auto,Auto
+1803,Customer1803,Hospital,Auto,Auto
+1804,Customer1804,Retailer,Auto,Auto
+1805,Customer1805,Distributor,Auto,Auto
+1806,Customer1806,Clinic,Auto,Auto
+1807,Customer1807,Sports Club,Auto,Auto
+1808,Customer1808,Rehabilitation Center,Auto,Auto
+1809,Customer1809,Online Retailer,Auto,Auto
+1810,Customer1810,Gym,Auto,Auto
+1811,Customer1811,Medical Center,Auto,Auto
+1812,Customer1812,Wholesaler,Auto,Auto
+1813,Customer1813,University,Auto,Auto
+1814,Customer1814,Home Care,Auto,Auto
+1815,Customer1815,Other,Auto,Auto
+1816,Customer1816,Pharmacy,Auto,Auto
+1817,Customer1817,Physiotherapy,Auto,Auto
+1818,Customer1818,Hospital,Auto,Auto
+1819,Customer1819,Retailer,Auto,Auto
+1820,Customer1820,Distributor,Auto,Auto
+1821,Customer1821,Clinic,Auto,Auto
+1822,Customer1822,Sports Club,Auto,Auto
+1823,Customer1823,Rehabilitation Center,Auto,Auto
+1824,Customer1824,Online Retailer,Auto,Auto
+1825,Customer1825,Gym,Auto,Auto
+1826,Customer1826,Medical Center,Auto,Auto
+1827,Customer1827,Wholesaler,Auto,Auto
+1828,Customer1828,University,Auto,Auto
+1829,Customer1829,Home Care,Auto,Auto
+1830,Customer1830,Other,Auto,Auto
+1831,Customer1831,Pharmacy,Auto,Auto
+1832,Customer1832,Physiotherapy,Auto,Auto
+1833,Customer1833,Hospital,Auto,Auto
+1834,Customer1834,Retailer,Auto,Auto
+1835,Customer1835,Distributor,Auto,Auto
+1836,Customer1836,Clinic,Auto,Auto
+1837,Customer1837,Sports Club,Auto,Auto
+1838,Customer1838,Rehabilitation Center,Auto,Auto
+1839,Customer1839,Online Retailer,Auto,Auto
+1840,Customer1840,Gym,Auto,Auto
+1841,Customer1841,Medical Center,Auto,Auto
+1842,Customer1842,Wholesaler,Auto,Auto
+1843,Customer1843,University,Auto,Auto
+1844,Customer1844,Home Care,Auto,Auto
+1845,Customer1845,Other,Auto,Auto
+1846,Customer1846,Pharmacy,Auto,Auto
+1847,Customer1847,Physiotherapy,Auto,Auto
+1848,Customer1848,Hospital,Auto,Auto
+1849,Customer1849,Retailer,Auto,Auto
+1850,Customer1850,Distributor,Auto,Auto
+1851,Customer1851,Clinic,Auto,Auto
+1852,Customer1852,Sports Club,Auto,Auto
+1853,Customer1853,Rehabilitation Center,Auto,Auto
+1854,Customer1854,Online Retailer,Auto,Auto
+1855,Customer1855,Gym,Auto,Auto
+1856,Customer1856,Medical Center,Auto,Auto
+1857,Customer1857,Wholesaler,Auto,Auto
+1858,Customer1858,University,Auto,Auto
+1859,Customer1859,Home Care,Auto,Auto
+1860,Customer1860,Other,Auto,Auto
+1861,Customer1861,Pharmacy,Auto,Auto
+1862,Customer1862,Physiotherapy,Auto,Auto
+1863,Customer1863,Hospital,Auto,Auto
+1864,Customer1864,Retailer,Auto,Auto
+1865,Customer1865,Distributor,Auto,Auto
+1866,Customer1866,Clinic,Auto,Auto
+1867,Customer1867,Sports Club,Auto,Auto
+1868,Customer1868,Rehabilitation Center,Auto,Auto
+1869,Customer1869,Online Retailer,Auto,Auto
+1870,Customer1870,Gym,Auto,Auto
+1871,Customer1871,Medical Center,Auto,Auto
+1872,Customer1872,Wholesaler,Auto,Auto
+1873,Customer1873,University,Auto,Auto
+1874,Customer1874,Home Care,Auto,Auto
+1875,Customer1875,Other,Auto,Auto
+1876,Customer1876,Pharmacy,Auto,Auto
+1877,Customer1877,Physiotherapy,Auto,Auto
+1878,Customer1878,Hospital,Auto,Auto
+1879,Customer1879,Retailer,Auto,Auto
+1880,Customer1880,Distributor,Auto,Auto
+1881,Customer1881,Clinic,Auto,Auto
+1882,Customer1882,Sports Club,Auto,Auto
+1883,Customer1883,Rehabilitation Center,Auto,Auto
+1884,Customer1884,Online Retailer,Auto,Auto
+1885,Customer1885,Gym,Auto,Auto
+1886,Customer1886,Medical Center,Auto,Auto
+1887,Customer1887,Wholesaler,Auto,Auto
+1888,Customer1888,University,Auto,Auto
+1889,Customer1889,Home Care,Auto,Auto
+1890,Customer1890,Other,Auto,Auto
+1891,Customer1891,Pharmacy,Auto,Auto
+1892,Customer1892,Physiotherapy,Auto,Auto
+1893,Customer1893,Hospital,Auto,Auto
+1894,Customer1894,Retailer,Auto,Auto
+1895,Customer1895,Distributor,Auto,Auto
+1896,Customer1896,Clinic,Auto,Auto
+1897,Customer1897,Sports Club,Auto,Auto
+1898,Customer1898,Rehabilitation Center,Auto,Auto
+1899,Customer1899,Online Retailer,Auto,Auto
+1900,Customer1900,Gym,Auto,Auto
+1901,Customer1901,Medical Center,Auto,Auto
+1902,Customer1902,Wholesaler,Auto,Auto
+1903,Customer1903,University,Auto,Auto
+1904,Customer1904,Home Care,Auto,Auto
+1905,Customer1905,Other,Auto,Auto
+1906,Customer1906,Pharmacy,Auto,Auto
+1907,Customer1907,Physiotherapy,Auto,Auto
+1908,Customer1908,Hospital,Auto,Auto
+1909,Customer1909,Retailer,Auto,Auto
+1910,Customer1910,Distributor,Auto,Auto
+1911,Customer1911,Clinic,Auto,Auto
+1912,Customer1912,Sports Club,Auto,Auto
+1913,Customer1913,Rehabilitation Center,Auto,Auto
+1914,Customer1914,Online Retailer,Auto,Auto
+1915,Customer1915,Gym,Auto,Auto
+1916,Customer1916,Medical Center,Auto,Auto
+1917,Customer1917,Wholesaler,Auto,Auto
+1918,Customer1918,University,Auto,Auto
+1919,Customer1919,Home Care,Auto,Auto
+1920,Customer1920,Other,Auto,Auto
+1921,Customer1921,Pharmacy,Auto,Auto
+1922,Customer1922,Physiotherapy,Auto,Auto
+1923,Customer1923,Hospital,Auto,Auto
+1924,Customer1924,Retailer,Auto,Auto
+1925,Customer1925,Distributor,Auto,Auto
+1926,Customer1926,Clinic,Auto,Auto
+1927,Customer1927,Sports Club,Auto,Auto
+1928,Customer1928,Rehabilitation Center,Auto,Auto
+1929,Customer1929,Online Retailer,Auto,Auto
+1930,Customer1930,Gym,Auto,Auto
+1931,Customer1931,Medical Center,Auto,Auto
+1932,Customer1932,Wholesaler,Auto,Auto
+1933,Customer1933,University,Auto,Auto
+1934,Customer1934,Home Care,Auto,Auto
+1935,Customer1935,Other,Auto,Auto
+1936,Customer1936,Pharmacy,Auto,Auto
+1937,Customer1937,Physiotherapy,Auto,Auto
+1938,Customer1938,Hospital,Auto,Auto
+1939,Customer1939,Retailer,Auto,Auto
+1940,Customer1940,Distributor,Auto,Auto
+1941,Customer1941,Clinic,Auto,Auto
+1942,Customer1942,Sports Club,Auto,Auto
+1943,Customer1943,Rehabilitation Center,Auto,Auto
+1944,Customer1944,Online Retailer,Auto,Auto
+1945,Customer1945,Gym,Auto,Auto
+1946,Customer1946,Medical Center,Auto,Auto
+1947,Customer1947,Wholesaler,Auto,Auto
+1948,Customer1948,University,Auto,Auto
+1949,Customer1949,Home Care,Auto,Auto
+1950,Customer1950,Other,Auto,Auto
+1951,Customer1951,Pharmacy,Auto,Auto
+1952,Customer1952,Physiotherapy,Auto,Auto
+1953,Customer1953,Hospital,Auto,Auto
+1954,Customer1954,Retailer,Auto,Auto
+1955,Customer1955,Distributor,Auto,Auto
+1956,Customer1956,Clinic,Auto,Auto
+1957,Customer1957,Sports Club,Auto,Auto
+1958,Customer1958,Rehabilitation Center,Auto,Auto
+1959,Customer1959,Online Retailer,Auto,Auto
+1960,Customer1960,Gym,Auto,Auto
+1961,Customer1961,Medical Center,Auto,Auto
+1962,Customer1962,Wholesaler,Auto,Auto
+1963,Customer1963,University,Auto,Auto
+1964,Customer1964,Home Care,Auto,Auto
+1965,Customer1965,Other,Auto,Auto
+1966,Customer1966,Pharmacy,Auto,Auto
+1967,Customer1967,Physiotherapy,Auto,Auto
+1968,Customer1968,Hospital,Auto,Auto
+1969,Customer1969,Retailer,Auto,Auto
+1970,Customer1970,Distributor,Auto,Auto
+1971,Customer1971,Clinic,Auto,Auto
+1972,Customer1972,Sports Club,Auto,Auto
+1973,Customer1973,Rehabilitation Center,Auto,Auto
+1974,Customer1974,Online Retailer,Auto,Auto
+1975,Customer1975,Gym,Auto,Auto
+1976,Customer1976,Medical Center,Auto,Auto
+1977,Customer1977,Wholesaler,Auto,Auto
+1978,Customer1978,University,Auto,Auto
+1979,Customer1979,Home Care,Auto,Auto
+1980,Customer1980,Other,Auto,Auto
+1981,Customer1981,Pharmacy,Auto,Auto
+1982,Customer1982,Physiotherapy,Auto,Auto
+1983,Customer1983,Hospital,Auto,Auto
+1984,Customer1984,Retailer,Auto,Auto
+1985,Customer1985,Distributor,Auto,Auto
+1986,Customer1986,Clinic,Auto,Auto
+1987,Customer1987,Sports Club,Auto,Auto
+1988,Customer1988,Rehabilitation Center,Auto,Auto
+1989,Customer1989,Online Retailer,Auto,Auto
+1990,Customer1990,Gym,Auto,Auto
+1991,Customer1991,Medical Center,Auto,Auto
+1992,Customer1992,Wholesaler,Auto,Auto
+1993,Customer1993,University,Auto,Auto
+1994,Customer1994,Home Care,Auto,Auto
+1995,Customer1995,Other,Auto,Auto
+1996,Customer1996,Pharmacy,Auto,Auto
+1997,Customer1997,Physiotherapy,Auto,Auto
+1998,Customer1998,Hospital,Auto,Auto
+1999,Customer1999,Retailer,Auto,Auto
+2000,Customer2000,Distributor,Auto,Auto

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e2a46a5f9b08ad001503",
+  "position": {
+    "x": 11.36094674556213,
+    "y": 0,
+    "z": 0,
+    "height": 854.91124260355025,
+    "width": 877.63313609467446,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProductH"
+                    }
+                  },
+                  "Property": "برند"
+                }
+              },
+              "queryRef": "products.برند",
+              "nativeQueryRef": "برند"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

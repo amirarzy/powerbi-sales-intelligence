@@ -1,0 +1,58 @@
+relationship AutoDetected_f21edb5e-6f5f-4bd0-b3d7-3f47cc4ba95a
+	fromColumn: SalesFinal.CanonicalCustomerID
+	toColumn: DimCustomer.CanonicalCustomerID
+
+relationship AutoDetected_571d7da9-142d-4e39-9689-b54bc845df82
+	fromColumn: ReturnsFinal.CanonicalCustomerID
+	toColumn: DimCustomer.CanonicalCustomerID
+
+relationship b1d5c5cd-6c93-a2f9-3ac7-51f2c34c2402
+	fromColumn: ReturnsItemFinal.ReturnKey
+	toColumn: ReturnsFinal.ReturnKey
+
+relationship 5ee45239-4f90-f69c-ac08-10b81f451020
+	fromColumn: SalesItemFinal.InvoiceKey
+	toColumn: SalesFinal.InvoiceKey
+
+relationship 02357dbf-957f-7bb7-6808-2ccea01434d6
+	fromColumn: ReturnsItemFinal.ProductId
+	toColumn: ProductS.ProductId
+
+relationship a1387649-1a12-a121-e3ad-8579843bd5be
+	fromColumn: SalesItemFinal.ProductId
+	toColumn: ProductS.ProductId
+
+relationship 57931d00-cc41-71c5-9114-d57b635e3327
+	fromColumn: Stock.ItemCode
+	toColumn: ProductS.ProductId
+
+relationship b69b0fbc-a326-215a-966b-dd837901b360
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: ProductS.ProductId
+	toColumn: ProductCategory.ProductCode
+
+relationship 7cd638c3-3f2c-d3e2-9b11-595a14c7028c
+	fromColumn: ProductCategory.CategoryLevel2
+	toColumn: ProductCategoryRoot.'گروه سطح 2'
+
+relationship 63fa6730-80e7-e1d7-8900-ab4a464f5b12
+	fromColumn: DimCustomer.FinalCategory
+	toColumn: CustomerGroup.دسته
+
+relationship 4508a225-fcf2-9a45-cb7a-a636d2e6c5ba
+	fromColumn: CustomerGroup.'دسته سطح 2'
+	toColumn: CustomerGroupRoot.'دسته سطح دو'
+
+relationship 75f7fa2d-d6c8-0254-80fe-1a9ed38426ad
+	fromColumn: SalesFinal.InvoiceDate
+	toColumn: DimDate.Date
+
+relationship 8987f4f2-6592-5c88-efe0-939d2ba1b34b
+	fromColumn: ReturnsFinal.ReturnDate
+	toColumn: DimDate.Date
+
+relationship cd49dd34-07f6-3ec3-32cb-308e4231e870
+	fromColumn: DimDate.JalaliYearMonth
+	toColumn: ExchangeRate.JalaliYearMonth
+
