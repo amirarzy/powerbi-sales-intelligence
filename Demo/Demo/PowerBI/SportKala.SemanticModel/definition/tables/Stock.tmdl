@@ -1,0 +1,118 @@
+table Stock
+	lineageTag: 3d7c8912-f188-4172-9434-f598c0ff1a71
+
+	measure 'Stock Quantity' =
+			
+			SUM(Stock[Quantity])
+		formatString: 0
+		lineageTag: 4c6579a7-5342-4b90-b0cc-d7170129fd5a
+
+	measure 'Estimated Unit Cost IRR' =
+			
+			[Last Sales Price IRR] * 0.6
+		lineageTag: cc7e068f-8922-4dbc-a46d-976a769d038a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Unit Cost USD' =
+			
+			[Last Sales Price USD] * 0.6
+		lineageTag: 1faa74d2-d072-4000-8c34-6cd92a7413ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Inventory Value IRR' =
+			
+			SUMX(
+			    VALUES(ProductS[ProductId]),
+			    [Stock Quantity] * [Estimated Unit Cost IRR]
+			)
+		lineageTag: 92a98752-354a-4156-855c-300df2747cb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Inventory Value USD' =
+			
+			SUMX(
+			    VALUES(ProductS[ProductId]),
+			    [Stock Quantity] * [Estimated Unit Cost USD]
+			)
+		lineageTag: d4c28672-c547-4e70-afd9-e5e453f82386
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ItemStockSummaryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b52b713-aece-4097-8abd-f3130dce579a
+		summarizeBy: count
+		sourceColumn: ItemStockSummaryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemRef
+		dataType: int64
+		formatString: 0
+		lineageTag: c2bac18e-abf7-4fef-bb49-4bc828950862
+		summarizeBy: sum
+		sourceColumn: ItemRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemTitle
+		dataType: string
+		lineageTag: 3e59207e-dfbb-4964-bab6-5944da3e09ca
+		summarizeBy: none
+		sourceColumn: ItemTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: e57543fd-c186-48ca-8270-b3c76b90b55a
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		formatString: 0
+		lineageTag: 1738fee7-1674-4133-9dd4-425608accde3
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearRef
+		dataType: int64
+		formatString: 0
+		lineageTag: f88c3494-2bc7-4164-8c22-02d9da40935c
+		summarizeBy: sum
+		sourceColumn: FiscalYearRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockRef
+		dataType: int64
+		formatString: 0
+		lineageTag: b4af586d-5d54-42b5-ac69-ed968f1f6f08
+		summarizeBy: sum
+		sourceColumn: StockRef
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stock = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\Stock.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ItemStockSummaryID", Int64.Type}, {"ItemRef", Int64.Type}, {"ItemTitle", type text}, {"ItemCode", type text}, {"Quantity", type number}, {"FiscalYearRef", Int64.Type}, {"StockRef", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

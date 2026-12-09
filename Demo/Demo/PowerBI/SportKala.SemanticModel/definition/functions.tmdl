@@ -1,0 +1,51 @@
+function GregorianToJalali =
+		(inputDate : DATETIME) =>
+		        VAR gy = YEAR(inputDate) - 1600
+		        VAR gm = MONTH(inputDate)
+		        VAR gd = DAY(inputDate) - 1
+		        VAR dayOffset =
+		            SWITCH(
+		                gm,
+		                1, 0, 2, 31, 3, 59, 4, 90,
+		                5, 120, 6, 151, 7, 181, 8, 212,
+		                9, 243, 10, 273, 11, 304, 12, 334
+		            )
+		        VAR isLeap =
+		            MOD(gy, 4) = 0 &&
+		            (MOD(gy, 100) <> 0 || MOD(gy, 400) = 0)
+		        VAR gDays =
+		            365 * gy +
+		            INT((gy + 3) / 4) -
+		            INT((gy + 99) / 100) +
+		            INT((gy + 399) / 400) +
+		            dayOffset + gd +
+		            IF(gm > 2 && isLeap, 1, 0)
+		        VAR jDays = gDays - 79
+		        VAR cycles = INT(jDays / 12053)
+		        VAR remaining = MOD(jDays, 12053)
+		        VAR jyBase =
+		            979 + 33 * cycles +
+		            4 * INT(remaining / 1461)
+		        VAR yearDays = MOD(remaining, 1461)
+		        VAR jy =
+		            jyBase +
+		            IF(yearDays >= 366,
+		                INT((yearDays - 1) / 365), 0)
+		        VAR dayOfYear =
+		            IF(yearDays >= 366,
+		                MOD(yearDays - 1, 365),
+		                yearDays)
+		        VAR jm =
+		            IF(dayOfYear < 186,
+		                INT(dayOfYear / 31) + 1,
+		                INT((dayOfYear - 186) / 30) + 7)
+		        VAR jd =
+		            IF(dayOfYear < 186,
+		                MOD(dayOfYear, 31) + 1,
+		                MOD(dayOfYear - 186, 30) + 1)
+		        RETURN
+		            FORMAT(jy, "0000") & "/" &
+		            FORMAT(jm, "00") & "/" &
+		            FORMAT(jd, "00")
+	lineageTag: c9506faf-3a64-4a70-aa10-0bdc9321dea9
+

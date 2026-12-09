@@ -1,0 +1,33 @@
+table CustomerGroup
+	lineageTag: 136dfa34-4f35-4c8c-a221-c4f090a44a6a
+
+	column دسته
+		dataType: string
+		lineageTag: 3f76c56c-47d9-49fa-880b-ab9ba813345f
+		summarizeBy: none
+		sourceColumn: دسته
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'دسته سطح 2'
+		dataType: string
+		lineageTag: 8a9ddeac-44ba-496e-9f73-3a02360495eb
+		summarizeBy: none
+		sourceColumn: دسته سطح 2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerGroup = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\CustomerGroup.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"دسته", type text}, {"دسته سطح 2", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

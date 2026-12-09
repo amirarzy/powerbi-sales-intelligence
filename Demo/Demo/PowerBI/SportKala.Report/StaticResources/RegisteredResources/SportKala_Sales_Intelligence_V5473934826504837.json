@@ -1,0 +1,108 @@
+{
+  "name": "SportKala | Executive Studio",
+  "dataColors": [
+    "#087F85",
+    "#79AFC1",
+    "#168AC3",
+    "#22B8A7",
+    "#E4B84D",
+    "#8598AA",
+    "#426B83",
+    "#B2D8D6",
+    "#557C9A",
+    "#C48551",
+    "#476C6B",
+    "#9CAAB5"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17213B",
+  "tableAccent": "#087F85",
+  "good": "#16A34A",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#17213B"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#17213B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#64748B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 26,
+      "color": "#17213B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE7EC"
+              }
+            },
+            "radius": 14
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#17213B"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 16,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF4F6"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
+          }
+        ]
+      }
+    }
+  }
+}

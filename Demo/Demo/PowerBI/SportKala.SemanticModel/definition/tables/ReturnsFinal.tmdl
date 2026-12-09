@@ -1,0 +1,85 @@
+table ReturnsFinal
+	lineageTag: 23edc6b1-05d1-478f-8fff-912a170c5c83
+
+	measure 'Return Count' =
+			
+			DISTINCTCOUNT(ReturnsFinal[ReturnKey])
+		formatString: 0
+		lineageTag: 995e90f1-0ed0-4b79-a5b2-e3755b429aba
+
+	measure 'Customers with Returns' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(ReturnsFinal[CanonicalCustomerID]),
+			    NOT ISBLANK(ReturnsFinal[CanonicalCustomerID])
+			)
+		formatString: 0
+		lineageTag: 5d984cff-1324-4be1-88ce-68f7a3614276
+
+	column ReturnKey
+		dataType: string
+		lineageTag: 6337a9e6-f5cb-40b8-a1f2-cd5dff326a4f
+		summarizeBy: none
+		sourceColumn: ReturnKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: bb9c7ef7-53a0-4ee5-b9ac-460a30578c92
+		summarizeBy: sum
+		sourceColumn: ReturnNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58a1a726-b949-4050-95a3-f3b3913459dc
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnType
+		dataType: string
+		lineageTag: 15b9886c-b82e-4ef9-b6be-990bff959486
+		summarizeBy: none
+		sourceColumn: ReturnType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CanonicalCustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c0cf199-a856-4e3f-a1bf-67375594f068
+		summarizeBy: none
+		sourceColumn: CanonicalCustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataSource
+		dataType: string
+		lineageTag: a8376096-3cc1-492d-b706-51ad54454302
+		summarizeBy: none
+		sourceColumn: DataSource
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReturnsFinal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\Demo_Data\ReturnsFinal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ReturnKey", type text}, {"ReturnNumber", Int64.Type}, {"ReturnDate", type date}, {"ReturnType", type text}, {"CanonicalCustomerID", Int64.Type}, {"DataSource", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

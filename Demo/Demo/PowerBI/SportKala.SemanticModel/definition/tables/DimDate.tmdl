@@ -1,0 +1,103 @@
+table DimDate
+	lineageTag: 66724e96-240f-4b40-a7f4-e622240420ec
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 8a51e3f6-92e6-42d5-8d63-c525b0238817
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliDate = GregorianToJalali(DimDate[Date])
+		lineageTag: 328ecd0f-8fb6-404d-bc6a-3f0ae5edc123
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliYear = VALUE(LEFT(DimDate[JalaliDate], 4))
+		formatString: 0
+		lineageTag: 43605549-e8a9-4eee-b750-1e906c4b2d12
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliYearMonth = LEFT(DimDate[JalaliDate], 7)
+		lineageTag: 1ce988fd-1d13-4fb0-ad4e-2f350ac531dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliMonthName = ```
+			
+			SWITCH(
+			    DimDate[JalaliMonth],
+			    1, "فروردین",
+			    2, "اردیبهشت",
+			    3, "خرداد",
+			    4, "تیر",
+			    5, "مرداد",
+			    6, "شهریور",
+			    7, "مهر",
+			    8, "آبان",
+			    9, "آذر",
+			    10, "دی",
+			    11, "بهمن",
+			    12, "اسفند"
+			)
+			
+			```
+		lineageTag: 93506ec7-ac30-4584-bdeb-9723f52df390
+		summarizeBy: none
+		sortByColumn: JalaliMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column JalaliMonth = ```
+			
+			VALUE(MID(DimDate[JalaliDate], 6, 2))
+			
+			```
+		lineageTag: 99e8e965-d14b-46b4-a70d-37b084046282
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsFutureDate = ```
+			
+			DimDate[Date] > TODAY()
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa5e3b9e-53d6-4a13-b5e1-c2a007cec246
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				VAR StartDate =
+				    MIN(
+				        MIN(SalesFinal[InvoiceDate]),
+				        MIN(ReturnsFinal[ReturnDate])
+				    )
+				VAR EndDate =
+				    MAX(
+				        MAX(SalesFinal[InvoiceDate]),
+				        MAX(ReturnsFinal[ReturnDate])
+				    )
+				RETURN
+				    CALENDAR(
+				        StartDate,
+				        MAX(EndDate, TODAY() + 365)
+				    )
+
+	annotation PBI_Id = 54ac39b0f00a413ea5e5c6bf696e72bf
+

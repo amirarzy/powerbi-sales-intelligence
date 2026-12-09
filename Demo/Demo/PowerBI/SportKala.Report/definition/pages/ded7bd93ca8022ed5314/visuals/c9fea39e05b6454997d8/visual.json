@@ -1,0 +1,243 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c9fea39e05b6454997d8",
+  "position": {
+    "x": 280,
+    "y": 303,
+    "z": 15000,
+    "height": 224,
+    "width": 760,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "JalaliMonth"
+                }
+              },
+              "queryRef": "DimDate.JalaliMonth",
+              "nativeQueryRef": "JalaliMonth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net Sales USD"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net Sales USD",
+              "nativeQueryRef": "Net Sales USD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesItemFinal"
+                    }
+                  },
+                  "Property": "Net Sales USD YoY %"
+                }
+              },
+              "queryRef": "SalesItemFinal.Net Sales USD YoY %",
+              "nativeQueryRef": "Net Sales USD YoY %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"padding\":0,\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"config\":{\"view\":{\"stroke\":null},\"background\":null,\"font\":\"Segoe UI\",\"axis\":{\"labelFontSize\":11,\"titleFontSize\":11,\"domain\":false,\"gridColor\":\"#E3EBF0\",\"labelColor\":\"#34465A\"}},\"transform\":[{\"calculate\":\"isValid(datum[\\\"Net Sales USD\\\"]) && isValid(datum[\\\"Net Sales USD YoY %\\\"]) && abs(1+datum[\\\"Net Sales USD YoY %\\\"])>0.0000001 ? datum[\\\"Net Sales USD\\\"]/(1+datum[\\\"Net Sales USD YoY %\\\"]) : null\",\"as\":\"Prior year (derived)\"},{\"fold\":[\"Net Sales USD\",\"Prior year (derived)\"],\"as\":[\"Series\",\"USD\"]}],\"layer\":[{\"mark\":{\"type\":\"line\",\"point\":true,\"strokeWidth\":2.5},\"encoding\":{\"x\":{\"field\":\"JalaliMonth\",\"type\":\"ordinal\",\"sort\":\"ascending\",\"axis\":{\"title\":null,\"labelAngle\":0,\"labelExpr\":\"[\\\"Far\\\",\\\"Ord\\\",\\\"Kho\\\",\\\"Tir\\\",\\\"Mor\\\",\\\"Sha\\\",\\\"Meh\\\",\\\"Aba\\\",\\\"Aza\\\",\\\"Dey\\\",\\\"Bah\\\",\\\"Esf\\\"][datum.value-1]\",\"labelPadding\":5}},\"y\":{\"field\":\"USD\",\"type\":\"quantitative\",\"axis\":{\"title\":null,\"format\":\"~s\",\"labelPadding\":5}},\"color\":{\"field\":\"Series\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Net Sales USD\",\"Prior year (derived)\"],\"range\":[\"#087F80\",\"#96B9CB\"]},\"legend\":{\"orient\":\"top\",\"title\":null,\"labelFontSize\":12,\"symbolSize\":75}},\"strokeDash\":{\"field\":\"Series\",\"scale\":{\"domain\":[\"Net Sales USD\",\"Prior year (derived)\"],\"range\":[[1,0],[5,3]]},\"legend\":null}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "194D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "728D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"JalaliMonth\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Net Sales USD\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Net Sales USD YoY %\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.20261018#37f21361'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

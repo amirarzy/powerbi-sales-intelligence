@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU08",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SportKala_Sales_Intelligence_V5473934826504837.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a82f0c2fc1c011e7663c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "JalaliYear"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU08",
+          "path": "BaseThemes/Fluent2-CY26SU08.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "SportKala_Customer_Inactivity_Canvas.png",
+          "path": "SportKala_Customer_Inactivity_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Customer_Performance_Canvas.png",
+          "path": "SportKala_Customer_Performance_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Executive_Reference_V2.png",
+          "path": "SportKala_Executive_Reference_V2.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Inventory_Overview_Canvas.png",
+          "path": "SportKala_Inventory_Overview_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Product_Performance_Canvas.png",
+          "path": "SportKala_Product_Performance_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Returns_Discounts_Canvas.png",
+          "path": "SportKala_Returns_Discounts_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Sales_Analysis_Canvas.png",
+          "path": "SportKala_Sales_Analysis_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Sales_Growth_Canvas.png",
+          "path": "SportKala_Sales_Growth_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Sales_Intelligence_V5473934826504837.json",
+          "path": "SportKala_Sales_Intelligence_V5473934826504837.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "SportKala_Sales_Performance_Canvas.png",
+          "path": "SportKala_Sales_Performance_Canvas.png",
+          "type": "Image"
+        },
+        {
+          "name": "SportKala_Stock_Coverage_Canvas.png",
+          "path": "SportKala_Stock_Coverage_Canvas.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A.pbiviz.json",
+          "path": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}
