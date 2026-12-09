@@ -39,6 +39,16 @@
 
 ---
 
+## Dashboard Preview
+
+![Executive Overview](Documentation/Screenshots/01-executive-overview.jpg)
+
+*All dashboard screenshots use synthetic data.*
+
+[Explore all ten report pages](#dashboard-gallery)
+
+---
+
 ## Project Overview
 
 SportKala Sales Intelligence is a real-world analytics engineering project developed for a sports, physiotherapy and medical-supplies distribution business.
@@ -324,6 +334,50 @@ The separation of source identities from canonical entities allows multiple sour
 
 The pages reuse the same semantic model and centralized DAX calculations.
 
+### Dashboard Gallery
+
+<details>
+<summary>View nine additional report pages</summary>
+
+**Sales Analysis**
+
+![Sales Analysis](Documentation/Screenshots/02-sales-analysis.png.jpg)
+
+**Sales Growth**
+
+![Sales Growth](Documentation/Screenshots/03-sales-growth.jpg)
+
+**Sales Performance**
+
+![Sales Performance](Documentation/Screenshots/04-sales-performance.jpg)
+
+**Returns & Discounts**
+
+![Returns & Discounts](Documentation/Screenshots/05-returns-discounts.jpg)
+
+**Customer Performance**
+
+![Customer Performance](Documentation/Screenshots/06-customer-performance.jpg)
+
+**Customer Inactivity**
+
+![Customer Inactivity](Documentation/Screenshots/07-customer-inactivity.jpg)
+
+**Product Performance**
+
+![Product Performance](Documentation/Screenshots/08-product-performance.jpg)
+
+**Inventory Overview**
+
+![Inventory Overview](Documentation/Screenshots/09-inventory-overview.jpg)
+
+**Stock Coverage**
+
+![Stock Coverage](Documentation/Screenshots/10-stock-coverage.jpg)
+
+</details>
+
+
 ---
 
 ## Analytical Engineering
@@ -449,9 +503,9 @@ This tree represents the local implementation architecture. Operational data sto
 | Semantic model and DAX layer | ✅ Implemented |
 | Ten analytical report pages | ✅ Implemented |
 | Business review of KPI calculations | ✅ Accepted |
-| Final report styling and navigation verification | 🔶 In progress |
+| Final report styling and navigation verification | ✅ Styling implemented; navigation verification pending |
 | Independent reconciliation and regression testing | 🔶 Partial |
-| Sanitized public demo and release package | ⏳ Pending |
+| Sanitized public demo and release package | 🔶 Demo published; release validation pending |
 
 The core analytical implementation is complete locally. The current milestone focuses on final presentation, validation and public release preparation.
 
@@ -459,7 +513,7 @@ The core analytical implementation is complete locally. The current milestone fo
 
 This project addresses real operational business requirements. Production customer identities, transaction records, financial figures, database connection details and confidential data stores are excluded from public artifacts.
 
-A standalone demonstration using sanitized or synthetic data is planned as part of release packaging.
+A public demonstration using synthetic data is available in [Demo](Demo/).
 
 ---
 
